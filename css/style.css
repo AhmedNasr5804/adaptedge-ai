@@ -105,3 +105,16 @@ body.tour .top { position: static; }
 select { background:#0f1a24; color:inherit; border:1px solid #2a3b4b; border-radius:.35rem; padding:.3rem .4rem; width:100%; }
 label.flash { outline: 2px solid #f59e0b; outline-offset: 4px; border-radius: .4rem; }
 tr.ours td { color: #5eead4; font-weight: 600; }
+
+/* production line */
+.line-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(280px, 1fr); gap: 14px; align-items: start; }
+#line-canvas { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--line); }
+.line-ctl { display: flex; align-items: center; gap: 16px; margin-top: 10px; flex-wrap: wrap; }
+.line-ctl .run { width: auto; padding: 8px 22px; margin: 0; }
+.line-ctl input { width: 76px; background: var(--panel2); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; font: inherit; }
+.line-feed { list-style: none; margin: 0 0 10px; padding: 0; max-height: 560px; overflow-y: auto; overflow-x: hidden; }
+.line-feed li > div { min-width: 0; overflow-wrap: anywhere; }
+.line-feed li { display: flex; gap: 10px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); animation: feedIn .35s ease; }
+.line-feed img { width: 42px; height: 42px; border-radius: 4px; }
+.v-PASS { color: var(--green); } .v-DEFECT { color: var(--red); } .v-REVIEW { color: var(--amber); }
+@keyframes feedIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }

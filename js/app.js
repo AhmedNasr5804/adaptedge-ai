@@ -1,6 +1,7 @@
 import * as ops from "./imageops.js";
 import { ACTION_IDS, LABEL, SHORT, Predictors, inspect } from "./planner.js";
 import { factsFromTrace, templateExplanation, validate } from "./explain.js";
+import { initLine, runLine } from "./line.js";
 
 const $ = id => document.getElementById(id);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -95,27 +96,49 @@ function cfgFromUI() {
   c.latency_scale = S.scale; return c;
 }
 
-export async function runInspection() {
-  if (S.busy || !S.cur) return null;
-  S.busy = true; $("run").disabled = true;
-  const img = S.cur, deadline = +$("c-deadline").value, cfg = cfgFromUI();
-  resetTraceUI();
+// One real inspection of an image: shared by the control center and the production line.
+async function timedInspect(img, deadline, cfg, replay) {
   await setEngineImage(img);   // camera frame arrives (outside the timed region)
   await sleep(30);
   // ---- timed region: telemetry probe + perception + plan + execute + verify (no UI work inside)
   const t0 = performance.now();
   const liveRatio = await probeRatioNow();
-  const replay = $("s-replay").value;
   const probeRatio = replay ? S.pred.l.probe_ratio_by_load[replay].p50 : liveRatio;
   const q = await call("features");
   const qMs = performance.now() - t0;
   const trace = await inspect({ pred: S.pred, cfg, q, qMs, probeRatio, deadlineMs: deadline, exec: a => execAction(a) });
   // ---- end of timed region
-  trace.risk_tolerance = cfg.risk_tolerance; trace.condition = condName(params()); trace.image_id = S.curId;
-  trace.load_workers = S.workers.length;
+  trace.risk_tolerance = cfg.risk_tolerance; trace.load_workers = S.workers.length;
   trace.telemetry = replay ? { source: "simulated_replay", load_level: replay, replayed_probe_ratio: probeRatio, live_probe_ratio: liveRatio,
     note: `SIMULATED: probe ratio replayed from the profiling run (${replay} load)` } : { source: "live", live_probe_ratio: liveRatio };
+  return trace;
+}
+
+// Production line: inspect demo board i as captured (clean image, live CPU telemetry, never replayed).
+const lineImgs = {};
+async function inspectForLine(i, deadline) {
+  while (S.busy) await sleep(50);
+  S.busy = true;
+  try {
+    const d = S.demo[i];
+    lineImgs[i] = lineImgs[i] || imageData(await loadImage(`data/demo/${d.file}`));
+    const cfg = cfgFromUI();
+    const trace = await timedInspect(lineImgs[i], deadline, cfg, "");
+    trace.condition = "clean"; trace.image_id = d.id; trace.view = "production_line";
+    trace.ground_truth = d.label ? "anomalous" : "normal";
+    return trace;
+  } finally { S.busy = false; }
+}
+
+export async function runInspection() {
+  if (S.busy || !S.cur) return null;
+  S.busy = true; $("run").disabled = true;
+  const img = S.cur, deadline = +$("c-deadline").value, cfg = cfgFromUI();
+  resetTraceUI();
+  const trace = await timedInspect(img, deadline, cfg, $("s-replay").value);
+  trace.condition = condName(params()); trace.image_id = S.curId;
   S.lastTrace = trace;
+  const probeRatio = trace.state.probe_ratio;
   $("t-probe").textContent = `${probeRatio.toFixed(2)}×`;
   await animate(trace, cfg);
   await explainTrace(trace, cfg);
@@ -273,7 +296,8 @@ async function boot() {
   setStatus(`Ready · ${navigator.hardwareConcurrency} cores · WASM 1 thread${S.liveApi ? " · live LLM" : ""}`);
   $("run").disabled = false;
   setInterval(() => { if (!S.busy) measureProbe(); }, 1500);
-  if (new URLSearchParams(location.search).get("tour") === "1") { const m = await import("./tour.js"); m.runTour({ S, $, selectDemo, setLoad, refresh, runInspection, showTab, sleep }); }
+  initLine({ S, $, inspectForLine, sleep });
+  if (new URLSearchParams(location.search).get("tour") === "1") { const m = await import("./tour.js"); m.runTour({ S, $, selectDemo, setLoad, refresh, runInspection, showTab, sleep, runLine }); }
 }
 export function showTab(t) {
   document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.tab === t));

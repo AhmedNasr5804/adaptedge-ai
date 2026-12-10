@@ -1,7 +1,7 @@
 // Autoplay tour (?tour=1). Scene start times come from tour/timings.json (measured narration durations),
 // so the page follows the voice track. Every inspection in the tour is a real, live run.
 export async function runTour(ctx) {
-  const { S, $, selectDemo, setLoad, refresh, runInspection, showTab, sleep } = ctx;
+  const { S, $, selectDemo, setLoad, refresh, runInspection, showTab, sleep, runLine } = ctx;
   S.tour = true; document.body.classList.add("tour");
   const T = await (await fetch("tour/timings.json", { cache: "no-cache" })).json();
   const sc = await (await fetch("tour/scenario.json", { cache: "no-cache" })).json();
@@ -73,20 +73,35 @@ export async function runTour(ctx) {
   document.querySelector(".card.expl").classList.add("flash");
   document.querySelector(".card.expl").scrollIntoView({ behavior: "smooth", block: "center" });
 
-  // 7. results
+  // 7. production line: the belt is animation; every routing decision is a live inspection of that board
+  let lineDone = Promise.resolve();
+  s = scene("line");
+  if (s && runLine) {
+    await at(s.start);
+    document.querySelector(".card.expl").classList.remove("flash");
+    caption(s.caption_en, s.caption_ar); hide();
+    setLoad(0); $("s-load").value = 0; $("s-replay").value = ""; $("s-replay").dispatchEvent(new Event("change"));
+    showTab("line"); window.scrollTo(0, 0);
+    await sleep(700);
+    const L = sc.line || {};
+    lineDone = runLine({ order: L.order, deadline: L.deadline_ms || 120, onTrace: t => window.__tourTraces.push(JSON.parse(JSON.stringify(t))) });
+  }
+
+  // 8. results
   s = scene("results"); await at(s.start);
   document.querySelector(".card.expl").classList.remove("flash");
   caption(s.caption_en, s.caption_ar);
   slide(resultsSlide(S.results));
   if (scene("limits")) { s = scene("limits"); await at(s.start); caption(s.caption_en, s.caption_ar); slide(limitsSlide(S.results)); }
 
-  // 8. close
+  // 9. close
   s = scene("close"); await at(s.start);
   caption(s.caption_en, s.caption_ar);
   slide(`<h2>SUSTAINABLE · ACCOUNTABLE · LOCAL</h2><h1>AdaptEdge AI</h1><p>Spend computation only where a board needs it. Defer to people when evidence is weak.</p>
     <p class="team">Ahmed Nasr · Youssef Allam · Omar Tamer · Supervisor: Dr. Mohamed Tolba<br>Demo: ${sc.demo_url}<br>Code: ${sc.repo_url}</p>
     <p class="team" style="font-size:15px">VisA dataset © Amazon Science, CC BY 4.0. Research prototype; humans remain responsible for production decisions.</p>`);
   await at(T.total_s);
+  await Promise.race([lineDone, sleep(1000)]);
   window.__tourState = "done";
 }
 
