@@ -159,7 +159,7 @@ function draw(now) {
     let x, y, size = BOARD;
     if (b.phase === "belt" || b.phase === "scan") { x = b.x; y = BELT_Y; }
     else if (b.phase === "route") { [x, y] = pointAt(b.path, b.s); size = BOARD - (BOARD - 44) * Math.min(1, b.s / b.len); }
-    else { const col = b.slot % 3, row = Math.floor(b.slot / 3); x = BIN_X + 34 + col * 48; y = LANES[b.lane].y - 22 + row * 46; size = 40; }
+    else { const col = b.slot % 3, row = Math.floor(b.slot / 3); x = BIN_X + 30 + col * 44; y = LANES[b.lane].y - 6 + row * 44; size = 38; }
     if (x < -BOARD) continue;
     g.save();
     if (b.phase === "scan") { g.shadowColor = "#2dd4bf"; g.shadowBlur = 26; }
