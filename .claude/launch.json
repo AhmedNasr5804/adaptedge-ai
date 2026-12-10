@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "adaptedge-static", "runtimeExecutable": ".venv/Scripts/python.exe", "runtimeArgs": ["-m", "http.server", "8000", "-d", "web", "--bind", "127.0.0.1"], "port": 8000 },
+    { "name": "adaptedge-live", "runtimeExecutable": ".venv/Scripts/python.exe", "runtimeArgs": ["-m", "uvicorn", "adaptedge.server:app", "--port", "8765", "--host", "127.0.0.1"], "port": 8765 }
+  ]
+}

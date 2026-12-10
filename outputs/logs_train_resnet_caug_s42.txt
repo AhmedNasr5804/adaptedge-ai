@@ -1,0 +1,17 @@
+[resnet_caug_s42] val set (1430, 384, 384, 3) built in 7.2s
+E:\src\AdaptEdge\adaptedge\vision.py:138: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:821.)
+  losses.append(float(loss))
+[resnet_caug_s42] ep 01 loss 0.6081 val_loss 0.3938 BA13 0.5446 BAclean 0.4950 (163.4s)
+[resnet_caug_s42] ep 02 loss 0.5221 val_loss 0.8864 BA13 0.8150 BAclean 0.8250 (141.5s)
+[resnet_caug_s42] ep 03 loss 0.5769 val_loss 1.6644 BA13 0.6704 BAclean 0.6450 (167.3s)
+[resnet_caug_s42] ep 04 loss 0.3497 val_loss 0.9150 BA13 0.6423 BAclean 0.5350 (152.5s)
+[resnet_caug_s42] ep 05 loss 0.3132 val_loss 0.2027 BA13 0.7615 BAclean 0.8800 (129.9s)
+[resnet_caug_s42] ep 06 loss 0.1908 val_loss 0.1846 BA13 0.8519 BAclean 0.9150 (128.0s)
+[resnet_caug_s42] ep 07 loss 0.2131 val_loss 0.1621 BA13 0.7431 BAclean 0.7500 (129.9s)
+[resnet_caug_s42] ep 08 loss 0.1582 val_loss 1.2783 BA13 0.8100 BAclean 0.7300 (139.3s)
+[resnet_caug_s42] ep 09 loss 0.1634 val_loss 0.2756 BA13 0.8985 BAclean 0.8700 (166.6s)
+[resnet_caug_s42] ep 10 loss 0.0827 val_loss 0.1205 BA13 0.9242 BAclean 0.9300 (138.9s)
+[resnet_caug_s42] ep 11 loss 0.0844 val_loss 0.1198 BA13 0.9292 BAclean 0.9350 (130.2s)
+[resnet_caug_s42] ep 12 loss 0.0735 val_loss 0.0990 BA13 0.9285 BAclean 0.9400 (130.6s)
+{'run': 'resnet_caug_s42', 'arch': 'resnet18', 'size': 384, 'seed': 42, 'corrupt_aug': True, 'epochs': 12, 'batch': 16, 'lr': 0.0005, 'device': 'cpu', 'best_epoch': 11, 'val_ba_mean13': 0.9292307692307692, 'val_ba_clean': 0.935, 'val_recall_clean': 0.9, 'val_loss': 0.11981699168130487, 'train_images': 662, 'train_pos': 60, 'val_images': 110, 'finished_at': '2026-12-10T17:14:43+0200', 'checkpoint_sha256': '9e7b3223fbf593f92015b3648d2c611fcca56bf233e5f7e175a1f04d73cff4c4', 'selection_rule': 'max mean validation balanced accuracy over the 13 profile conditions; tie -> lower val loss'}

@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "problems": [],
+  "n": 1104,
+  "counts": {
+    "profile/0": 151,
+    "profile/1": 15,
+    "test/0": 151,
+    "test/1": 15,
+    "train/0": 602,
+    "train/1": 60,
+    "val/0": 100,
+    "val/1": 10
+  },
+  "checked_at": "2026-12-10T16:40:53+0200"
+}

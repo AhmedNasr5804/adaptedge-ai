@@ -1,0 +1,23 @@
+# data and heavy artifacts
+data/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+outputs/**/*.pt
+outputs/cache/
+outputs/**/*.npy
+outputs/**/*.npz
+outputs/profile/*.tmp
+video/raw/
+video/*.webm
+node_modules/
+*.log.tmp
+outputs/models/int8_tmp/
+outputs/video_check/
+outputs/logs_capture.txt
+# private brief and source handbook (not for the public repo)
+AGENT_PROMPT.md
+*.pdf
+outputs/smoke/models/*.onnx

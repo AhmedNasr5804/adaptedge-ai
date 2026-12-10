@@ -1,0 +1,14 @@
+{
+ "notes": [
+  "All AdaptEdge false accepts come from one defective test board (pcb1_anomaly_086). The fast model scores it as normal in every condition (P(defect) between 0.0002 and 0.095), so the planner had no signal to escalate. The other 14 defective test boards were never auto-passed by AdaptEdge in any condition or load.",
+  "AdaptEdge buys its lower false-accept rate with human review: 29.5% (150 ms) and 33.0% (50 ms) of all test episodes, and 56–60% of defective episodes, went to REVIEW. On the held-out blur+low-light combination, it sent 98% of boards to review, while always-highres auto-passed every defective board there.",
+  "AdaptEdge latency includes its own perception (image-quality features) and CPU-probe telemetry. Under heavy load that overhead grows, and adaptedge@50ms exceeded its own 50 ms deadline in 9.6% of episodes (224 of 2324), all of them under heavy load.",
+  "The INT8 tool is broken (it flags almost everything as defective, so its false-reject rate is 99%). The planner learned this from profiling data and chose it in about 1.4% of episodes."
+ ],
+ "limitations": [
+  "15 defective test boards: confidence intervals are wide, and disturbed copies of one board are not independent.",
+  "One product type (VisA PCB1), image-level decisions only, CPU-only laptop measurements; no energy measured.",
+  "Browser contention is weak on desktop OSs; the page's 'replay recorded load' mode is labelled SIMULATED.",
+  "Research prototype: humans remain responsible for production decisions."
+ ]
+}

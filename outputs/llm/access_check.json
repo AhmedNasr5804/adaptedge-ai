@@ -1,0 +1,11 @@
+{
+  "checked_at": "2026-12-10T18:24:45+0200",
+  "models_listed": [
+    "gemini-3.5-flash",
+    "gemini-3.5-flash-lite",
+    "gemini-2.5-flash"
+  ],
+  "generate_content_result": "403 PERMISSION_DENIED: The Gemini API free tier is not available for this project; billing required.",
+  "decision": "Team lead chose template-only explanations (no paid billing), 2026-12-10.",
+  "llm_calls_succeeded": 0
+}

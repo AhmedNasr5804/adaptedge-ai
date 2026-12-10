@@ -1,0 +1,20 @@
+[mobilenet_plain_s42] val set (1430, 224, 224, 3) built in 10.7s
+E:\src\AdaptEdge\adaptedge\vision.py:138: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:821.)
+  losses.append(float(loss))
+[mobilenet_plain_s42] ep 01 loss 0.6430 val_loss 0.3768 BA13 0.5000 BAclean 0.5000 (21.6s)
+[mobilenet_plain_s42] ep 02 loss 0.3127 val_loss 0.4929 BA13 0.5038 BAclean 0.5000 (20.6s)
+[mobilenet_plain_s42] ep 03 loss 0.3144 val_loss 0.4785 BA13 0.5000 BAclean 0.5000 (22.0s)
+[mobilenet_plain_s42] ep 04 loss 0.1821 val_loss 0.7529 BA13 0.5000 BAclean 0.5000 (20.5s)
+[mobilenet_plain_s42] ep 05 loss 0.1962 val_loss 0.2979 BA13 0.6215 BAclean 0.6000 (20.1s)
+[mobilenet_plain_s42] ep 06 loss 0.1218 val_loss 0.7009 BA13 0.5419 BAclean 0.5000 (20.7s)
+[mobilenet_plain_s42] ep 07 loss 0.0841 val_loss 0.3259 BA13 0.7423 BAclean 0.7500 (26.5s)
+[mobilenet_plain_s42] ep 08 loss 0.0626 val_loss 0.2815 BA13 0.7877 BAclean 0.9000 (23.7s)
+[mobilenet_plain_s42] ep 09 loss 0.0243 val_loss 0.3318 BA13 0.7473 BAclean 0.8000 (22.7s)
+[mobilenet_plain_s42] ep 10 loss 0.0334 val_loss 0.3271 BA13 0.7669 BAclean 0.8500 (21.7s)
+[mobilenet_plain_s42] ep 11 loss 0.0156 val_loss 0.3478 BA13 0.7131 BAclean 0.8000 (20.2s)
+[mobilenet_plain_s42] ep 12 loss 0.0152 val_loss 0.3394 BA13 0.7173 BAclean 0.8000 (24.1s)
+[mobilenet_plain_s42] ep 13 loss 0.0059 val_loss 0.3036 BA13 0.7277 BAclean 0.8000 (20.3s)
+[mobilenet_plain_s42] ep 14 loss 0.0044 val_loss 0.2763 BA13 0.7504 BAclean 0.8000 (19.8s)
+[mobilenet_plain_s42] ep 15 loss 0.0053 val_loss 0.2699 BA13 0.7623 BAclean 0.8500 (20.5s)
+{'run': 'mobilenet_plain_s42', 'arch': 'mobilenet', 'size': 224, 'seed': 42, 'corrupt_aug': False, 'epochs': 15, 'batch': 32, 'lr': 0.001, 'device': 'cpu', 'best_epoch': 8, 'val_ba_mean13': 0.7876923076923077, 'val_ba_clean': 0.9, 'val_recall_clean': 0.8, 'val_loss': 0.2814791591808445, 'train_images': 662, 'train_pos': 60, 'val_images': 110, 'finished_at': '2026-12-10T16:54:57+0200', 'checkpoint_sha256': '3074aad1f7f2c3de188bb8f3ff07739f181a3f26069205017348087780ac0c51', 'selection_rule': 'max mean validation balanced accuracy over the 13 profile conditions; tie -> lower val loss'}

@@ -1,0 +1,5 @@
+split,normal,anomaly
+profile,151,15
+test,151,15
+train,602,60
+val,100,10

@@ -1,0 +1,45 @@
+{
+  "frozen_at": "2026-12-10T16:51:41+0200",
+  "actions": [
+    {
+      "id": "fast_fp32",
+      "model_file": "mobilenet.onnx",
+      "arch": "mobilenet_v3_small",
+      "size": 224,
+      "precision": "fp32",
+      "enhance": false,
+      "model_sha256": "29759d3efb379189a36f5e66b16b531dc9977a1fe83eeeed47497957d792a450",
+      "model_bytes": 6089235
+    },
+    {
+      "id": "fast_int8",
+      "model_file": "mobilenet_int8.onnx",
+      "arch": "mobilenet_v3_small",
+      "size": 224,
+      "precision": "int8_qdq",
+      "enhance": false,
+      "model_sha256": "1cb88113cb2ce53ace4bad2e76dc9c17d1f6679c3ae15f8a411bd7e0103e6f1a",
+      "model_bytes": 1869064
+    },
+    {
+      "id": "enhanced_fast",
+      "model_file": "mobilenet.onnx",
+      "arch": "mobilenet_v3_small",
+      "size": 224,
+      "precision": "fp32",
+      "enhance": true,
+      "model_sha256": "29759d3efb379189a36f5e66b16b531dc9977a1fe83eeeed47497957d792a450",
+      "model_bytes": 6089235
+    },
+    {
+      "id": "highres_resnet",
+      "model_file": "resnet384.onnx",
+      "arch": "resnet18",
+      "size": 384,
+      "precision": "fp32",
+      "enhance": false,
+      "model_sha256": "8f2b74373653c703f9557cbe4bb520ec3d0058b036be3b212775f450955e6853",
+      "model_bytes": 44700648
+    }
+  ]
+}

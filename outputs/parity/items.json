@@ -1,0 +1,128 @@
+[
+ {
+  "key": "pcb1_anomaly_010_clean",
+  "features": {
+   "brightness": 0.5052204728126526,
+   "contrast": 0.15821956098079681,
+   "blur_score": 1902.606201171875,
+   "log_blur": 7.5515053668440215,
+   "noise_proxy": 0.022483373060822487
+  }
+ },
+ {
+  "key": "pcb1_anomaly_010_dark40",
+  "features": {
+   "brightness": 0.20219086110591888,
+   "contrast": 0.0633246973156929,
+   "blur_score": 305.76788330078125,
+   "log_blur": 5.726091381160735,
+   "noise_proxy": 0.00899633951485157
+  }
+ },
+ {
+  "key": "pcb1_anomaly_010_blur2",
+  "features": {
+   "brightness": 0.505194902420044,
+   "contrast": 0.14187324047088623,
+   "blur_score": 93.70677185058594,
+   "log_blur": 4.550785506089342,
+   "noise_proxy": 0.003680619178339839
+  }
+ },
+ {
+  "key": "pcb1_anomaly_010_noise15",
+  "features": {
+   "brightness": 0.5042406320571899,
+   "contrast": 0.15679974853992462,
+   "blur_score": 2354.5322265625,
+   "log_blur": 7.764521979457035,
+   "noise_proxy": 0.027258597314357758
+  },
+  "blur_ref": "pcb1_anomaly_010_cvblur2.rgb",
+  "clean_key": "pcb1_anomaly_010_clean"
+ },
+ {
+  "key": "pcb1_normal_0430_clean",
+  "features": {
+   "brightness": 0.4907020032405853,
+   "contrast": 0.16599147021770477,
+   "blur_score": 2082.46435546875,
+   "log_blur": 7.641787342709805,
+   "noise_proxy": 0.022415537387132645
+  }
+ },
+ {
+  "key": "pcb1_normal_0430_dark40",
+  "features": {
+   "brightness": 0.19634118676185608,
+   "contrast": 0.06642692536115646,
+   "blur_score": 334.8897399902344,
+   "log_blur": 5.81678295131767,
+   "noise_proxy": 0.008970080874860287
+  }
+ },
+ {
+  "key": "pcb1_normal_0430_blur2",
+  "features": {
+   "brightness": 0.49068590998649597,
+   "contrast": 0.14972101151943207,
+   "blur_score": 96.36465454101562,
+   "log_blur": 4.578463255065448,
+   "noise_proxy": 0.0036080426070839167
+  }
+ },
+ {
+  "key": "pcb1_normal_0430_noise15",
+  "features": {
+   "brightness": 0.48971354961395264,
+   "contrast": 0.16449393332004547,
+   "blur_score": 2519.669189453125,
+   "log_blur": 7.832279696623233,
+   "noise_proxy": 0.027211004868149757
+  },
+  "blur_ref": "pcb1_normal_0430_cvblur2.rgb",
+  "clean_key": "pcb1_normal_0430_clean"
+ },
+ {
+  "key": "pcb1_normal_0921_clean",
+  "features": {
+   "brightness": 0.5104485154151917,
+   "contrast": 0.1629822552204132,
+   "blur_score": 1931.968994140625,
+   "log_blur": 7.566812438800649,
+   "noise_proxy": 0.021875953301787376
+  }
+ },
+ {
+  "key": "pcb1_normal_0921_dark40",
+  "features": {
+   "brightness": 0.2042458951473236,
+   "contrast": 0.06523716449737549,
+   "blur_score": 310.8019104003906,
+   "log_blur": 5.742368083610649,
+   "noise_proxy": 0.008765480481088161
+  }
+ },
+ {
+  "key": "pcb1_normal_0921_blur2",
+  "features": {
+   "brightness": 0.5104114413261414,
+   "contrast": 0.14710785448551178,
+   "blur_score": 92.13230895996094,
+   "log_blur": 4.534021159095991,
+   "noise_proxy": 0.0034226500429213047
+  }
+ },
+ {
+  "key": "pcb1_normal_0921_noise15",
+  "features": {
+   "brightness": 0.509331464767456,
+   "contrast": 0.16131454706192017,
+   "blur_score": 2387.1982421875,
+   "log_blur": 7.778294487058272,
+   "noise_proxy": 0.02688598819077015
+  },
+  "blur_ref": "pcb1_normal_0921_cvblur2.rgb",
+  "clean_key": "pcb1_normal_0921_clean"
+ }
+]

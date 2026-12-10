@@ -1,0 +1,24 @@
+{
+  "created_at": "2026-12-10T18:20:03+0200",
+  "data": "outputs/profile/measurements.csv (profile split; in-sample for the quantile models)",
+  "by": {
+    "v1": {
+      "coverage_q95": 0.5075301204819277,
+      "coverage_q50": 0.11194779116465864,
+      "coverage_q95_by_load": {
+        "idle": 0.5759962928637627,
+        "medium": 0.6144578313253012,
+        "heavy": 0.3321362372567192
+      }
+    },
+    "v2": {
+      "coverage_q95": 0.9868705591597158,
+      "coverage_q50": 0.6406008649984554,
+      "coverage_q95_by_load": {
+        "idle": 0.9907321594068582,
+        "medium": 0.9959453197405005,
+        "heavy": 0.9739341983317887
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "created_at": "2026-12-10T16:40:52+0200",
+  "seed": 42,
+  "category": "pcb1",
+  "fractions": {
+    "train": 0.6,
+    "val": 0.1,
+    "profile": 0.15,
+    "test": 0.15
+  },
+  "images_found": 1104,
+  "images_after_dedup": 1104,
+  "exact_duplicate_groups": [],
+  "grouping": "image_id (VisA provides no board IDs; near-duplicate grouping not audited)",
+  "cache": "512x512 RGB PNG, INTER_AREA from original",
+  "counts": {
+    "profile": {
+      "normal": 151,
+      "anomaly": 15
+    },
+    "test": {
+      "normal": 151,
+      "anomaly": 15
+    },
+    "train": {
+      "normal": 602,
+      "anomaly": 60
+    },
+    "val": {
+      "normal": 100,
+      "anomaly": 10
+    }
+  },
+  "manifest_sha256": "f2178965a734305ad3e773ce6e5994c478ff4f8d8d10645bcebb48e4a411ce08"
+}

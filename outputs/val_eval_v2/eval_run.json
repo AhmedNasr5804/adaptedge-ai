@@ -1,0 +1,43 @@
+{
+  "finished_at": "2026-12-10T18:32:35+0200",
+  "split": "val",
+  "policy_sha256": "e5606f3abc37c002069be0029d38dde30bf329a88b1d60e1a81f12a3e2fbb3e5",
+  "conditions": [
+    "clean",
+    "dark40",
+    "blur3",
+    "noise30",
+    "jpeg20",
+    "blur2_dark40",
+    "noise30_jpeg40"
+  ],
+  "loads": {
+    "idle": [
+      0,
+      1.0
+    ],
+    "heavy": [
+      16,
+      1.0
+    ]
+  },
+  "deadlines_ms": [
+    50,
+    150
+  ],
+  "images": 110,
+  "defects": 10,
+  "episodes": 10780,
+  "elapsed_min": 5.369645722707113,
+  "threads": 2,
+  "env": {
+    "python": "3.11.16",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "machine": "AMD64",
+    "cpu_count_logical": 16,
+    "cpu_count_physical": 10,
+    "ram_total_gb": 31.6
+  },
+  "episodes_sha256": "c1050841254dd80fd7b1344c3c0cd6fd65ea2b08c94be0376fa1a8b59d2d51df"
+}

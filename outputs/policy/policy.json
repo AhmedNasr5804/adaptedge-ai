@@ -1,0 +1,37 @@
+{
+  "frozen_at": "2026-12-10T18:05:12+0200",
+  "config": {
+    "c_fn": 50.0,
+    "c_fp": 5.0,
+    "c_review": 3.0,
+    "lambda_latency": 0.5,
+    "lambda_cpu": 0.25,
+    "latency_ref_ms": 50.0,
+    "cpu_ref_ms": 50.0,
+    "risk_tolerance": 0.02,
+    "reserve_ms": 3.0,
+    "max_attempts": 2,
+    "latency_scale": {},
+    "thresholds": {
+      "fast_fp32": {
+        "pass": 0.09921458029506675,
+        "defect": 0.5
+      },
+      "fast_int8": {
+        "pass": 0.5,
+        "defect": 0.5
+      },
+      "enhanced_fast": {
+        "pass": 0.006375532096139546,
+        "defect": 0.5
+      },
+      "highres_resnet": {
+        "pass": 0.022496660832630855,
+        "defect": 0.5
+      }
+    }
+  },
+  "registry_sha256": "5269d0e95d3464ea62b410c0121d34bd0b64c80ff9514a2a632d580f64697957",
+  "outcome_predictor_sha256": "3275cde0cf1134e5f4bac5897ae8a54254de55cdd9ad65575698e20e13bb583f",
+  "latency_predictor_sha256": "5338370473c80efdc2dde9d5329c540842686d3279c2d49df2f8c9f7e0afe7ef"
+}

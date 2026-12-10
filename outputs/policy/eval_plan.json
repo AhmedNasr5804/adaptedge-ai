@@ -1,0 +1,40 @@
+{
+  "written_at": "2026-12-10T18:07:45+0200",
+  "written_before_test_access": true,
+  "policy_sha256": "bdf5af46428ff1be5cea0446ed15932cf6c691dfee2f1eb81d785738e08e8443",
+  "conditions": [
+    "clean",
+    "dark40",
+    "blur3",
+    "noise30",
+    "jpeg20",
+    "blur2_dark40",
+    "noise30_jpeg40"
+  ],
+  "heldout_conditions_never_profiled": [
+    "blur2_dark40",
+    "noise30_jpeg40"
+  ],
+  "loads": [
+    "idle",
+    "heavy"
+  ],
+  "deadlines_ms": [
+    50,
+    150
+  ],
+  "threads": 2,
+  "deadline_rationale": "From profile-split latencies only (outputs/profile/summary.csv): highres_resnet idle P95 = 128.9 ms, so 50 ms excludes it always and 150 ms admits it only at idle; fast_fp32 idle P95 = 11.1 ms, heavy P95 = 60.2 ms.",
+  "risk_tolerance": 0.02,
+  "risk_tolerance_rationale": "default fixed a priori in PolicyConfig; not tuned",
+  "primary_metrics": [
+    "false_accept_rate (defects auto-passed)",
+    "defect_caught_auto",
+    "coverage",
+    "false_reject_rate",
+    "latency_p50_ms",
+    "latency_p95_ms",
+    "deadline_violation"
+  ],
+  "ci": "95% cluster bootstrap over source images, 500 reps"
+}

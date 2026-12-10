@@ -1,0 +1,141 @@
+{
+  "run": "mobilenet_plain_s42",
+  "arch": "mobilenet",
+  "size": 224,
+  "seed": 42,
+  "corrupt_aug": false,
+  "epochs": 15,
+  "batch": 32,
+  "lr": 0.001,
+  "device": "cpu",
+  "best_epoch": 8,
+  "val_ba_mean13": 0.7876923076923077,
+  "val_ba_clean": 0.9,
+  "val_recall_clean": 0.8,
+  "val_loss": 0.2814791591808445,
+  "train_images": 662,
+  "train_pos": 60,
+  "val_images": 110,
+  "finished_at": "2026-12-10T16:54:57+0200",
+  "checkpoint_sha256": "3074aad1f7f2c3de188bb8f3ff07739f181a3f26069205017348087780ac0c51",
+  "selection_rule": "max mean validation balanced accuracy over the 13 profile conditions; tie -> lower val loss",
+  "per_condition": {
+    "clean": {
+      "ba": 0.9,
+      "recall": 0.8,
+      "specificity": 1.0,
+      "tp": 8,
+      "tn": 100,
+      "fp": 0,
+      "fn": 2
+    },
+    "blur1": {
+      "ba": 0.91,
+      "recall": 0.9,
+      "specificity": 0.92,
+      "tp": 9,
+      "tn": 92,
+      "fp": 8,
+      "fn": 1
+    },
+    "blur2": {
+      "ba": 0.685,
+      "recall": 0.4,
+      "specificity": 0.97,
+      "tp": 4,
+      "tn": 97,
+      "fp": 3,
+      "fn": 6
+    },
+    "blur3": {
+      "ba": 0.5,
+      "recall": 0.0,
+      "specificity": 1.0,
+      "tp": 0,
+      "tn": 100,
+      "fp": 0,
+      "fn": 10
+    },
+    "dark80": {
+      "ba": 0.75,
+      "recall": 0.5,
+      "specificity": 1.0,
+      "tp": 5,
+      "tn": 100,
+      "fp": 0,
+      "fn": 5
+    },
+    "dark60": {
+      "ba": 0.7949999999999999,
+      "recall": 0.6,
+      "specificity": 0.99,
+      "tp": 6,
+      "tn": 99,
+      "fp": 1,
+      "fn": 4
+    },
+    "dark40": {
+      "ba": 0.5,
+      "recall": 0.0,
+      "specificity": 1.0,
+      "tp": 0,
+      "tn": 100,
+      "fp": 0,
+      "fn": 10
+    },
+    "noise5": {
+      "ba": 0.845,
+      "recall": 0.7,
+      "specificity": 0.99,
+      "tp": 7,
+      "tn": 99,
+      "fp": 1,
+      "fn": 3
+    },
+    "noise15": {
+      "ba": 0.845,
+      "recall": 0.7,
+      "specificity": 0.99,
+      "tp": 7,
+      "tn": 99,
+      "fp": 1,
+      "fn": 3
+    },
+    "noise30": {
+      "ba": 0.7949999999999999,
+      "recall": 0.6,
+      "specificity": 0.99,
+      "tp": 6,
+      "tn": 99,
+      "fp": 1,
+      "fn": 4
+    },
+    "jpeg80": {
+      "ba": 0.895,
+      "recall": 0.8,
+      "specificity": 0.99,
+      "tp": 8,
+      "tn": 99,
+      "fp": 1,
+      "fn": 2
+    },
+    "jpeg40": {
+      "ba": 0.89,
+      "recall": 0.8,
+      "specificity": 0.98,
+      "tp": 8,
+      "tn": 98,
+      "fp": 2,
+      "fn": 2
+    },
+    "jpeg20": {
+      "ba": 0.9299999999999999,
+      "recall": 0.9,
+      "specificity": 0.96,
+      "tp": 9,
+      "tn": 96,
+      "fp": 4,
+      "fn": 1
+    }
+  }
+}

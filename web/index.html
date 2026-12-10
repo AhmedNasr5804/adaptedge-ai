@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AdaptEdge AI · Autonomous Inspection Control Center</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230b1620'/><path d='M7 22l6-12 6 9 3-5 3 8' stroke='%232dd4bf' stroke-width='2.5' fill='none'/></svg>">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo">AE</div>
+    <div>
+      <h1>AdaptEdge AI <span class="sub">Autonomous Inspection Control Center</span></h1>
+      <p class="tag">Risk-aware planning over a real ONNX tool registry · VisA PCB1 · runs entirely in your browser</p>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="control" role="tab">Control center</button>
+    <button class="tab" data-tab="results" role="tab">Results</button>
+    <button class="tab" data-tab="about" role="tab">How it works</button>
+  </nav>
+  <div id="status" class="status">Starting…</div>
+</header>
+
+<main>
+<section id="tab-control" class="tabpane active">
+  <div class="grid">
+    <!-- column 1: input + environment -->
+    <div class="col">
+      <div class="card">
+        <div class="card-h"><h2>Board image</h2><span id="img-meta" class="muted small"></span></div>
+        <div class="canvas-wrap"><canvas id="view" width="512" height="512"></canvas><div id="cond-chip" class="chip">clean</div></div>
+        <div id="thumbs" class="thumbs"></div>
+        <p class="muted small">Demo set: VisA PCB1 <b>validation-split</b> images (never the sealed test split). Disturbances are applied live in this canvas.</p>
+      </div>
+      <div class="card">
+        <div class="card-h"><h2>Environment</h2><span class="muted small">live</span></div>
+        <label class="ctl"><span>Blur σ <b id="v-blur">0.0</b> px</span><input id="s-blur" type="range" min="0" max="3" step="0.25" value="0"></label>
+        <label class="ctl"><span>Light level <b id="v-dark">1.00</b> ×</span><input id="s-dark" type="range" min="0.3" max="1" step="0.05" value="1"></label>
+        <label class="ctl"><span>Sensor noise σ <b id="v-noise">0</b></span><input id="s-noise" type="range" min="0" max="30" step="1" value="0"></label>
+        <label class="ctl"><span>CPU load <b id="v-load">0%</b> <span class="muted small" id="v-workers">0 busy workers</span></span><input id="s-load" type="range" min="0" max="100" step="5" value="0"></label>
+        <div class="telemetry"><div><span class="muted small">probe slowdown</span><b id="t-probe">1.00×</b></div><div><span class="muted small">brightness</span><b id="t-bright">–</b></div><div><span class="muted small">blur score</span><b id="t-blur">–</b></div><div><span class="muted small">noise proxy</span><b id="t-noise">–</b></div></div>
+        <label class="ctl"><span>Replay recorded load <span id="sim-chip" class="sim-chip hidden">SIMULATED · replayed telemetry</span></span>
+          <select id="s-replay"><option value="">off (live probe)</option><option value="medium">medium (profiling run)</option><option value="heavy">heavy (profiling run)</option></select></label>
+        <p class="muted small">The CPU-load slider starts real busy-loop Web Workers. On many desktops the OS still schedules the page's inference
+          worker first, so the live slowdown can be small. <b>Replay</b> instead feeds the planner the median CPU-probe reading recorded on the
+          profiling machine at that load (8 or 16 busy processes). That input is <b>simulated</b> here and is labelled as such in the trace;
+          inference still runs live.</p>
+      </div>
+    </div>
+
+    <!-- column 2: constraints + decision -->
+    <div class="col wide">
+      <div class="card">
+        <div class="card-h"><h2>Operating constraints</h2><span class="muted small" id="pol-ver">policy frozen before testing</span></div>
+        <div class="constraints">
+          <label>Deadline <input id="c-deadline" type="number" min="1" max="2000" value="120"> ms</label>
+          <label>Max miss risk <input id="c-tol" type="number" min="0.1" max="50" step="0.1" value="2"> %</label>
+          <label>Cost missed defect <input id="c-fn" type="number" min="0" value="50"></label>
+          <label>Cost false reject <input id="c-fp" type="number" min="0" value="5"></label>
+          <label>Cost human review <input id="c-rev" type="number" min="0" step="0.5" value="3"></label>
+        </div>
+        <button id="run" class="run" disabled>Inspect board</button>
+      </div>
+      <div class="card">
+        <div class="card-h"><h2>Candidate actions</h2><span class="muted small">predicted before execution</span></div>
+        <table class="cands"><thead><tr><th>Action</th><th>P(miss)</th><th>P(false rej.)</th><th>P95 est.</th><th>Cost J</th><th>Status</th></tr></thead><tbody id="cand-body"><tr><td colspan="6" class="muted">Run an inspection to score the four tools.</td></tr></tbody></table>
+      </div>
+      <div class="card">
+        <div class="card-h"><h2>Decision trace</h2><span id="trace-meta" class="muted small"></span></div>
+        <ol class="steps" id="steps">
+          <li data-s="perceive"><b>Observe</b><span>image quality + CPU telemetry</span></li>
+          <li data-s="predict"><b>Predict</b><span>risk and latency for every tool</span></li>
+          <li data-s="plan"><b>Plan</b><span>feasible set, minimum expected cost</span></li>
+          <li data-s="execute"><b>Execute</b><span>real ONNX inference</span></li>
+          <li data-s="verify"><b>Verify</b><span>PASS / DEFECT / retry / REVIEW</span></li>
+        </ol>
+        <div class="verdict-row">
+          <div id="verdict" class="verdict idle">—</div>
+          <div class="vstats"><div><span class="muted small">measured time</span><b id="v-elapsed">–</b></div><div><span class="muted small">deadline</span><b id="v-deadline">–</b></div><div><span class="muted small">tools run</span><b id="v-tools">–</b></div></div>
+        </div>
+        <div id="codes" class="codes"></div>
+      </div>
+    </div>
+
+    <!-- column 3: explanation -->
+    <div class="col">
+      <div class="card expl">
+        <div class="card-h"><h2>Operator explanation</h2><span id="expl-src" class="muted small"></span></div>
+        <div class="expl-en" id="expl-en"><p class="muted">The explanation is generated from the structured trace after the planner decides. It cannot change the verdict.</p></div>
+        <div class="expl-ar" id="expl-ar" dir="rtl" lang="ar"><p class="muted">يُولَّد الشرح من سجل القرار بعد اتخاذه، ولا يمكنه تغيير الحكم.</p></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h2>Browser calibration</h2><span class="muted small">startup micro-benchmark</span></div>
+        <table class="calib"><thead><tr><th>Tool</th><th>browser p50</th><th>profiled p50</th><th>scale</th></tr></thead><tbody id="calib-body"></tbody></table>
+        <p class="muted small">Latency predictors were fitted on the profiling machine (native ONNX Runtime, 2 threads). This page rescales them per tool by the ratio measured here at startup (WASM, 1 thread).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tab-results" class="tabpane">
+  <div class="card"><div class="card-h"><h2 id="res-title">Sealed test-split evaluation</h2><span id="res-meta" class="muted small"></span></div>
+    <div id="res-table"></div>
+    <div class="plots" id="res-plots"></div>
+    <div id="res-notes" class="muted small"></div>
+  </div>
+  <div class="card"><div class="card-h"><h2>Honest limitations</h2></div><ul id="limits" class="limits"></ul></div>
+  <div class="card"><div class="card-h"><h2>How explanations are produced</h2><span class="muted small" id="llm-meta"></span></div><div id="llm-examples"></div></div>
+</section>
+
+<section id="tab-about" class="tabpane">
+  <div class="card about">
+    <h2>What AdaptEdge does</h2>
+    <p>Factories usually inspect every board with one fixed model, whatever the lighting or the machine's load. AdaptEdge treats the model as a <b>tool</b>. For each board an agent observes image quality and CPU availability, predicts the miss risk and tail latency of four inspection tools, picks the cheapest one that satisfies the deadline <em>and</em> the risk tolerance, runs it, verifies the evidence, retries at most once, and otherwise sends the board to a human (<b>REVIEW</b>).</p>
+    <div class="loop" id="about-loop"><div>Observe</div><i>→</i><div>Predict</div><i>→</i><div>Plan</div><i>→</i><div>Execute</div><i>→</i><div>Verify</div></div>
+    <h3>Planner</h3>
+    <p class="mono">J(s,a) = C<sub>FN</sub>·P(FN|s,a) + C<sub>FP</sub>·P(FP|s,a) + λ<sub>L</sub>·P50(s,a)/L<sub>ref</sub> + λ<sub>C</sub>·CPU(a)/C<sub>ref</sub><br>feasible: P95(s,a) + reserve ≤ remaining budget and P(FN|s,a) + margin ≤ tolerance; choose argmin J, or REVIEW if nothing is feasible or J ≥ C<sub>review</sub>.</p>
+    <h3>Tools</h3>
+    <ul><li><b>fast_fp32</b>: MobileNetV3-Small, 224 px</li><li><b>fast_int8</b>: the same network, static QDQ INT8</li><li><b>enhanced_fast</b>: CLAHE on Lab lightness, then MobileNetV3</li><li><b>highres_resnet</b>: ResNet-18, 384 px</li></ul>
+    <p>Retrying is a documented conservative heuristic (ambiguous evidence → one untried feasible tool), not a learned value-of-information model. The explanation layer only rephrases the trace; a validator rejects any LLM text containing numbers that are not in the trace.</p>
+    <p id="about-hashes" class="muted small mono"></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p><b>Research prototype; humans remain responsible for production decisions.</b></p>
+  <p>Team: Ahmed Nasr (lead) · Youssef Allam · Omar Tamer — Academic supervisor: Dr. Mohamed Tolba · Arab Open University AI Summit 2026 Hackathon</p>
+  <p class="muted small">Data: VisA dataset (Zou et al., "SPot-the-Difference Self-Supervised Pre-training for Anomaly Detection and Segmentation", ECCV 2022), Amazon Science, licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Images are resized to 512×512 and disturbed for this demo. ONNX Runtime Web (MIT). Pretrained backbones: torchvision ImageNet weights (BSD-3-Clause).</p>
+</footer>
+
+<div id="overlay" class="overlay hidden"></div>
+<div id="caption" class="caption hidden"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

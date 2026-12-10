@@ -1,0 +1,10 @@
+{
+  "features_max_rel_diff": 0.0001265155207541977,
+  "tensor_max_abs": 0.017507314682006836,
+  "tensor_mean_abs": 0.0020641208077576165,
+  "clahe_mean_abs": 0.8765425152248807,
+  "clahe_max_abs": 24,
+  "blur_mean_abs": 0.053386688232421875,
+  "blur_max_abs": 1,
+  "n": 12
+}

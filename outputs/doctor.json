@@ -1,0 +1,30 @@
+{
+  "python": "3.11.16",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "machine": "AMD64",
+  "cpu_count_logical": 16,
+  "cpu_count_physical": 10,
+  "ram_total_gb": 31.6,
+  "numpy": "2.4.6",
+  "cv2": "5.1.0",
+  "torch": "2.15.0+cpu",
+  "torchvision": "0.29.2+cpu",
+  "onnx": "1.23.2",
+  "onnxruntime": "1.32.0",
+  "sklearn": "1.9.1",
+  "lightgbm": "4.7.0",
+  "pandas": "3.1.2",
+  "matplotlib": "3.11.2",
+  "psutil": "7.2.2",
+  "pytest": "9.2.0",
+  "playwright": "ok",
+  "edge_tts": "7.4.2",
+  "dotenv": "ok",
+  "fastapi": "0.166.0",
+  "ort_providers": [
+    "AzureExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "ffmpeg": "ffmpeg version 9.0.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers"
+}

@@ -1,0 +1,23 @@
+{
+  "source_url": "https://amazon-visual-anomaly.s3.us-west-2.amazonaws.com/VisA_20220922.tar",
+  "archive": "visa_pcb1_range.tar",
+  "archive_bytes": 297918976,
+  "archive_sha256": "39242ccd9c218add4ac920262c6eb62f464ec043853bac95b2dca094a2f74c12",
+  "categories": [
+    "pcb1"
+  ],
+  "files_extracted": 1205,
+  "extracted_at": "2026-12-10T16:40:20+0200",
+  "license": "CC BY 4.0 (VisA, Amazon Science; Zou et al., ECCV 2022)",
+  "range_fetch": {
+    "url": "https://amazon-visual-anomaly.s3.us-west-2.amazonaws.com/VisA_20220922.tar",
+    "etag": "\"05c830591a1172938cb714895c9e0cfb-113\"",
+    "archive_bytes": 1929840640,
+    "range_start": 907116032,
+    "range_end": 1205033984,
+    "range_bytes": 297917952,
+    "file": "visa_pcb1_range.tar",
+    "note": "exact byte range of the official archive holding pcb1/, plus a 1024-byte tar terminator"
+  },
+  "note": "archive_sha256 is the hash of the downloaded pcb1 byte range (+1024-byte tar terminator); full-archive hash recorded separately once the full download completes"
+}

@@ -1,0 +1,46 @@
+{
+  "classes": [
+    "TN",
+    "FP",
+    "FN",
+    "TP"
+  ],
+  "features": [
+    "brightness",
+    "contrast",
+    "log_blur",
+    "noise_proxy",
+    "a_fast_fp32",
+    "a_fast_int8",
+    "a_enhanced_fast",
+    "a_highres_resnet"
+  ],
+  "kind": "baseline",
+  "baseline": {
+    "fast_fp32": [
+      0.475,
+      0.025,
+      0.025,
+      0.475
+    ],
+    "fast_int8": [
+      0.05,
+      0.45,
+      0.025,
+      0.475
+    ],
+    "enhanced_fast": [
+      0.475,
+      0.025,
+      0.125,
+      0.375
+    ],
+    "highres_resnet": [
+      0.025,
+      0.475,
+      0.025,
+      0.475
+    ]
+  },
+  "risk_margin_fn": 0.028199451823740243
+}

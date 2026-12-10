@@ -1,0 +1,6 @@
+[eval] load idle: 770 samples x 7 policies in 87s
+[eval] load heavy: 770 samples x 7 policies in 257s
+done v1
+[eval] load idle: 770 samples x 7 policies in 97s
+[eval] load heavy: 770 samples x 7 policies in 209s
+done v2

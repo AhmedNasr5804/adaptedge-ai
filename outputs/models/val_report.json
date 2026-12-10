@@ -1,0 +1,106 @@
+{
+  "split": "val",
+  "note": "all 13 profile conditions, threshold 0.5",
+  "actions": {
+    "enhanced_fast": {
+      "ba": 0.8280769230769232,
+      "recall": 0.6846153846153846,
+      "specificity": 0.9715384615384616,
+      "tp": 89,
+      "tn": 1263,
+      "fp": 37,
+      "fn": 41,
+      "exec_ms_median_python_ort_2threads": 3.6818499938817695,
+      "ba_by_condition": {
+        "blur1": 0.835,
+        "blur2": 0.925,
+        "blur3": 0.88,
+        "clean": 0.835,
+        "dark40": 0.865,
+        "dark60": 0.88,
+        "dark80": 0.835,
+        "jpeg20": 0.84,
+        "jpeg40": 0.835,
+        "jpeg80": 0.84,
+        "noise15": 0.75,
+        "noise30": 0.6950000000000001,
+        "noise5": 0.75
+      }
+    },
+    "fast_fp32": {
+      "ba": 0.9034615384615385,
+      "recall": 0.8461538461538461,
+      "specificity": 0.9607692307692308,
+      "tp": 110,
+      "tn": 1249,
+      "fp": 51,
+      "fn": 20,
+      "exec_ms_median_python_ort_2threads": 2.302350003446918,
+      "ba_by_condition": {
+        "blur1": 0.97,
+        "blur2": 0.915,
+        "blur3": 0.885,
+        "clean": 0.985,
+        "dark40": 0.8600000000000001,
+        "dark60": 0.875,
+        "dark80": 0.83,
+        "jpeg20": 0.935,
+        "jpeg40": 0.885,
+        "jpeg80": 0.985,
+        "noise15": 0.85,
+        "noise30": 0.825,
+        "noise5": 0.9450000000000001
+      }
+    },
+    "fast_int8": {
+      "ba": 0.5019230769230769,
+      "recall": 1.0,
+      "specificity": 0.0038461538461538464,
+      "tp": 130,
+      "tn": 5,
+      "fp": 1295,
+      "fn": 0,
+      "exec_ms_median_python_ort_2threads": 5.4975499951979145,
+      "ba_by_condition": {
+        "blur1": 0.5,
+        "blur2": 0.5,
+        "blur3": 0.5,
+        "clean": 0.5,
+        "dark40": 0.525,
+        "dark60": 0.5,
+        "dark80": 0.5,
+        "jpeg20": 0.5,
+        "jpeg40": 0.5,
+        "jpeg80": 0.5,
+        "noise15": 0.5,
+        "noise30": 0.5,
+        "noise5": 0.5
+      }
+    },
+    "highres_resnet": {
+      "ba": 0.9292307692307693,
+      "recall": 0.8923076923076924,
+      "specificity": 0.9661538461538461,
+      "tp": 116,
+      "tn": 1256,
+      "fp": 44,
+      "fn": 14,
+      "exec_ms_median_python_ort_2threads": 51.74194999563042,
+      "ba_by_condition": {
+        "blur1": 0.9299999999999999,
+        "blur2": 0.88,
+        "blur3": 0.9199999999999999,
+        "clean": 0.935,
+        "dark40": 0.95,
+        "dark60": 0.94,
+        "dark80": 0.925,
+        "jpeg20": 0.9299999999999999,
+        "jpeg40": 0.935,
+        "jpeg80": 0.935,
+        "noise15": 0.935,
+        "noise30": 0.9299999999999999,
+        "noise5": 0.935
+      }
+    }
+  }
+}

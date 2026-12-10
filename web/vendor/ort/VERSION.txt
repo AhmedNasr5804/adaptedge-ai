@@ -1,0 +1,1 @@
+onnxruntime-web 1.31.1 (MIT License, Microsoft) from cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/

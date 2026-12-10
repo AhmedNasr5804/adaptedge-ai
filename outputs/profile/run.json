@@ -1,0 +1,63 @@
+{
+  "split": "profile",
+  "conditions": [
+    "clean",
+    "blur1",
+    "blur2",
+    "blur3",
+    "dark80",
+    "dark60",
+    "dark40",
+    "noise5",
+    "noise15",
+    "noise30",
+    "jpeg80",
+    "jpeg40",
+    "jpeg20"
+  ],
+  "loads": {
+    "idle": [
+      0,
+      1.0
+    ],
+    "medium": [
+      8,
+      1.0
+    ],
+    "heavy": [
+      16,
+      1.0
+    ]
+  },
+  "repeats": 1,
+  "limit": null,
+  "images": 166,
+  "positives": 15,
+  "threads": 2,
+  "rows_expected": 25896,
+  "rows_written": 25896,
+  "failures": 0,
+  "complete": true,
+  "idle_probe_ms": 1.3808500007144175,
+  "elapsed_min": 41.80181231101354,
+  "env": {
+    "python": "3.11.16",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "machine": "AMD64",
+    "cpu_count_logical": 16,
+    "cpu_count_physical": 10,
+    "ram_total_gb": 31.6
+  },
+  "onnxruntime": "1.32.0",
+  "registry": {
+    "fast_fp32": "29759d3efb379189a36f5e66b16b531dc9977a1fe83eeeed47497957d792a450",
+    "fast_int8": "1cb88113cb2ce53ace4bad2e76dc9c17d1f6679c3ae15f8a411bd7e0103e6f1a",
+    "enhanced_fast": "29759d3efb379189a36f5e66b16b531dc9977a1fe83eeeed47497957d792a450",
+    "highres_resnet": "75bbdb943907c49bc6ddb67cf4451a92dac34db1d2ae1c0822047b035d93bddb"
+  },
+  "measurements_sha256": "7671ab5ef39bf0cbe90c8a7ae609ba1a35167e423c06617f9a39916ed722b07f",
+  "finished_at": "2026-12-10T18:04:13+0200",
+  "timing_contract": "total_ms = quality features + preprocess (incl. CLAHE) + ONNX inference + postprocess; excludes decoding, disturbance generation, telemetry calls, orchestration, warm-up",
+  "cpu_ms_note": "process_cpu_ms uses time.process_time (Windows granularity ~15.6 ms); use aggregate means only"
+}

@@ -1,0 +1,49 @@
+{
+  "split": "profile",
+  "conditions": [
+    "clean",
+    "dark40",
+    "blur2"
+  ],
+  "loads": {
+    "idle": [
+      0,
+      1.0
+    ],
+    "medium": [
+      8,
+      1.0
+    ]
+  },
+  "repeats": 1,
+  "limit": 12,
+  "images": 12,
+  "positives": 6,
+  "threads": 2,
+  "rows_expected": 288,
+  "rows_written": 288,
+  "failures": 0,
+  "complete": true,
+  "idle_probe_ms": 3.047499994863756,
+  "elapsed_min": 0.18967471917470297,
+  "env": {
+    "python": "3.11.16",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "machine": "AMD64",
+    "cpu_count_logical": 16,
+    "cpu_count_physical": 10,
+    "ram_total_gb": 31.6
+  },
+  "onnxruntime": "1.32.0",
+  "registry": {
+    "fast_fp32": "29759d3efb379189a36f5e66b16b531dc9977a1fe83eeeed47497957d792a450",
+    "fast_int8": "1cb88113cb2ce53ace4bad2e76dc9c17d1f6679c3ae15f8a411bd7e0103e6f1a",
+    "enhanced_fast": "29759d3efb379189a36f5e66b16b531dc9977a1fe83eeeed47497957d792a450",
+    "highres_resnet": "8f2b74373653c703f9557cbe4bb520ec3d0058b036be3b212775f450955e6853"
+  },
+  "measurements_sha256": "aa361c4802a4ecaf159035cf17ac8d3bde2ab1625b009bc6305ff708a5290c6e",
+  "finished_at": "2026-12-10T16:51:57+0200",
+  "timing_contract": "total_ms = quality features + preprocess (incl. CLAHE) + ONNX inference + postprocess; excludes decoding, disturbance generation, telemetry calls, orchestration, warm-up",
+  "cpu_ms_note": "process_cpu_ms uses time.process_time (Windows granularity ~15.6 ms); use aggregate means only"
+}

@@ -1,0 +1,13 @@
+# Console output of the additional INT8 diagnostics run 2026-12-10 ~17:20 (validation split, 4 conditions x 110 images)
+# per-tensor static QDQ (MinMax, train calibration 128 images):
+u8s8_pertensor ba 0.5 mean|dp| 0.2696
+s8s8_pertensor ba 0.5088 mean|dp| 0.4185
+u8s8_pertensor_reduce ba 0.5025 mean|dp| 0.58
+# dynamic quantization (Conv/MatMul/Gemm):
+dyn_u8w ba 0.5275 mean|dp| 0.3553 ms/img 9.26 bytes 1696455
+dyn_s8w ba 0.4562 mean|dp| 0.337 ms/img 17.76 bytes 1696426
+fp32 ms/img 1.17
+# weight diagnosis: squeeze-excite fc1 convs have per-channel max |w| ratio up to 2.8e8 (median channel ~1e-8; 17 near-dead channels)
+ratio 2.77e+08 max 2.95 med 1.07e-08 dead 11 /features/features.4/block/block.2/fc1/Conv (24, 96, 1, 1)
+ratio 1.29e+07 max 2.71 med 2.1e-07 dead 0 /features/features.7/block/block.2/fc1/Conv (32, 120, 1, 1)
+ratio 3.22e+05 max 0.00283 med 8.79e-09 dead 6 /features/features.1/block/block.1/fc1/Conv (8, 16, 1, 1)

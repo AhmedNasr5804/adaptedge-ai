@@ -1,0 +1,12 @@
+{
+  "onnx": "mobilenet_int8.onnx",
+  "source": "mobilenet.onnx",
+  "format": "QDQ",
+  "per_channel": true,
+  "activations": "QInt8",
+  "weights": "QInt8",
+  "calibration_images": 128,
+  "calibration_source": "train split, half disturbed",
+  "sha256": "1cb88113cb2ce53ace4bad2e76dc9c17d1f6679c3ae15f8a411bd7e0103e6f1a",
+  "quantized_at": "2026-12-10T16:46:46+0200"
+}

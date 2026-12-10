@@ -1,0 +1,163 @@
+1
+00:00:03,000 --> 00:00:08,164
+A camera on a production line has a few milliseconds per board: pass it, or flag it.
+
+2
+00:00:08,164 --> 00:00:13,820
+The lighting changes, lenses get dirty, and the same small computer is busy with other jobs.
+
+3
+00:00:13,820 --> 00:00:16,586
+A single fixed model can't cover all of that.
+
+4
+00:00:16,586 --> 00:00:21,504
+Either it's slow on every board, or it misses defects when the image gets worse.
+
+5
+00:00:26,190 --> 00:00:30,313
+AdaptEdge AI treats each model as a tool and lets an agent choose.
+
+6
+00:00:30,313 --> 00:00:37,560
+It has four real ONNX tools: a fast MobileNet, an INT8 copy, a contrast-enhanced path, and a high-resolution ResNet.
+
+7
+00:00:37,560 --> 00:00:41,496
+For every board, the agent measures image quality and CPU load.
+
+8
+00:00:41,496 --> 00:00:45,057
+Learned predictors estimate each tool's risk and latency.
+
+9
+00:00:45,057 --> 00:00:54,990
+It picks the cheapest tool that meets both the deadline and the risk limit, checks the result, and when nothing is good enough, it hands the board to a person.
+
+10
+00:01:01,880 --> 00:01:07,192
+This is a real board from our validation split, and everything runs live in the browser.
+
+11
+00:01:07,192 --> 00:01:16,730
+Before any model runs, the agent scores all four tools: the chance of missing a defect, the chance of rejecting a good board, and the 95th-percentile latency.
+
+12
+00:01:16,730 --> 00:01:21,559
+The fast MobileNet is the cheapest option inside every limit, so it is selected.
+
+13
+00:01:21,559 --> 00:01:24,034
+It is confident, and the verdict is PASS.
+
+14
+00:01:24,034 --> 00:01:27,656
+Every step is written to a decision trace with reason codes.
+
+15
+00:01:32,510 --> 00:01:34,781
+Now the light drops to forty percent.
+
+16
+00:01:34,781 --> 00:01:36,930
+The agent sees the brightness fall.
+
+17
+00:01:36,930 --> 00:01:43,130
+It still tries the fast model first, but the score lands in the uncertain band, so it does not guess.
+
+18
+00:01:43,130 --> 00:01:49,453
+It retries once with a different tool: the contrast-enhanced path, which restores the image with CLAHE.
+
+19
+00:01:49,453 --> 00:01:52,338
+That result is confident, and the board passes.
+
+20
+00:01:52,338 --> 00:01:54,302
+One retry at most, never a loop.
+
+21
+00:02:00,590 --> 00:02:05,948
+Now the deadline is three hundred milliseconds and the CPU is idle, so every tool fits.
+
+22
+00:02:05,948 --> 00:02:10,751
+Next we feed the planner the heavy CPU load recorded on our profiling machine.
+
+23
+00:02:10,751 --> 00:02:14,322
+That input is replayed, so the page marks it as simulated.
+
+24
+00:02:14,322 --> 00:02:21,035
+The latency forecast for the ResNet jumps above one and a half seconds, and the enhanced path no longer fits.
+
+25
+00:02:21,035 --> 00:02:25,838
+The agent drops both and keeps the fast model, which still meets the deadline.
+
+26
+00:02:29,610 --> 00:02:35,654
+This defective board is shown under blur and low light together, a combination never seen in profiling.
+
+27
+00:02:35,654 --> 00:02:41,875
+The fast and enhanced tools are excluded because their predicted miss risk is above the two percent limit.
+
+28
+00:02:41,875 --> 00:02:47,156
+The ResNet does not fit the deadline, and the INT8 copy would reject too many good boards.
+
+29
+00:02:47,156 --> 00:02:53,904
+A human review costs less than any option left, so the agent asks a person, and explains why in English and Arabic.
+
+30
+00:02:53,904 --> 00:03:00,066
+The explanation is filled in from the decision trace, so it cannot change the verdict or invent a number.
+
+31
+00:03:07,180 --> 00:03:15,689
+We froze the policy, then ran the sealed test split once: 166 boards, 15 of them defective, seven visual conditions and two CPU loads.
+
+32
+00:03:15,689 --> 00:03:20,197
+Always using the fast model let 20 percent of defective boards through.
+
+33
+00:03:20,197 --> 00:03:24,198
+Always using the high-resolution ResNet let 31 percent through.
+
+34
+00:03:24,198 --> 00:03:30,865
+AdaptEdge let 6.7 percent through, and all of that was one board the fast model confidently calls normal.
+
+35
+00:03:30,865 --> 00:03:34,484
+The price is human review for about 30 percent of boards.
+
+36
+00:03:34,484 --> 00:03:37,596
+With 15 defective boards, the intervals are wide.
+
+37
+00:03:37,596 --> 00:03:44,644
+After the test we found a latency-table bug; this demo runs the fixed version, checked on validation data only.
+
+38
+00:03:51,630 --> 00:03:57,502
+AdaptEdge AI is a research prototype, and people stay responsible for production decisions.
+
+39
+00:03:57,502 --> 00:04:00,792
+Every number in this video comes from a logged run.
+
+40
+00:04:00,792 --> 00:04:06,341
+Next, we want quantization-aware training, more product types, and a real camera line.
+
+41
+00:04:06,341 --> 00:04:12,342
+From Ahmed Nasr, Youssef Allam and Omar Tamer, supervised by Doctor Mohamed Tolba: thank you.

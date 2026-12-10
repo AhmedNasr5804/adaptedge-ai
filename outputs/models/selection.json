@@ -1,0 +1,43 @@
+{
+  "rule": "max mean validation BA over 13 conditions; tie -> lower val loss",
+  "selected_at": "2026-12-10T17:14:49+0200",
+  "selection": {
+    "mobilenet": {
+      "run": "mobilenet_caug_s42",
+      "checkpoint": "outputs/runs/mobilenet_caug_s42/best.pt",
+      "val_ba_mean13": 0.9034615384615384,
+      "val_ba_clean": 0.985,
+      "candidates": [
+        {
+          "run": "mobilenet_caug_s42",
+          "val_ba_mean13": 0.9034615384615384,
+          "val_ba_clean": 0.985,
+          "val_loss": 0.1091707033779744,
+          "best_epoch": 14
+        },
+        {
+          "run": "mobilenet_plain_s42",
+          "val_ba_mean13": 0.7876923076923077,
+          "val_ba_clean": 0.9,
+          "val_loss": 0.2814791591808445,
+          "best_epoch": 8
+        }
+      ]
+    },
+    "resnet18": {
+      "run": "resnet_caug_s42",
+      "checkpoint": "outputs/runs/resnet_caug_s42/best.pt",
+      "val_ba_mean13": 0.9292307692307692,
+      "val_ba_clean": 0.935,
+      "candidates": [
+        {
+          "run": "resnet_caug_s42",
+          "val_ba_mean13": 0.9292307692307692,
+          "val_ba_clean": 0.935,
+          "val_loss": 0.11981699168130487,
+          "best_epoch": 11
+        }
+      ]
+    }
+  }
+}

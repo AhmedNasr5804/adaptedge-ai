@@ -1,0 +1,9 @@
+[eval] load idle: 1162 samples x 7 policies in 135s
+[eval] load heavy: 1162 samples x 7 policies in 292s
+adaptedge@150ms            FA 0.067 FR 0.020 cov 0.705 p50 15.2 p95 60.9
+adaptedge@50ms             FA 0.062 FR 0.020 cov 0.670 p50 14.5 p95 61.8
+always_enhanced            FA 0.457 FR 0.008 cov 1.000 p50 6.1 p95 33.3
+always_fast_fp32           FA 0.200 FR 0.044 cov 1.000 p50 3.2 p95 4.1
+always_fast_int8           FA 0.010 FR 0.992 cov 1.000 p50 8.7 p95 17.6
+always_highres             FA 0.305 FR 0.018 cov 1.000 p50 97.3 p95 145.5
+cascade_fast_to_highres    FA 0.143 FR 0.050 cov 1.000 p50 3.3 p95 112.5

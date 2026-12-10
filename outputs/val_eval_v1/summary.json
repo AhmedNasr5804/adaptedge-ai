@@ -1,0 +1,1234 @@
+{
+  "overall": {
+    "adaptedge@150ms": {
+      "n": 1540,
+      "false_accept_rate": 0.0,
+      "defect_caught_auto": 0.40714285714285714,
+      "defect_review_rate": 0.5928571428571429,
+      "false_reject_rate": 0.032857142857142856,
+      "coverage": 0.7311688311688311,
+      "selective_error": 0.04085257548845471,
+      "latency_p50_ms": 14.607800003432203,
+      "latency_p95_ms": 72.97398499795236,
+      "latency_mean_ms": 27.885033896046632,
+      "cpu_ms_mean": 141.77150974025975,
+      "ci95": {
+        "false_accept_rate": [
+          0.0,
+          0.0
+        ],
+        "defect_caught_auto": [
+          0.21428571428571427,
+          0.6224512987012987
+        ],
+        "defect_review_rate": [
+          0.37754870129870133,
+          0.7857142857142857
+        ],
+        "false_reject_rate": [
+          0.01488095238095238,
+          0.055162659123055166
+        ],
+        "coverage": [
+          0.6883116883116883,
+          0.7708116883116883
+        ],
+        "latency_p50_ms": [
+          12.99989999824902,
+          15.311599992855918
+        ],
+        "latency_p95_ms": [
+          69.72850499369083,
+          75.58909625635349
+        ],
+        "latency_mean_ms": [
+          26.9376521168894,
+          28.812406452685632
+        ]
+      }
+    },
+    "adaptedge@50ms": {
+      "n": 1540,
+      "false_accept_rate": 0.0,
+      "defect_caught_auto": 0.37857142857142856,
+      "defect_review_rate": 0.6214285714285714,
+      "false_reject_rate": 0.027857142857142858,
+      "coverage": 0.6525974025974026,
+      "selective_error": 0.03880597014925373,
+      "latency_p50_ms": 14.646249997895211,
+      "latency_p95_ms": 61.76561499523813,
+      "latency_mean_ms": 25.994761168764747,
+      "cpu_ms_mean": 136.13027597402598,
+      "ci95": {
+        "false_accept_rate": [
+          0.0,
+          0.0
+        ],
+        "defect_caught_auto": [
+          0.19916666666666666,
+          0.5850974025974026
+        ],
+        "defect_review_rate": [
+          0.41490259740259744,
+          0.8008333333333333
+        ],
+        "false_reject_rate": [
+          0.01218413393537156,
+          0.04689970244356946
+        ],
+        "coverage": [
+          0.6093344155844156,
+          0.6886525974025974
+        ],
+        "latency_p50_ms": [
+          13.086700011626817,
+          15.387781248682586
+        ],
+        "latency_p95_ms": [
+          58.7761849876551,
+          64.19332498844595
+        ],
+        "latency_mean_ms": [
+          25.474135512792728,
+          26.472021730526166
+        ]
+      }
+    },
+    "always_enhanced": {
+      "n": 1540,
+      "false_accept_rate": 0.32857142857142857,
+      "defect_caught_auto": 0.6714285714285714,
+      "defect_review_rate": 0.0,
+      "false_reject_rate": 0.03,
+      "coverage": 1.0,
+      "selective_error": 0.05714285714285714,
+      "latency_p50_ms": 5.954400003247429,
+      "latency_p95_ms": 42.40245500550372,
+      "latency_mean_ms": 12.355429415520003,
+      "cpu_ms_mean": 59.1213474025974,
+      "ci95": {
+        "false_accept_rate": [
+          0.08446428571428571,
+          0.6023076923076922
+        ],
+        "defect_caught_auto": [
+          0.3976923076923077,
+          0.9155357142857142
+        ],
+        "defect_review_rate": [
+          0.0,
+          0.0
+        ],
+        "false_reject_rate": [
+          0.010533664934559704,
+          0.053846736714487774
+        ],
+        "coverage": [
+          1.0,
+          1.0
+        ],
+        "latency_p50_ms": [
+          5.611600005067885,
+          6.41314999666065
+        ],
+        "latency_p95_ms": [
+          40.44893000027513,
+          44.565994994627545
+        ],
+        "latency_mean_ms": [
+          11.658479920519927,
+          12.989155844248176
+        ]
+      }
+    },
+    "always_fast_fp32": {
+      "n": 1540,
+      "false_accept_rate": 0.17142857142857143,
+      "defect_caught_auto": 0.8285714285714286,
+      "defect_review_rate": 0.0,
+      "false_reject_rate": 0.06714285714285714,
+      "coverage": 1.0,
+      "selective_error": 0.07662337662337662,
+      "latency_p50_ms": 3.32949999574339,
+      "latency_p95_ms": 20.824905003246386,
+      "latency_mean_ms": 4.819574545550707,
+      "cpu_ms_mean": 27.201704545454547,
+      "ci95": {
+        "false_accept_rate": [
+          0.01906887755102041,
+          0.3441071428571428
+        ],
+        "defect_caught_auto": [
+          0.6558928571428572,
+          0.9809311224489795
+        ],
+        "defect_review_rate": [
+          0.0,
+          0.0
+        ],
+        "false_reject_rate": [
+          0.037319044729542304,
+          0.10050767831885228
+        ],
+        "coverage": [
+          1.0,
+          1.0
+        ],
+        "latency_p50_ms": [
+          3.285649999997986,
+          3.3641512511167093
+        ],
+        "latency_p95_ms": [
+          12.452103876312307,
+          23.05210999184055
+        ],
+        "latency_mean_ms": [
+          4.542647722381218,
+          5.162008613660165
+        ]
+      }
+    },
+    "always_fast_int8": {
+      "n": 1540,
+      "false_accept_rate": 0.0,
+      "defect_caught_auto": 1.0,
+      "defect_review_rate": 0.0,
+      "false_reject_rate": 0.9928571428571429,
+      "coverage": 1.0,
+      "selective_error": 0.9025974025974026,
+      "latency_p50_ms": 9.118550005950965,
+      "latency_p95_ms": 43.169845003285424,
+      "latency_mean_ms": 13.561163441413733,
+      "cpu_ms_mean": 80.71225649350649,
+      "ci95": {
+        "false_accept_rate": [
+          0.0,
+          0.0
+        ],
+        "defect_caught_auto": [
+          1.0,
+          1.0
+        ],
+        "defect_review_rate": [
+          0.0,
+          0.0
+        ],
+        "false_reject_rate": [
+          0.9857814710042433,
+          0.9985422740524781
+        ],
+        "coverage": [
+          1.0,
+          1.0
+        ],
+        "latency_p50_ms": [
+          8.958550002716947,
+          9.292853752594965
+        ],
+        "latency_p95_ms": [
+          39.45672236770406,
+          58.629581499589996
+        ],
+        "latency_mean_ms": [
+          12.897701569762086,
+          14.203386597193882
+        ]
+      }
+    },
+    "always_highres": {
+      "n": 1540,
+      "false_accept_rate": 0.22857142857142856,
+      "defect_caught_auto": 0.7714285714285715,
+      "defect_review_rate": 0.0,
+      "false_reject_rate": 0.027142857142857142,
+      "coverage": 1.0,
+      "selective_error": 0.045454545454545456,
+      "latency_p50_ms": 89.39039999677334,
+      "latency_p95_ms": 222.88491998988275,
+      "latency_mean_ms": 118.66768363628131,
+      "cpu_ms_mean": 663.474025974026,
+      "ci95": {
+        "false_accept_rate": [
+          0.14285714285714285,
+          0.4
+        ],
+        "defect_caught_auto": [
+          0.6,
+          0.8571428571428571
+        ],
+        "defect_review_rate": [
+          0.0,
+          0.0
+        ],
+        "false_reject_rate": [
+          0.007142857142857143,
+          0.052942194403534606
+        ],
+        "coverage": [
+          1.0,
+          1.0
+        ],
+        "latency_p50_ms": [
+          85.06862875001389,
+          91.81115624560334
+        ],
+        "latency_p95_ms": [
+          166.76574687053284,
+          594.8134915019181
+        ],
+        "latency_mean_ms": [
+          113.43337523364248,
+          124.86818495605532
+        ]
+      }
+    },
+    "cascade_fast_to_highres": {
+      "n": 1540,
+      "false_accept_rate": 0.1,
+      "defect_caught_auto": 0.9,
+      "defect_review_rate": 0.0,
+      "false_reject_rate": 0.07285714285714286,
+      "coverage": 1.0,
+      "selective_error": 0.07532467532467532,
+      "latency_p50_ms": 3.5025499964831397,
+      "latency_p95_ms": 121.18293500025173,
+      "latency_mean_ms": 19.398887402717442,
+      "cpu_ms_mean": 108.37053571428571,
+      "ci95": {
+        "false_accept_rate": [
+          0.0,
+          0.20634920634920634
+        ],
+        "defect_caught_auto": [
+          0.7936507936507936,
+          1.0
+        ],
+        "defect_review_rate": [
+          0.0,
+          0.0
+        ],
+        "false_reject_rate": [
+          0.04110882928952236,
+          0.10912024603655895
+        ],
+        "coverage": [
+          1.0,
+          1.0
+        ],
+        "latency_p50_ms": [
+          3.4647162494366057,
+          3.5474762500598445
+        ],
+        "latency_p95_ms": [
+          116.70455000203219,
+          125.22846687192212
+        ],
+        "latency_mean_ms": [
+          16.916163453071885,
+          22.20635411200561
+        ]
+      }
+    }
+  },
+  "by_load": {
+    "adaptedge@150ms": {
+      "heavy": {
+        "n": 770,
+        "false_accept_rate": 0.0,
+        "defect_caught_auto": 0.4,
+        "defect_review_rate": 0.6,
+        "false_reject_rate": 0.032857142857142856,
+        "coverage": 0.7298701298701299,
+        "selective_error": 0.04092526690391459,
+        "latency_p50_ms": 41.75945000315551,
+        "latency_p95_ms": 81.33663000189695,
+        "latency_mean_ms": 44.98941506494998,
+        "cpu_ms_mean": 141.21347402597402
+      },
+      "idle": {
+        "n": 770,
+        "false_accept_rate": 0.0,
+        "defect_caught_auto": 0.4142857142857143,
+        "defect_review_rate": 0.5857142857142857,
+        "false_reject_rate": 0.032857142857142856,
+        "coverage": 0.7324675324675325,
+        "selective_error": 0.040780141843971635,
+        "latency_p50_ms": 10.815499997988809,
+        "latency_p95_ms": 13.686525000230146,
+        "latency_mean_ms": 10.78065272714329,
+        "cpu_ms_mean": 142.32954545454547
+      }
+    },
+    "adaptedge@50ms": {
+      "heavy": {
+        "n": 770,
+        "false_accept_rate": 0.0,
+        "defect_caught_auto": 0.34285714285714286,
+        "defect_review_rate": 0.6571428571428571,
+        "false_reject_rate": 0.024285714285714285,
+        "coverage": 0.5753246753246753,
+        "selective_error": 0.03837471783295711,
+        "latency_p50_ms": 42.273349994502496,
+        "latency_p95_ms": 72.15983000642154,
+        "latency_mean_ms": 41.639205194875906,
+        "cpu_ms_mean": 136.4650974025974
+      },
+      "idle": {
+        "n": 770,
+        "false_accept_rate": 0.0,
+        "defect_caught_auto": 0.4142857142857143,
+        "defect_review_rate": 0.5857142857142857,
+        "false_reject_rate": 0.03142857142857143,
+        "coverage": 0.7298701298701299,
+        "selective_error": 0.03914590747330961,
+        "latency_p50_ms": 10.735249998106156,
+        "latency_p95_ms": 12.799310002446871,
+        "latency_mean_ms": 10.350317142653587,
+        "cpu_ms_mean": 135.79545454545453
+      }
+    },
+    "always_enhanced": {
+      "heavy": {
+        "n": 770,
+        "false_accept_rate": 0.32857142857142857,
+        "defect_caught_auto": 0.6714285714285714,
+        "defect_review_rate": 0.0,
+        "false_reject_rate": 0.03,
+        "coverage": 1.0,
+        "selective_error": 0.05714285714285714,
+        "latency_p50_ms": 10.585050004010554,
+        "latency_p95_ms": 50.855694994243095,
+        "latency_mean_ms": 20.295779091002142,
+        "cpu_ms_mean": 61.627435064935064
+      },
+      "idle": {
+        "n": 770,
+        "false_accept_rate": 0.32857142857142857,
+        "defect_caught_auto": 0.6714285714285714,
+        "defect_review_rate": 0.0,
+        "false_reject_rate": 0.03,
+        "coverage": 1.0,
+        "selective_error": 0.05714285714285714,
+        "latency_p50_ms": 4.404100000101607,
+        "latency_p95_ms": 4.9893199960934,
+        "latency_mean_ms": 4.415079740037863,
+        "cpu_ms_mean": 56.61525974025974
+      }
+    },
+    "always_fast_fp32": {
+      "heavy": {
+        "n": 770,
+        "false_accept_rate": 0.17142857142857143,
+        "defect_caught_auto": 0.8285714285714286,
+        "defect_review_rate": 0.0,
+        "false_reject_rate": 0.06714285714285714,
+        "coverage": 1.0,
+        "selective_error": 0.07662337662337662,
+        "latency_p50_ms": 3.9270499983103946,
+        "latency_p95_ms": 28.739619999396364,
+        "latency_mean_ms": 6.880177013170089,
+        "cpu_ms_mean": 16.396103896103895
+      },
+      "idle": {
+        "n": 770,
+        "false_accept_rate": 0.17142857142857143,
+        "defect_caught_auto": 0.8285714285714286,
+        "defect_review_rate": 0.0,
+        "false_reject_rate": 0.06714285714285714,
+        "coverage": 1.0,
+        "selective_error": 0.07662337662337662,
+        "latency_p50_ms": 2.746450001723133,
+        "latency_p95_ms": 3.284824996080715,
+        "latency_mean_ms": 2.758972077931326,
+        "cpu_ms_mean": 38.0073051948052
+      }
+    },
+    "always_fast_int8": {
+      "heavy": {
+        "n": 770,
+        "false_accept_rate": 0.0,
+        "defect_caught_auto": 1.0,
+        "defect_review_rate": 0.0,
+        "false_reject_rate": 0.9928571428571429,
+        "coverage": 1.0,
+        "selective_error": 0.9025974025974026,
+        "latency_p50_ms": 11.58220000070287,
+        "latency_p95_ms": 66.27587000621133,
+        "latency_mean_ms": 19.675782727313457,
+        "cpu_ms_mean": 57.3051948051948
+      },
+      "idle": {
+        "n": 770,
+        "false_accept_rate": 0.0,
+        "defect_caught_auto": 1.0,
+        "defect_review_rate": 0.0,
+        "false_reject_rate": 0.9928571428571429,
+        "coverage": 1.0,
+        "selective_error": 0.9025974025974026,
+        "latency_p50_ms": 7.4005500064231455,
+        "latency_p95_ms": 8.683079998445464,
+        "latency_mean_ms": 7.446544155514006,
+        "cpu_ms_mean": 104.11931818181819
+      }
+    },
+    "always_highres": {
+      "heavy": {
+        "n": 770,
+        "false_accept_rate": 0.22857142857142856,
+        "defect_caught_auto": 0.7714285714285715,
+        "defect_review_rate": 0.0,
+        "false_reject_rate": 0.027142857142857142,
+        "coverage": 1.0,
+        "selective_error": 0.045454545454545456,
+        "latency_p50_ms": 124.66880000283709,
+        "latency_p95_ms": 632.2013950019026,
+        "latency_mean_ms": 171.93329558420893,
+        "cpu_ms_mean": 467.04545454545456
+      },
+      "idle": {
+        "n": 770,
+        "false_accept_rate": 0.22857142857142856,
+        "defect_caught_auto": 0.7714285714285715,
+        "defect_review_rate": 0.0,
+        "false_reject_rate": 0.027142857142857142,
+        "coverage": 1.0,
+        "selective_error": 0.045454545454545456,
+        "latency_p50_ms": 63.61785000626696,
+        "latency_p95_ms": 85.27081500069468,
+        "latency_mean_ms": 65.4020716883537,
+        "cpu_ms_mean": 859.9025974025974
+      }
+    },
+    "cascade_fast_to_highres": {
+      "heavy": {
+        "n": 770,
+        "false_accept_rate": 0.1,
+        "defect_caught_auto": 0.9,
+        "defect_review_rate": 0.0,
+        "false_reject_rate": 0.07285714285714286,
+        "coverage": 1.0,
+        "selective_error": 0.07532467532467532,
+        "latency_p50_ms": 4.005249997135252,
+        "latency_p95_ms": 137.41379999773918,
+        "latency_mean_ms": 27.859534545614107,
+        "cpu_ms_mean": 79.09902597402598
+      },
+      "idle": {
+        "n": 770,
+        "false_accept_rate": 0.1,
+        "defect_caught_auto": 0.9,
+        "defect_review_rate": 0.0,
+        "false_reject_rate": 0.07285714285714286,
+        "coverage": 1.0,
+        "selective_error": 0.07532467532467532,
+        "latency_p50_ms": 2.798499997879844,
+        "latency_p95_ms": 67.13776000178768,
+        "latency_mean_ms": 10.938240259820777,
+        "cpu_ms_mean": 137.64204545454547
+      }
+    }
+  },
+  "by_condition": {
+    "adaptedge@150ms": {
+      "blur2_dark40": {
+        "n": 220,
+        "false_accept_rate": 0.0,
+        "defect_caught_auto": 0.0,
+        "defect_review_rate": 1.0,
+        "false_reject_rate": 0.0,
+        "coverage": 0.0,
+        "selective_error": NaN,
+        "latency_p50_ms": 11.465849995147437,
+        "latency_p95_ms": 57.44836499943627,
+        "latency_mean_ms": 23.49258045433089,
+        "cpu_ms_mean": 116.6903409090909
+      },
+      "blur3": {
+        "n": 220,
+        "false_accept_rate": 0.0,
+        "defect_caught_auto": 0.6,
+        "defect_review_rate": 0.4,
+        "false_reject_rate": 0.06,
+        "coverage": 0.9454545454545454,
+        "selective_error": 0.057692307692307696,
+        "latency_p50_ms": 15.998049995687325,
+        "latency_p95_ms": 75.21871500866835,
+        "latency_mean_ms": 30.31504818116611,
+        "cpu_ms_mean": 147.8693181818182
+      },
+      "clean": {
+        "n": 220,
+        "false_accept_rate": 0.0,
+        "defect_caught_auto": 0.6,
+        "defect_review_rate": 0.4,
+        "false_reject_rate": 0.03,
+        "coverage": 0.9272727272727272,
+        "selective_error": 0.029411764705882353,
+        "latency_p50_ms": 15.739249996840954,
+        "latency_p95_ms": 75.08413999748882,
+        "latency_mean_ms": 28.676259091166273,
+        "cpu_ms_mean": 138.92045454545453
+      },
+      "dark40": {
+        "n": 220,
+        "false_accept_rate": 0.0,
+        "defect_caught_auto": 0.2,
+        "defect_review_rate": 0.8,
+        "false_reject_rate": 0.05,
+        "coverage": 0.7272727272727273,
+        "selective_error": 0.0625,
+        "latency_p50_ms": 15.804050002770964,
+        "latency_p95_ms": 79.2008499971415,
+        "latency_mean_ms": 27.50099363593935,
+        "cpu_ms_mean": 140.8380681818182
+      },
+      "jpeg20": {
+        "n": 220,
+        "false_accept_rate": 0.0,
+        "defect_caught_auto": 0.65,
+        "defect_review_rate": 0.35,
+        "false_reject_rate": 0.03,
+        "coverage": 0.9,
+        "selective_error": 0.030303030303030304,
+        "latency_p50_ms": 15.820650005480275,
+        "latency_p95_ms": 73.37801499306799,
+        "latency_mean_ms": 29.806651363667864,
+        "cpu_ms_mean": 154.33238636363637
+      },
+      "noise30": {
+        "n": 220,
+        "false_accept_rate": 0.0,
+        "defect_caught_auto": 0.4,
+        "defect_review_rate": 0.6,
+        "false_reject_rate": 0.04,
+        "coverage": 0.8272727272727273,
+        "selective_error": 0.04395604395604396,
+        "latency_p50_ms": 12.875899999926332,
+        "latency_p95_ms": 71.90606501317234,
+        "latency_mean_ms": 27.577176818489203,
+        "cpu_ms_mean": 142.11647727272728
+      },
+      "noise30_jpeg40": {
+        "n": 220,
+        "false_accept_rate": 0.0,
+        "defect_caught_auto": 0.4,
+        "defect_review_rate": 0.6,
+        "false_reject_rate": 0.02,
+        "coverage": 0.7909090909090909,
+        "selective_error": 0.022988505747126436,
+        "latency_p50_ms": 12.959250001586042,
+        "latency_p95_ms": 72.16503999370613,
+        "latency_mean_ms": 27.826527727566745,
+        "cpu_ms_mean": 151.63352272727272
+      }
+    },
+    "adaptedge@50ms": {
+      "blur2_dark40": {
+        "n": 220,
+        "false_accept_rate": 0.0,
+        "defect_caught_auto": 0.0,
+        "defect_review_rate": 1.0,
+        "false_reject_rate": 0.0,
+        "coverage": 0.0,
+        "selective_error": NaN,
+        "latency_p50_ms": 11.943300007260405,
+        "latency_p95_ms": 58.226039990404374,
+        "latency_mean_ms": 23.5779754546291,
+        "cpu_ms_mean": 121.23579545454545
+      },
+      "blur3": {
+        "n": 220,
+        "false_accept_rate": 0.0,
+        "defect_caught_auto": 0.6,
+        "defect_review_rate": 0.4,
+        "false_reject_rate": 0.045,
+        "coverage": 0.8181818181818182,
+        "selective_error": 0.05,
+        "latency_p50_ms": 15.341199999966193,
+        "latency_p95_ms": 62.278090000472716,
+        "latency_mean_ms": 27.27020409061383,
+        "cpu_ms_mean": 135.58238636363637
+      },
+      "clean": {
+        "n": 220,
+        "false_accept_rate": 0.0,
+        "defect_caught_auto": 0.55,
+        "defect_review_rate": 0.45,
+        "false_reject_rate": 0.025,
+        "coverage": 0.8136363636363636,
+        "selective_error": 0.027932960893854747,
+        "latency_p50_ms": 15.181949995167088,
+        "latency_p95_ms": 61.676784986775594,
+        "latency_mean_ms": 26.417567726788217,
+        "cpu_ms_mean": 140.69602272727272
+      },
+      "dark40": {
+        "n": 220,
+        "false_accept_rate": 0.0,
+        "defect_caught_auto": 0.15,
+        "defect_review_rate": 0.85,
+        "false_reject_rate": 0.05,
+        "coverage": 0.6590909090909091,
+        "selective_error": 0.06896551724137931,
+        "latency_p50_ms": 15.522100002272055,
+        "latency_p95_ms": 65.60184001064043,
+        "latency_mean_ms": 26.813305908911968,
+        "cpu_ms_mean": 143.1818181818182
+      },
+      "jpeg20": {
+        "n": 220,
+        "false_accept_rate": 0.0,
+        "defect_caught_auto": 0.6,
+        "defect_review_rate": 0.4,
+        "false_reject_rate": 0.03,
+        "coverage": 0.7954545454545454,
+        "selective_error": 0.03428571428571429,
+        "latency_p50_ms": 15.497599997615907,
+        "latency_p95_ms": 62.03265499425461,
+        "latency_mean_ms": 26.993922272694444,
+        "cpu_ms_mean": 146.23579545454547
+      },
+      "noise30": {
+        "n": 220,
+        "false_accept_rate": 0.0,
+        "defect_caught_auto": 0.4,
+        "defect_review_rate": 0.6,
+        "false_reject_rate": 0.035,
+        "coverage": 0.7545454545454545,
+        "selective_error": 0.04216867469879518,
+        "latency_p50_ms": 13.613650000479538,
+        "latency_p95_ms": 56.363560010504436,
+        "latency_mean_ms": 25.475238181653285,
+        "cpu_ms_mean": 128.125
+      },
+      "noise30_jpeg40": {
+        "n": 220,
+        "false_accept_rate": 0.0,
+        "defect_caught_auto": 0.35,
+        "defect_review_rate": 0.65,
+        "false_reject_rate": 0.01,
+        "coverage": 0.7272727272727273,
+        "selective_error": 0.0125,
+        "latency_p50_ms": 13.196700005210005,
+        "latency_p95_ms": 62.92753499001258,
+        "latency_mean_ms": 25.415114546062384,
+        "cpu_ms_mean": 137.85511363636363
+      }
+    },
+    "always_enhanced": {
+      "blur2_dark40": {
+        "n": 220,
+        "false_accept_rate": 0.3,
+        "defect_caught_auto": 0.7,
+        "defect_review_rate": 0.0,
+        "false_reject_rate": 0.04,
+        "coverage": 1.0,
+        "selective_error": 0.06363636363636363,
+        "latency_p50_ms": 6.077950005419552,
+        "latency_p95_ms": 40.80469000473385,
+        "latency_mean_ms": 11.628614544976948,
+        "cpu_ms_mean": 57.17329545454545
+      },
+      "blur3": {
+        "n": 220,
+        "false_accept_rate": 0.2,
+        "defect_caught_auto": 0.8,
+        "defect_review_rate": 0.0,
+        "false_reject_rate": 0.04,
+        "coverage": 1.0,
+        "selective_error": 0.05454545454545454,
+        "latency_p50_ms": 5.758499995863531,
+        "latency_p95_ms": 43.92796499159884,
+        "latency_mean_ms": 13.849595455130013,
+        "cpu_ms_mean": 62.28693181818182
+      },
+      "clean": {
+        "n": 220,
+        "false_accept_rate": 0.3,
+        "defect_caught_auto": 0.7,
+        "defect_review_rate": 0.0,
+        "false_reject_rate": 0.03,
+        "coverage": 1.0,
+        "selective_error": 0.05454545454545454,
+        "latency_p50_ms": 5.95084999804385,
+        "latency_p95_ms": 41.879910006537074,
+        "latency_mean_ms": 11.896162727167724,
+        "cpu_ms_mean": 54.90056818181818
+      },
+      "dark40": {
+        "n": 220,
+        "false_accept_rate": 0.2,
+        "defect_caught_auto": 0.8,
+        "defect_review_rate": 0.0,
+        "false_reject_rate": 0.07,
+        "coverage": 1.0,
+        "selective_error": 0.08181818181818182,
+        "latency_p50_ms": 6.052100005035754,
+        "latency_p95_ms": 44.69959999478303,
+        "latency_mean_ms": 13.15657681770972,
+        "cpu_ms_mean": 55.61079545454545
+      },
+      "jpeg20": {
+        "n": 220,
+        "false_accept_rate": 0.3,
+        "defect_caught_auto": 0.7,
+        "defect_review_rate": 0.0,
+        "false_reject_rate": 0.02,
+        "coverage": 1.0,
+        "selective_error": 0.045454545454545456,
+        "latency_p50_ms": 6.21194999985164,
+        "latency_p95_ms": 41.88189500564476,
+        "latency_mean_ms": 12.021544091112446,
+        "cpu_ms_mean": 58.30965909090909
+      },
+      "noise30": {
+        "n": 220,
+        "false_accept_rate": 0.6,
+        "defect_caught_auto": 0.4,
+        "defect_review_rate": 0.0,
+        "false_reject_rate": 0.01,
+        "coverage": 1.0,
+        "selective_error": 0.06363636363636363,
+        "latency_p50_ms": 6.1091000025044195,
+        "latency_p95_ms": 42.64847000886218,
+        "latency_mean_ms": 12.311554999773348,
+        "cpu_ms_mean": 58.80681818181818
+      },
+      "noise30_jpeg40": {
+        "n": 220,
+        "false_accept_rate": 0.4,
+        "defect_caught_auto": 0.6,
+        "defect_review_rate": 0.0,
+        "false_reject_rate": 0.0,
+        "coverage": 1.0,
+        "selective_error": 0.03636363636363636,
+        "latency_p50_ms": 5.569050001213327,
+        "latency_p95_ms": 39.316240000334794,
+        "latency_mean_ms": 11.62395727276982,
+        "cpu_ms_mean": 66.76136363636364
+      }
+    },
+    "always_fast_fp32": {
+      "blur2_dark40": {
+        "n": 220,
+        "false_accept_rate": 0.1,
+        "defect_caught_auto": 0.9,
+        "defect_review_rate": 0.0,
+        "false_reject_rate": 0.23,
+        "coverage": 1.0,
+        "selective_error": 0.21818181818181817,
+        "latency_p50_ms": 3.4084999933838844,
+        "latency_p95_ms": 20.479580000392154,
+        "latency_mean_ms": 4.834007272504757,
+        "cpu_ms_mean": 20.667613636363637
+      },
+      "blur3": {
+        "n": 220,
+        "false_accept_rate": 0.2,
+        "defect_caught_auto": 0.8,
+        "defect_review_rate": 0.0,
+        "false_reject_rate": 0.03,
+        "coverage": 1.0,
+        "selective_error": 0.045454545454545456,
+        "latency_p50_ms": 3.3307499907095917,
+        "latency_p95_ms": 23.456415007967724,
+        "latency_mean_ms": 5.416475908780492,
+        "cpu_ms_mean": 33.66477272727273
+      },
+      "clean": {
+        "n": 220,
+        "false_accept_rate": 0.0,
+        "defect_caught_auto": 1.0,
+        "defect_review_rate": 0.0,
+        "false_reject_rate": 0.03,
+        "coverage": 1.0,
+        "selective_error": 0.02727272727272727,
+        "latency_p50_ms": 3.2134499997482635,
+        "latency_p95_ms": 17.07407999710993,
+        "latency_mean_ms": 4.750485000443984,
+        "cpu_ms_mean": 21.803977272727273
+      },
+      "dark40": {
+        "n": 220,
+        "false_accept_rate": 0.2,
+        "defect_caught_auto": 0.8,
+        "defect_review_rate": 0.0,
+        "false_reject_rate": 0.08,
+        "coverage": 1.0,
+        "selective_error": 0.09090909090909091,
+        "latency_p50_ms": 3.285649996541906,
+        "latency_p95_ms": 17.89939499503814,
+        "latency_mean_ms": 4.633115454635117,
+        "cpu_ms_mean": 25.568181818181817
+      },
+      "jpeg20": {
+        "n": 220,
+        "false_accept_rate": 0.1,
+        "defect_caught_auto": 0.9,
+        "defect_review_rate": 0.0,
+        "false_reject_rate": 0.03,
+        "coverage": 1.0,
+        "selective_error": 0.03636363636363636,
+        "latency_p50_ms": 3.386650001630187,
+        "latency_p95_ms": 17.322830001648942,
+        "latency_mean_ms": 4.968318636780499,
+        "cpu_ms_mean": 31.463068181818183
+      },
+      "noise30": {
+        "n": 220,
+        "false_accept_rate": 0.3,
+        "defect_caught_auto": 0.7,
+        "defect_review_rate": 0.0,
+        "false_reject_rate": 0.05,
+        "coverage": 1.0,
+        "selective_error": 0.07272727272727272,
+        "latency_p50_ms": 3.3580000017536804,
+        "latency_p95_ms": 6.775684998137668,
+        "latency_mean_ms": 4.498276818511923,
+        "cpu_ms_mean": 28.125
+      },
+      "noise30_jpeg40": {
+        "n": 220,
+        "false_accept_rate": 0.3,
+        "defect_caught_auto": 0.7,
+        "defect_review_rate": 0.0,
+        "false_reject_rate": 0.02,
+        "coverage": 1.0,
+        "selective_error": 0.045454545454545456,
+        "latency_p50_ms": 3.2304500055033714,
+        "latency_p95_ms": 7.633765004720501,
+        "latency_mean_ms": 4.636342727198181,
+        "cpu_ms_mean": 29.119318181818183
+      }
+    },
+    "always_fast_int8": {
+      "blur2_dark40": {
+        "n": 220,
+        "false_accept_rate": 0.0,
+        "defect_caught_auto": 1.0,
+        "defect_review_rate": 0.0,
+        "false_reject_rate": 1.0,
+        "coverage": 1.0,
+        "selective_error": 0.9090909090909091,
+        "latency_p50_ms": 9.19554999563843,
+        "latency_p95_ms": 33.36912499580646,
+        "latency_mean_ms": 12.362989090682028,
+        "cpu_ms_mean": 80.89488636363636
+      },
+      "blur3": {
+        "n": 220,
+        "false_accept_rate": 0.0,
+        "defect_caught_auto": 1.0,
+        "defect_review_rate": 0.0,
+        "false_reject_rate": 1.0,
+        "coverage": 1.0,
+        "selective_error": 0.9090909090909091,
+        "latency_p50_ms": 9.154699997452553,
+        "latency_p95_ms": 60.110699994402225,
+        "latency_mean_ms": 14.384656363770112,
+        "cpu_ms_mean": 82.3153409090909
+      },
+      "clean": {
+        "n": 220,
+        "false_accept_rate": 0.0,
+        "defect_caught_auto": 1.0,
+        "defect_review_rate": 0.0,
+        "false_reject_rate": 1.0,
+        "coverage": 1.0,
+        "selective_error": 0.9090909090909091,
+        "latency_p50_ms": 9.094199995161034,
+        "latency_p95_ms": 52.37162001139947,
+        "latency_mean_ms": 14.026229999581119,
+        "cpu_ms_mean": 79.1903409090909
+      },
+      "dark40": {
+        "n": 220,
+        "false_accept_rate": 0.0,
+        "defect_caught_auto": 1.0,
+        "defect_review_rate": 0.0,
+        "false_reject_rate": 0.95,
+        "coverage": 1.0,
+        "selective_error": 0.8636363636363636,
+        "latency_p50_ms": 9.224900000845082,
+        "latency_p95_ms": 42.656604990770354,
+        "latency_mean_ms": 13.887017726929942,
+        "cpu_ms_mean": 78.97727272727273
+      },
+      "jpeg20": {
+        "n": 220,
+        "false_accept_rate": 0.0,
+        "defect_caught_auto": 1.0,
+        "defect_review_rate": 0.0,
+        "false_reject_rate": 1.0,
+        "coverage": 1.0,
+        "selective_error": 0.9090909090909091,
+        "latency_p50_ms": 9.084850004001055,
+        "latency_p95_ms": 41.98866000515407,
+        "latency_mean_ms": 14.010513636921216,
+        "cpu_ms_mean": 82.5284090909091
+      },
+      "noise30": {
+        "n": 220,
+        "false_accept_rate": 0.0,
+        "defect_caught_auto": 1.0,
+        "defect_review_rate": 0.0,
+        "false_reject_rate": 1.0,
+        "coverage": 1.0,
+        "selective_error": 0.9090909090909091,
+        "latency_p50_ms": 8.985300002677832,
+        "latency_p95_ms": 40.70726999416363,
+        "latency_mean_ms": 13.941778181337709,
+        "cpu_ms_mean": 87.07386363636364
+      },
+      "noise30_jpeg40": {
+        "n": 220,
+        "false_accept_rate": 0.0,
+        "defect_caught_auto": 1.0,
+        "defect_review_rate": 0.0,
+        "false_reject_rate": 1.0,
+        "coverage": 1.0,
+        "selective_error": 0.9090909090909091,
+        "latency_p50_ms": 8.802199998172,
+        "latency_p95_ms": 34.536549994663744,
+        "latency_mean_ms": 12.314959090674,
+        "cpu_ms_mean": 74.00568181818181
+      }
+    },
+    "always_highres": {
+      "blur2_dark40": {
+        "n": 220,
+        "false_accept_rate": 1.0,
+        "defect_caught_auto": 0.0,
+        "defect_review_rate": 0.0,
+        "false_reject_rate": 0.0,
+        "coverage": 1.0,
+        "selective_error": 0.09090909090909091,
+        "latency_p50_ms": 92.13454999553505,
+        "latency_p95_ms": 176.9621999970693,
+        "latency_mean_ms": 109.84743181781431,
+        "cpu_ms_mean": 637.0028409090909
+      },
+      "blur3": {
+        "n": 220,
+        "false_accept_rate": 0.1,
+        "defect_caught_auto": 0.9,
+        "defect_review_rate": 0.0,
+        "false_reject_rate": 0.06,
+        "coverage": 1.0,
+        "selective_error": 0.06363636363636363,
+        "latency_p50_ms": 95.76299999753246,
+        "latency_p95_ms": 628.5346549921087,
+        "latency_mean_ms": 129.8095890911513,
+        "cpu_ms_mean": 660.9375
+      },
+      "clean": {
+        "n": 220,
+        "false_accept_rate": 0.1,
+        "defect_caught_auto": 0.9,
+        "defect_review_rate": 0.0,
+        "false_reject_rate": 0.03,
+        "coverage": 1.0,
+        "selective_error": 0.03636363636363636,
+        "latency_p50_ms": 83.05375000054482,
+        "latency_p95_ms": 344.20105499229527,
+        "latency_mean_ms": 123.47872954547215,
+        "cpu_ms_mean": 653.0539772727273
+      },
+      "dark40": {
+        "n": 220,
+        "false_accept_rate": 0.1,
+        "defect_caught_auto": 0.9,
+        "defect_review_rate": 0.0,
+        "false_reject_rate": 0.0,
+        "coverage": 1.0,
+        "selective_error": 0.00909090909090909,
+        "latency_p50_ms": 91.58790000219597,
+        "latency_p95_ms": 212.5743099924866,
+        "latency_mean_ms": 122.06343999959327,
+        "cpu_ms_mean": 668.9630681818181
+      },
+      "jpeg20": {
+        "n": 220,
+        "false_accept_rate": 0.1,
+        "defect_caught_auto": 0.9,
+        "defect_review_rate": 0.0,
+        "false_reject_rate": 0.04,
+        "coverage": 1.0,
+        "selective_error": 0.045454545454545456,
+        "latency_p50_ms": 83.19350000238046,
+        "latency_p95_ms": 180.5354800118943,
+        "latency_mean_ms": 117.85268999982773,
+        "cpu_ms_mean": 679.0482954545455
+      },
+      "noise30": {
+        "n": 220,
+        "false_accept_rate": 0.1,
+        "defect_caught_auto": 0.9,
+        "defect_review_rate": 0.0,
+        "false_reject_rate": 0.04,
+        "coverage": 1.0,
+        "selective_error": 0.045454545454545456,
+        "latency_p50_ms": 89.39039999677334,
+        "latency_p95_ms": 193.5771350057614,
+        "latency_mean_ms": 116.61434090942335,
+        "cpu_ms_mean": 678.0539772727273
+      },
+      "noise30_jpeg40": {
+        "n": 220,
+        "false_accept_rate": 0.1,
+        "defect_caught_auto": 0.9,
+        "defect_review_rate": 0.0,
+        "false_reject_rate": 0.02,
+        "coverage": 1.0,
+        "selective_error": 0.02727272727272727,
+        "latency_p50_ms": 86.48784999240888,
+        "latency_p95_ms": 157.4220350063115,
+        "latency_mean_ms": 111.00756409068708,
+        "cpu_ms_mean": 667.2585227272727
+      }
+    },
+    "cascade_fast_to_highres": {
+      "blur2_dark40": {
+        "n": 220,
+        "false_accept_rate": 0.1,
+        "defect_caught_auto": 0.9,
+        "defect_review_rate": 0.0,
+        "false_reject_rate": 0.23,
+        "coverage": 1.0,
+        "selective_error": 0.21818181818181817,
+        "latency_p50_ms": 61.097600002540275,
+        "latency_p95_ms": 159.52435500294087,
+        "latency_mean_ms": 66.3870795463233,
+        "cpu_ms_mean": 378.125
+      },
+      "blur3": {
+        "n": 220,
+        "false_accept_rate": 0.2,
+        "defect_caught_auto": 0.8,
+        "defect_review_rate": 0.0,
+        "false_reject_rate": 0.05,
+        "coverage": 1.0,
+        "selective_error": 0.06363636363636363,
+        "latency_p50_ms": 3.342199997860007,
+        "latency_p95_ms": 32.17808999834233,
+        "latency_mean_ms": 11.428807272419693,
+        "cpu_ms_mean": 51.42045454545455
+      },
+      "clean": {
+        "n": 220,
+        "false_accept_rate": 0.0,
+        "defect_caught_auto": 1.0,
+        "defect_review_rate": 0.0,
+        "false_reject_rate": 0.04,
+        "coverage": 1.0,
+        "selective_error": 0.03636363636363636,
+        "latency_p50_ms": 3.365750002558343,
+        "latency_p95_ms": 25.96490499854553,
+        "latency_mean_ms": 7.342042273111557,
+        "cpu_ms_mean": 43.75
+      },
+      "dark40": {
+        "n": 220,
+        "false_accept_rate": 0.1,
+        "defect_caught_auto": 0.9,
+        "defect_review_rate": 0.0,
+        "false_reject_rate": 0.08,
+        "coverage": 1.0,
+        "selective_error": 0.08181818181818182,
+        "latency_p50_ms": 3.525550004269462,
+        "latency_p95_ms": 120.38901499545317,
+        "latency_mean_ms": 20.131444090855606,
+        "cpu_ms_mean": 106.5340909090909
+      },
+      "jpeg20": {
+        "n": 220,
+        "false_accept_rate": 0.0,
+        "defect_caught_auto": 1.0,
+        "defect_review_rate": 0.0,
+        "false_reject_rate": 0.03,
+        "coverage": 1.0,
+        "selective_error": 0.02727272727272727,
+        "latency_p50_ms": 3.3416500009479932,
+        "latency_p95_ms": 29.511044992250326,
+        "latency_mean_ms": 8.331044090697436,
+        "cpu_ms_mean": 46.51988636363637
+      },
+      "noise30": {
+        "n": 220,
+        "false_accept_rate": 0.1,
+        "defect_caught_auto": 0.9,
+        "defect_review_rate": 0.0,
+        "false_reject_rate": 0.05,
+        "coverage": 1.0,
+        "selective_error": 0.05454545454545454,
+        "latency_p50_ms": 3.3966500050155446,
+        "latency_p95_ms": 34.63536499475593,
+        "latency_mean_ms": 11.360639091038717,
+        "cpu_ms_mean": 58.38068181818182
+      },
+      "noise30_jpeg40": {
+        "n": 220,
+        "false_accept_rate": 0.2,
+        "defect_caught_auto": 0.8,
+        "defect_review_rate": 0.0,
+        "false_reject_rate": 0.03,
+        "coverage": 1.0,
+        "selective_error": 0.045454545454545456,
+        "latency_p50_ms": 3.458499995758757,
+        "latency_p95_ms": 64.34765000449254,
+        "latency_mean_ms": 10.811155454575783,
+        "cpu_ms_mean": 73.86363636363636
+      }
+    }
+  },
+  "deadline_violation": {
+    "adaptedge@150ms": {
+      "50ms": 0.14545454545454545,
+      "150ms": 0.003246753246753247
+    },
+    "adaptedge@50ms": {
+      "50ms": 0.12207792207792208,
+      "150ms": 0.0006493506493506494
+    },
+    "always_enhanced": {
+      "50ms": 0.02922077922077922,
+      "150ms": 0.0
+    },
+    "always_fast_fp32": {
+      "50ms": 0.0,
+      "150ms": 0.0
+    },
+    "always_fast_int8": {
+      "50ms": 0.04415584415584416,
+      "150ms": 0.0
+    },
+    "always_highres": {
+      "50ms": 0.9967532467532467,
+      "150ms": 0.08961038961038961
+    },
+    "cascade_fast_to_highres": {
+      "50ms": 0.12727272727272726,
+      "150ms": 0.014935064935064935
+    }
+  },
+  "adaptedge_actions": {
+    "adaptedge@150ms": {
+      "fast_fp32": 0.7071,
+      "": 0.2455,
+      "fast_fp32+enhanced_fast": 0.0195,
+      "fast_int8": 0.0175,
+      "fast_fp32+highres_resnet": 0.0052,
+      "enhanced_fast+fast_fp32": 0.0039,
+      "highres_resnet": 0.0013
+    },
+    "adaptedge@50ms": {
+      "fast_fp32": 0.6377,
+      "": 0.324,
+      "fast_fp32+enhanced_fast": 0.0156,
+      "fast_int8": 0.0156,
+      "enhanced_fast": 0.0052,
+      "enhanced_fast+fast_fp32": 0.0019
+    }
+  },
+  "notes": "CI: 95% cluster bootstrap over test source images (500 reps). Disturbed copies and load levels are not independent boards. Latency includes all agent overhead (perception, probe, planning)."
+}

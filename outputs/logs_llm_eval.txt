@@ -1,0 +1,3 @@
+models: ['gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-2.5-flash']
+0 DEFECT {'template': True, 'gemini-3.5-flash': False, 'gemini-3.5-flash-lite': False, 'gemini-2.5-flash': False}
+1 DEFECT {'template': True, 'gemini-3.5-flash': False, 'gemini-3.5-flash-lite': False, 'gemini-2.5-flash': False}
