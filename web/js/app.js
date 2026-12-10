@@ -10,6 +10,19 @@ const S = { sessions: {}, reg: {}, pred: null, policy: null, demo: [], base: nul
 window.AE = S;
 
 function setStatus(t) { $("status").textContent = t; }
+// Download several files in parallel with byte-level progress (first visit ~67 MB; the browser caches them).
+async function fetchWithProgress(urls, onProgress) {
+  const got = urls.map(() => 0), tot = urls.map(() => 0);
+  const report = () => onProgress(got.reduce((a, b) => a + b, 0), tot.reduce((a, b) => a + b, 0));
+  return Promise.all(urls.map(async (u, i) => {
+    const r = await fetch(u); if (!r.ok) throw new Error(`${u}: ${r.status}`);
+    tot[i] = +r.headers.get("content-length") || 0;
+    const reader = r.body.getReader(), chunks = [];
+    for (;;) { const { done, value } = await reader.read(); if (done) break; chunks.push(value); got[i] += value.length; tot[i] = Math.max(tot[i], got[i]); report(); }
+    const out = new Uint8Array(got[i]); let o = 0; for (const c of chunks) { out.set(c, o); o += c.length; }
+    return out;
+  }));
+}
 async function getJSON(u) { const r = await fetch(u, { cache: "no-cache" }); if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); }
 
 function loadImage(src) {
@@ -285,16 +298,24 @@ async function boot() {
   $("c-tol").value = (100 * policy.config.risk_tolerance).toFixed(1); $("c-fn").value = policy.config.c_fn; $("c-fp").value = policy.config.c_fp; $("c-rev").value = policy.config.c_review;
   $("thumbs").innerHTML = S.demo.map((d, i) => `<img src="data/demo/${d.file}" title="${d.id}" data-i="${i}">`).join("");
   document.querySelectorAll(".thumbs img").forEach(el => el.onclick = () => selectDemo(+el.dataset.i));
-  setStatus("Loading ONNX models into the inference worker…");
-  await call("init", { wasmPaths: new URL("vendor/ort/", location.href).href,
-    models: [...new Set(registry.actions.map(a => a.model_file))].map(f => ({ file: f, url: new URL(`models/${f}`, location.href).href })) });
+  const files = [...new Set(registry.actions.map(a => a.model_file))];
+  const MB = x => (x / 1048576).toFixed(0);
+  const bufs = await fetchWithProgress([...files.map(f => `models/${f}`), "vendor/ort/ort-wasm-simd-threaded.wasm"], (g, t) => {
+    const pct = t ? Math.min(99, Math.floor(100 * g / t)) : 0;
+    setStatus(`Downloading 4 models + ONNX Runtime… ${MB(g)} / ${t ? MB(t) : "~67"} MB (first visit only)`);
+    $("run").textContent = `Loading models… ${pct}%`;
+  });
+  setStatus("Starting the inference worker…"); $("run").textContent = "Starting inference worker…";
+  await call("init", { wasmPaths: new URL("vendor/ort/", location.href).href, wasmBinary: bufs[files.length],
+    models: files.map((f, i) => ({ file: f, bytes: bufs[i] })) });
+  $("run").textContent = "Calibrating…";
   await selectDemo(0);
   await calibrate();
   try { S.results = await getJSON("data/results.json"); } catch { S.results = null; }
   renderResults(); renderLLMExamples();
   try { const r = await fetch("api/health"); S.liveApi = r.ok && (await r.json()).llm === true; } catch { S.liveApi = false; }
   setStatus(`Ready · ${navigator.hardwareConcurrency} cores · WASM 1 thread${S.liveApi ? " · live LLM" : ""}`);
-  $("run").disabled = false;
+  $("run").disabled = false; $("run").textContent = "Inspect board";
   setInterval(() => { if (!S.busy) measureProbe(); }, 1500);
   initLine({ S, $, inspectForLine, sleep });
   if (new URLSearchParams(location.search).get("tour") === "1") { const m = await import("./tour.js"); m.runTour({ S, $, selectDemo, setLoad, refresh, runInspection, showTab, sleep, runLine }); }

@@ -31,6 +31,7 @@ export function initLine(ctx) {
   g = cv.getContext("2d");
   imgs = ctx.S.demo.map(d => { const im = new Image(); im.src = `data/demo/${d.file}`; return im; });
   ctx.$("line-start").onclick = () => runLine({ deadline: +ctx.$("line-deadline").value });
+  ctx.$("line-start").disabled = false;
   reset(DEFAULT_ORDER, +ctx.$("line-deadline").value);
   draw(performance.now());
 }

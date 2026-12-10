@@ -12,9 +12,10 @@ let img = null;
 function softmaxPos(z) { const m = Math.max(z[0], z[1]); const a = Math.exp(z[0] - m), b = Math.exp(z[1] - m); return b / (a + b); }
 
 const handlers = {
-  async init({ wasmPaths, models }) {
+  async init({ wasmPaths, wasmBinary, models }) {
     ort.env.wasm.wasmPaths = wasmPaths; ort.env.wasm.numThreads = 1;
-    for (const m of models) sessions[m.file] = await ort.InferenceSession.create(m.url, { executionProviders: ["wasm"], graphOptimizationLevel: "all" });
+    if (wasmBinary) ort.env.wasm.wasmBinary = wasmBinary;   // downloaded once by the page (with progress)
+    for (const m of models) sessions[m.file] = await ort.InferenceSession.create(m.bytes || m.url, { executionProviders: ["wasm"], graphOptimizationLevel: "all" });
     return { loaded: Object.keys(sessions) };
   },
   setImage({ w, h, d }) { img = { w, h, d }; return true; },
