@@ -6,8 +6,8 @@ Application form: https://www.arabou.edu.kw/AI-summit-2026/hackathon.html
 |---|---|---|---|
 | Demo video ≤ 5:00 (English) | `video/AdaptEdge_demo_EN.mp4` | see final report | agent |
 | Arabic version + subtitles | `video/AdaptEdge_demo_AR.mp4`, `video/subtitles_ar.srt` | see final report | agent |
-| Demo link (GitHub Pages) | needs Ahmed's approval to make the repo public | **pending approval** | Ahmed |
-| GitHub link (optional) | `AhmedNasr5804/adaptedge-ai` (proposed) | **pending approval** | Ahmed |
+| Demo link (GitHub Pages) | https://ahmednasr5804.github.io/adaptedge-ai/ | live | agent |
+| GitHub link (optional) | https://github.com/AhmedNasr5804/adaptedge-ai | public | agent |
 | Proposal in the organiser's template | `docs/PROPOSAL.md` (default headings; paste into the official template) | drafted | Ahmed to paste |
 | **Signed faculty endorsement** | signed by Dr. Mohamed Tolba | **NOT AN AGENT TASK** | Ahmed + supervisor |
 | Team eligibility (3–5 members, ≥ 2 enrolled AOU students) | form | verify | Ahmed |

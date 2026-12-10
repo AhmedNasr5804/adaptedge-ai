@@ -4,6 +4,6 @@
  "lowlight": {"dark": 0.4},
  "contention": {"deadline_ms": 300, "replay": "heavy"},
  "review": {"demo_index": 7, "blur": 2, "dark": 0.4, "noise": 0, "deadline_ms": 120},
- "demo_url": "ahmednasr5804.github.io/adaptedge-ai (pending approval)",
- "repo_url": "github.com/AhmedNasr5804/adaptedge-ai (pending approval)"
+ "demo_url": "ahmednasr5804.github.io/adaptedge-ai",
+ "repo_url": "github.com/AhmedNasr5804/adaptedge-ai"
 }
