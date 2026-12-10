@@ -42,6 +42,12 @@ The ResNet does not fit the deadline, and the INT8 copy would reject too many go
 A human review costs less than any option left, so the agent asks a person, and explains why in English and Arabic.
 The explanation is filled in from the decision trace, so it cannot change the verdict or invent a number.
 
+## line | A production line: three paths
+Here is the same agent on a production line. Ten validation boards ride the belt into the inspection station.
+For each board, the agent runs a real inspection, live in the browser, and its verdict sets the diverter:
+clear boards go straight on, defects go to the reject bin, and uncertain boards go to a person.
+The belt is animation. Every decision on it is real.
+
 ## results | Measured once, on a sealed test split
 We froze the policy, then ran the sealed test split once: 166 boards, 15 of them defective,
 seven visual conditions and two CPU loads. Always using the fast model let 20 percent of defective boards through.

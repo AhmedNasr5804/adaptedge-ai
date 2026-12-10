@@ -7,6 +7,7 @@ Usage:
 """
 from __future__ import annotations
 
+import os
 import asyncio
 import json
 import re
@@ -59,6 +60,8 @@ def tts():
     for lang, scenes in (("en", en), ("ar", ar)):
         for s in scenes:
             out = AUD / f"{lang}_{s['id']}.mp3"
+            if out.exists() and out.stat().st_size > 0 and not os.environ.get("TTS_FORCE"):
+                s["dur"] = duration(out); print(f"{lang} {s['id']:12s} {s['dur']:.1f}s (cached)"); continue
             for k in range(5):
                 try:
                     asyncio.run(_tts(s["text"], VOICES[lang], out, "+0%"))

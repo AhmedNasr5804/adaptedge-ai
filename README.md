@@ -66,6 +66,17 @@ kept as an honest negative result.
 
 **Explanations:** the bilingual template passes the grounding validator on all 4,648 recorded test traces.
 
+## Demo
+
+**Live demo:** https://ahmednasr5804.github.io/adaptedge-ai/ (runs entirely in the browser; no server, no key).
+
+- **Control center:** pick a board, change blur, light, noise and deadline, and watch the agent observe, predict, plan,
+  execute and verify, with the reason codes and a bilingual explanation.
+- **Production line:** boards ride an animated belt into the inspection station. The agent inspects each one live,
+  and its verdict routes the board to *clear*, *defect* or *human review*. The belt is animation; the decisions are
+  real (see LIMITATIONS item 18).
+- **Results:** the sealed test-split evaluation. **Tour:** `?tour=1` autoplays the narrated demo used in the video.
+
 ## Architecture
 
 ```mermaid
@@ -100,7 +111,7 @@ and returns REVIEW if nothing is feasible or if `J ≥ C_review`.
 adaptedge/      data.py (WP1) · corruptions.py · vision.py (WP2) · registry.py · workload.py · profile.py (WP3)
                 predictors.py (WP4) · agent.py (WP5) · evaluate.py (WP6) · explain.py + server.py (LLM layer) · cli.py
 tests/          disturbance reproducibility, agent safety cases, predictor leakage/schema
-web/            static demo (GitHub Pages): onnxruntime-web, JS ports of features/planner/explanations, tour mode
+web/            static demo (GitHub Pages): onnxruntime-web, JS ports of features/planner/explanations, production line, tour mode
 scripts/        fetch_visa_range.py, build_web.py, llm_eval.py, js_parity_*.{py,mjs}, colab_train.sh (untested)
 video/          narration scripts, make_video.py (edge-tts → Playwright → ffmpeg), final MP4s and SRTs
 outputs/        manifest, run logs, metrics, predictors, policy, evaluation results (heavy files git-ignored)

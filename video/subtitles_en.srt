@@ -119,45 +119,65 @@ A human review costs less than any option left, so the agent asks a person, and 
 The explanation is filled in from the decision trace, so it cannot change the verdict or invent a number.
 
 31
-00:03:07,180 --> 00:03:15,689
-We froze the policy, then ran the sealed test split once: 166 boards, 15 of them defective, seven visual conditions and two CPU loads.
+00:03:07,180 --> 00:03:09,870
+Here is the same agent on a production line.
 
 32
-00:03:15,689 --> 00:03:20,197
-Always using the fast model let 20 percent of defective boards through.
+00:03:09,870 --> 00:03:13,782
+Ten validation boards ride the belt into the inspection station.
 
 33
-00:03:20,197 --> 00:03:24,198
-Always using the high-resolution ResNet let 31 percent through.
+00:03:13,782 --> 00:03:26,070
+For each board, the agent runs a real inspection, live in the browser, and its verdict sets the diverter: clear boards go straight on, defects go to the reject bin, and uncertain boards go to a person.
 
 34
-00:03:24,198 --> 00:03:30,865
-AdaptEdge let 6.7 percent through, and all of that was one board the fast model confidently calls normal.
+00:03:26,070 --> 00:03:27,415
+The belt is animation.
 
 35
-00:03:30,865 --> 00:03:34,484
-The price is human review for about 30 percent of boards.
+00:03:27,415 --> 00:03:29,188
+Every decision on it is real.
 
 36
-00:03:34,484 --> 00:03:37,596
-With 15 defective boards, the intervals are wide.
+00:03:36,270 --> 00:03:44,779
+We froze the policy, then ran the sealed test split once: 166 boards, 15 of them defective, seven visual conditions and two CPU loads.
 
 37
-00:03:37,596 --> 00:03:44,644
-After the test we found a latency-table bug; this demo runs the fixed version, checked on validation data only.
+00:03:44,779 --> 00:03:49,287
+Always using the fast model let 20 percent of defective boards through.
 
 38
-00:03:51,630 --> 00:03:57,502
-AdaptEdge AI is a research prototype, and people stay responsible for production decisions.
+00:03:49,287 --> 00:03:53,288
+Always using the high-resolution ResNet let 31 percent through.
 
 39
-00:03:57,502 --> 00:04:00,792
-Every number in this video comes from a logged run.
+00:03:53,288 --> 00:03:59,955
+AdaptEdge let 6.7 percent through, and all of that was one board the fast model confidently calls normal.
 
 40
-00:04:00,792 --> 00:04:06,341
-Next, we want quantization-aware training, more product types, and a real camera line.
+00:03:59,955 --> 00:04:03,574
+The price is human review for about 30 percent of boards.
 
 41
-00:04:06,341 --> 00:04:12,342
+00:04:03,574 --> 00:04:06,686
+With 15 defective boards, the intervals are wide.
+
+42
+00:04:06,686 --> 00:04:13,734
+After the test we found a latency-table bug; this demo runs the fixed version, checked on validation data only.
+
+43
+00:04:20,720 --> 00:04:26,592
+AdaptEdge AI is a research prototype, and people stay responsible for production decisions.
+
+44
+00:04:26,592 --> 00:04:29,882
+Every number in this video comes from a logged run.
+
+45
+00:04:29,882 --> 00:04:35,431
+Next, we want quantization-aware training, more product types, and a real camera line.
+
+46
+00:04:35,431 --> 00:04:41,432
 From Ahmed Nasr, Youssef Allam and Omar Tamer, supervised by Doctor Mohamed Tolba: thank you.

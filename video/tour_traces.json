@@ -7,17 +7,17 @@
       "blur_score": 1933.900791178272,
       "log_blur": 7.567811333440591,
       "noise_proxy": 0.023305725042822634,
-      "probe_ratio": 1.093749998981366
+      "probe_ratio": 1.1470588282988146
     },
     "steps": [
       {
         "step": "perceive",
-        "ms": 27
+        "ms": 32.29999999701977
       },
       {
         "step": "plan",
         "attempt": 0,
-        "remaining_ms": 93,
+        "remaining_ms": 87.6000000089407,
         "candidates": [
           {
             "action": "fast_fp32",
@@ -27,10 +27,10 @@
             "p_tp": 0.043847344207260684,
             "risk_cost": 0.07622123801175906,
             "risk_upper_fn": 0.003598245965331426,
-            "p50_ms": 18.739548038498675,
-            "p95_ms": 36.70502922171788,
-            "cpu_ms": 48.91397410095628,
-            "J": 0.5081865889015272,
+            "p50_ms": 20.197068447698374,
+            "p95_ms": 39.55986484000588,
+            "cpu_ms": 52.718394325005654,
+            "J": 0.5417838941137711,
             "status": "selected",
             "reason": "FAST_SELECTED_MIN_COST"
           },
@@ -42,10 +42,10 @@
             "p_tp": 0.05416839601658584,
             "risk_cost": 4.72931411210007,
             "risk_upper_fn": 0.0031039635848420393,
-            "p50_ms": 20.409908460667328,
-            "p95_ms": 23.305664859087592,
-            "cpu_ms": 90.91533690070979,
-            "J": 5.387989881210292,
+            "p50_ms": 20.976850375650457,
+            "p95_ms": 23.953044453691327,
+            "cpu_ms": 93.44076298496472,
+            "J": 5.406286430781398,
             "status": "not_selected",
             "reason": "INT8_FEASIBLE_HIGHER_COST"
           },
@@ -57,10 +57,10 @@
             "p_tp": 0.03932374607930716,
             "risk_cost": 0.20080634846196416,
             "risk_upper_fn": 0.006098957149201089,
-            "p50_ms": 45.36297681064788,
-            "p95_ms": 53.36330829509206,
-            "cpu_ms": 203.44442497265226,
-            "J": 1.6716582414317043,
+            "p50_ms": 46.990056313457195,
+            "p95_ms": 55.277343731775716,
+            "cpu_ms": 210.7415707313083,
+            "J": 1.7244147652530775,
             "status": "not_selected",
             "reason": "ENHANCED_FEASIBLE_HIGHER_COST"
           },
@@ -72,10 +72,10 @@
             "p_tp": 0.04457885083881949,
             "risk_cost": 0.057549217506739934,
             "risk_upper_fn": 0.0031541975644867894,
-            "p50_ms": 129.0114121414882,
-            "p95_ms": 148.36033946924837,
-            "cpu_ms": 963.5062106135082,
-            "J": 6.165194391989163,
+            "p50_ms": 140.8803464042642,
+            "p95_ms": 193.817100316673,
+            "cpu_ms": 1032.6050826839257,
+            "J": 6.62937809496901,
             "status": "excluded",
             "reason": "HIGHRES_EXCLUDED_P95_OVER_BUDGET"
           }
@@ -95,7 +95,7 @@
       {
         "action": "fast_fp32",
         "prob_defect": 4.483252777989028e-07,
-        "exec_ms": 10.599999994039536,
+        "exec_ms": 11.5,
         "verdict": "PASS"
       }
     ],
@@ -105,7 +105,7 @@
       "FAST_SELECTED_MIN_COST",
       "PASS_CONFIDENT_FAST"
     ],
-    "elapsed_ms": 38.400000005960464,
+    "elapsed_ms": 44.5,
     "final_action": "fast_fp32",
     "final_prob": 4.483252777989028e-07,
     "deadline_violated": false,
@@ -113,16 +113,16 @@
       "fast_fp32"
     ],
     "risk_tolerance": 0.02,
-    "condition": "clean",
-    "image_id": "pcb1_normal_0016",
     "load_workers": 0,
     "telemetry": {
       "source": "live",
-      "live_probe_ratio": 1.093749998981366
+      "live_probe_ratio": 1.1470588282988146
     },
+    "condition": "clean",
+    "image_id": "pcb1_normal_0016",
     "explanation": {
-      "en": "Verdict: PASS. The agent chose the fast model (MobileNetV3, FP32): lowest expected cost among feasible options, with predicted miss risk 0.1% and predicted P95 time 37 ms within the 93 ms budget. The high-resolution model (ResNet-18 at 384 px) was excluded: its predicted P95 time (148 ms) exceeds the remaining budget. Final defect probability 0.00; total time 38 ms.",
-      "ar": "الحكم: اللوحة سليمة (PASS). اختار الوكيل النموذج السريع (MobileNetV3، دقة FP32) لأنه الأقل تكلفة متوقعة بين الخيارات الممكنة، باحتمال تفويت عيب متوقع 0.1% وزمن P95 متوقع 37 مللي ثانية ضمن الميزانية المتاحة 93 مللي ثانية. استُبعد نموذج الدقة العالية (ResNet-18 بدقة 384 بكسل) لأن زمنه المتوقع P95 (148 مللي ثانية) يتجاوز الميزانية المتبقية. احتمال العيب النهائي 0.00، والزمن الكلي 38 مللي ثانية.",
+      "en": "Verdict: PASS. The agent chose the fast model (MobileNetV3, FP32): lowest expected cost among feasible options, with predicted miss risk 0.1% and predicted P95 time 40 ms within the 88 ms budget. The high-resolution model (ResNet-18 at 384 px) was excluded: its predicted P95 time (194 ms) exceeds the remaining budget. Final defect probability 0.00; total time 45 ms.",
+      "ar": "الحكم: اللوحة سليمة (PASS). اختار الوكيل النموذج السريع (MobileNetV3، دقة FP32) لأنه الأقل تكلفة متوقعة بين الخيارات الممكنة، باحتمال تفويت عيب متوقع 0.1% وزمن P95 متوقع 40 مللي ثانية ضمن الميزانية المتاحة 88 مللي ثانية. استُبعد نموذج الدقة العالية (ResNet-18 بدقة 384 بكسل) لأن زمنه المتوقع P95 (194 مللي ثانية) يتجاوز الميزانية المتبقية. احتمال العيب النهائي 0.00، والزمن الكلي 45 مللي ثانية.",
       "source": "template",
       "shown_source": "template · grounded by construction"
     }
@@ -135,7 +135,135 @@
       "blur_score": 1933.900791178272,
       "log_blur": 7.567811333440591,
       "noise_proxy": 0.023305725042822634,
-      "probe_ratio": 1.2499999988358468
+      "probe_ratio": 1.1176470608859739
+    },
+    "steps": [
+      {
+        "step": "perceive",
+        "ms": 26.69999998807907
+      },
+      {
+        "step": "plan",
+        "attempt": 0,
+        "remaining_ms": 93.30000001192093,
+        "candidates": [
+          {
+            "action": "fast_fp32",
+            "p_tn": 0.9527203219717032,
+            "p_fp": 0.0021198989564454535,
+            "p_fn": 0.001312434864590636,
+            "p_tp": 0.043847344207260684,
+            "risk_cost": 0.07622123801175906,
+            "risk_upper_fn": 0.003598245965331426,
+            "p50_ms": 20.197068447698374,
+            "p95_ms": 39.55986484000588,
+            "cpu_ms": 52.718394325005654,
+            "J": 0.5417838941137711,
+            "status": "selected",
+            "reason": "FAST_SELECTED_MIN_COST"
+          },
+          {
+            "action": "fast_int8",
+            "p_tn": 0.007332153920311368,
+            "p_fp": 0.9376812975790015,
+            "p_fn": 0.0008181524841012494,
+            "p_tp": 0.05416839601658584,
+            "risk_cost": 4.72931411210007,
+            "risk_upper_fn": 0.0031039635848420393,
+            "p50_ms": 20.976850375650457,
+            "p95_ms": 23.953044453691327,
+            "cpu_ms": 93.44076298496472,
+            "J": 5.406286430781398,
+            "status": "not_selected",
+            "reason": "INT8_FEASIBLE_HIGHER_COST"
+          },
+          {
+            "action": "enhanced_fast",
+            "p_tn": 0.9548332986644427,
+            "p_fp": 0.0020298092077898353,
+            "p_fn": 0.0038131460484602995,
+            "p_tp": 0.03932374607930716,
+            "risk_cost": 0.20080634846196416,
+            "risk_upper_fn": 0.006098957149201089,
+            "p50_ms": 46.990056313457195,
+            "p95_ms": 55.277343731775716,
+            "cpu_ms": 210.7415707313083,
+            "J": 1.7244147652530775,
+            "status": "not_selected",
+            "reason": "ENHANCED_FEASIBLE_HIGHER_COST"
+          },
+          {
+            "action": "highres_resnet",
+            "p_tn": 0.9517267838335466,
+            "p_fp": 0.00282597886388799,
+            "p_fn": 0.0008683864637459997,
+            "p_tp": 0.04457885083881949,
+            "risk_cost": 0.057549217506739934,
+            "risk_upper_fn": 0.0031541975644867894,
+            "p50_ms": 138.26360269821777,
+            "p95_ms": 159.00015891657884,
+            "cpu_ms": 1032.6050826839257,
+            "J": 6.603210657908546,
+            "status": "excluded",
+            "reason": "HIGHRES_EXCLUDED_P95_OVER_BUDGET"
+          }
+        ],
+        "selected": "fast_fp32",
+        "reason": "FAST_SELECTED_MIN_COST"
+      },
+      {
+        "step": "verify",
+        "attempt": 0,
+        "action": "fast_fp32",
+        "result": "PASS",
+        "prob_defect": 4.483252777989028e-07
+      }
+    ],
+    "attempts": [
+      {
+        "action": "fast_fp32",
+        "prob_defect": 4.483252777989028e-07,
+        "exec_ms": 13.100000008940697,
+        "verdict": "PASS"
+      }
+    ],
+    "verdict": "PASS",
+    "reason_codes": [
+      "HIGHRES_EXCLUDED_P95_OVER_BUDGET",
+      "FAST_SELECTED_MIN_COST",
+      "PASS_CONFIDENT_FAST"
+    ],
+    "elapsed_ms": 40.29999998211861,
+    "final_action": "fast_fp32",
+    "final_prob": 4.483252777989028e-07,
+    "deadline_violated": false,
+    "actions_executed": [
+      "fast_fp32"
+    ],
+    "risk_tolerance": 0.02,
+    "load_workers": 0,
+    "telemetry": {
+      "source": "live",
+      "live_probe_ratio": 1.1176470608859739
+    },
+    "condition": "clean",
+    "image_id": "pcb1_normal_0016",
+    "explanation": {
+      "en": "Verdict: PASS. The agent chose the fast model (MobileNetV3, FP32): lowest expected cost among feasible options, with predicted miss risk 0.1% and predicted P95 time 40 ms within the 93 ms budget. The high-resolution model (ResNet-18 at 384 px) was excluded: its predicted P95 time (159 ms) exceeds the remaining budget. Final defect probability 0.00; total time 40 ms.",
+      "ar": "الحكم: اللوحة سليمة (PASS). اختار الوكيل النموذج السريع (MobileNetV3، دقة FP32) لأنه الأقل تكلفة متوقعة بين الخيارات الممكنة، باحتمال تفويت عيب متوقع 0.1% وزمن P95 متوقع 40 مللي ثانية ضمن الميزانية المتاحة 93 مللي ثانية. استُبعد نموذج الدقة العالية (ResNet-18 بدقة 384 بكسل) لأن زمنه المتوقع P95 (159 مللي ثانية) يتجاوز الميزانية المتبقية. احتمال العيب النهائي 0.00، والزمن الكلي 40 مللي ثانية.",
+      "source": "template",
+      "shown_source": "template · grounded by construction"
+    }
+  },
+  {
+    "deadline_ms": 120,
+    "state": {
+      "brightness": 0.20194893631280636,
+      "contrast": 0.06413381061244214,
+      "blur_score": 310.8871175651087,
+      "log_blur": 5.74264131966717,
+      "noise_proxy": 0.009325487278425538,
+      "probe_ratio": 1.2121212077425423
     },
     "steps": [
       {
@@ -149,16 +277,220 @@
         "candidates": [
           {
             "action": "fast_fp32",
+            "p_tn": 0.9254438151005537,
+            "p_fp": 0.012023065650104485,
+            "p_fn": 0.0068565913725481585,
+            "p_tp": 0.0556765278767935,
+            "risk_cost": 0.40294489687793034,
+            "risk_upper_fn": 0.009142402473288949,
+            "p50_ms": 26.437902683373682,
+            "p95_ms": 39.55986484000588,
+            "cpu_ms": 52.718394325005654,
+            "J": 0.9309158953366954,
+            "status": "selected",
+            "reason": "FAST_SELECTED_MIN_COST"
+          },
+          {
+            "action": "fast_int8",
+            "p_tn": 0.2537546874210655,
+            "p_fp": 0.6733858770101032,
+            "p_fn": 0.002606713294294873,
+            "p_tp": 0.07025272227453629,
+            "risk_cost": 3.49726504976526,
+            "risk_upper_fn": 0.004892524395035663,
+            "p50_ms": 29.65746282690543,
+            "p95_ms": 38.06878052117773,
+            "cpu_ms": 93.44076298496472,
+            "J": 4.261043492959137,
+            "status": "not_selected",
+            "reason": "INT8_FEASIBLE_HIGHER_COST"
+          },
+          {
+            "action": "enhanced_fast",
+            "p_tn": 0.923591430152065,
+            "p_fp": 0.010758871847525794,
+            "p_fn": 0.01082975040619409,
+            "p_tp": 0.054819947594214984,
+            "risk_cost": 0.5952818795473335,
+            "risk_upper_fn": 0.013115561506934879,
+            "p50_ms": 62.394091454384316,
+            "p95_ms": 73.38371696085949,
+            "cpu_ms": 210.7415707313083,
+            "J": 2.2729306477477182,
+            "status": "not_selected",
+            "reason": "ENHANCED_FEASIBLE_HIGHER_COST"
+          },
+          {
+            "action": "highres_resnet",
+            "p_tn": 0.9182004050432481,
+            "p_fp": 0.01214594823203952,
+            "p_fn": 0.014148885369664148,
+            "p_tp": 0.05550476135504835,
+            "risk_cost": 0.768174009643405,
+            "risk_upper_fn": 0.01643469647040494,
+            "p50_ms": 203.874140491702,
+            "p95_ms": 241.21438518235476,
+            "cpu_ms": 1032.6050826839257,
+            "J": 7.969940827980054,
+            "status": "excluded",
+            "reason": "HIGHRES_EXCLUDED_P95_OVER_BUDGET"
+          }
+        ],
+        "selected": "fast_fp32",
+        "reason": "FAST_SELECTED_MIN_COST"
+      },
+      {
+        "step": "verify",
+        "attempt": 0,
+        "action": "fast_fp32",
+        "result": "AMBIGUOUS",
+        "prob_defect": 0.19027744942806007
+      },
+      {
+        "step": "plan",
+        "attempt": 1,
+        "remaining_ms": 80.19999998807907,
+        "candidates": [
+          {
+            "action": "fast_fp32",
+            "status": "excluded",
+            "reason": "FAST_EXCLUDED_ALREADY_TRIED"
+          },
+          {
+            "action": "fast_int8",
+            "p_tn": 0.2537546874210655,
+            "p_fp": 0.6733858770101032,
+            "p_fn": 0.002606713294294873,
+            "p_tp": 0.07025272227453629,
+            "risk_cost": 3.49726504976526,
+            "risk_upper_fn": 0.004892524395035663,
+            "p50_ms": 29.65746282690543,
+            "p95_ms": 38.06878052117773,
+            "cpu_ms": 93.44076298496472,
+            "J": 4.261043492959137,
+            "status": "not_selected",
+            "reason": "INT8_FEASIBLE_HIGHER_COST"
+          },
+          {
+            "action": "enhanced_fast",
+            "p_tn": 0.923591430152065,
+            "p_fp": 0.010758871847525794,
+            "p_fn": 0.01082975040619409,
+            "p_tp": 0.054819947594214984,
+            "risk_cost": 0.5952818795473335,
+            "risk_upper_fn": 0.013115561506934879,
+            "p50_ms": 62.394091454384316,
+            "p95_ms": 73.38371696085949,
+            "cpu_ms": 210.7415707313083,
+            "J": 2.2729306477477182,
+            "status": "selected",
+            "reason": "ENHANCED_SELECTED_MIN_COST"
+          },
+          {
+            "action": "highres_resnet",
+            "p_tn": 0.9182004050432481,
+            "p_fp": 0.01214594823203952,
+            "p_fn": 0.014148885369664148,
+            "p_tp": 0.05550476135504835,
+            "risk_cost": 0.768174009643405,
+            "risk_upper_fn": 0.01643469647040494,
+            "p50_ms": 203.874140491702,
+            "p95_ms": 241.21438518235476,
+            "cpu_ms": 1032.6050826839257,
+            "J": 7.969940827980054,
+            "status": "excluded",
+            "reason": "HIGHRES_EXCLUDED_P95_OVER_BUDGET"
+          }
+        ],
+        "selected": "enhanced_fast",
+        "reason": "ENHANCED_SELECTED_MIN_COST"
+      },
+      {
+        "step": "verify",
+        "attempt": 1,
+        "action": "enhanced_fast",
+        "result": "PASS",
+        "prob_defect": 0.0023703520696170266
+      }
+    ],
+    "attempts": [
+      {
+        "action": "fast_fp32",
+        "prob_defect": 0.19027744942806007,
+        "exec_ms": 14.800000011920929,
+        "verdict": "AMBIGUOUS"
+      },
+      {
+        "action": "enhanced_fast",
+        "prob_defect": 0.0023703520696170266,
+        "exec_ms": 69.5,
+        "verdict": "PASS"
+      }
+    ],
+    "verdict": "PASS",
+    "reason_codes": [
+      "HIGHRES_EXCLUDED_P95_OVER_BUDGET",
+      "FAST_SELECTED_MIN_COST",
+      "RETRY_FAST_LOW_CONFIDENCE",
+      "HIGHRES_EXCLUDED_P95_OVER_BUDGET",
+      "ENHANCED_SELECTED_MIN_COST",
+      "PASS_CONFIDENT_ENHANCED"
+    ],
+    "elapsed_ms": 109.5,
+    "final_action": "enhanced_fast",
+    "final_prob": 0.0023703520696170266,
+    "deadline_violated": false,
+    "actions_executed": [
+      "fast_fp32",
+      "enhanced_fast"
+    ],
+    "risk_tolerance": 0.02,
+    "load_workers": 0,
+    "telemetry": {
+      "source": "live",
+      "live_probe_ratio": 1.2121212077425423
+    },
+    "condition": "light ×0.40",
+    "image_id": "pcb1_normal_0016",
+    "explanation": {
+      "en": "Verdict: PASS. The agent chose the fast model (MobileNetV3, FP32): lowest expected cost among feasible options, with predicted miss risk 0.7% and predicted P95 time 40 ms within the 95 ms budget. The high-resolution model (ResNet-18 at 384 px) was excluded: its predicted P95 time (241 ms) exceeds the remaining budget. The first result was inconclusive (defect probability 0.19), so the agent retried once with the fast model with low-light enhancement (CLAHE). Final defect probability 0.00; total time 110 ms.",
+      "ar": "الحكم: اللوحة سليمة (PASS). اختار الوكيل النموذج السريع (MobileNetV3، دقة FP32) لأنه الأقل تكلفة متوقعة بين الخيارات الممكنة، باحتمال تفويت عيب متوقع 0.7% وزمن P95 متوقع 40 مللي ثانية ضمن الميزانية المتاحة 95 مللي ثانية. استُبعد نموذج الدقة العالية (ResNet-18 بدقة 384 بكسل) لأن زمنه المتوقع P95 (241 مللي ثانية) يتجاوز الميزانية المتبقية. كانت النتيجة الأولى غير حاسمة (احتمال العيب 0.19)، فأعاد الوكيل المحاولة مرة واحدة باستخدام النموذج السريع مع تحسين الإضاءة (CLAHE). احتمال العيب النهائي 0.00، والزمن الكلي 110 مللي ثانية.",
+      "source": "template",
+      "shown_source": "template · grounded by construction"
+    }
+  },
+  {
+    "deadline_ms": 300,
+    "state": {
+      "brightness": 0.504754878025429,
+      "contrast": 0.1602420361076283,
+      "blur_score": 1933.900791178272,
+      "log_blur": 7.567811333440591,
+      "noise_proxy": 0.023305725042822634,
+      "probe_ratio": 1.1212121231277894
+    },
+    "steps": [
+      {
+        "step": "perceive",
+        "ms": 24.200000002980232
+      },
+      {
+        "step": "plan",
+        "attempt": 0,
+        "remaining_ms": 275.79999999701977,
+        "candidates": [
+          {
+            "action": "fast_fp32",
             "p_tn": 0.9527203219717032,
             "p_fp": 0.0021198989564454535,
             "p_fn": 0.001312434864590636,
             "p_tp": 0.043847344207260684,
             "risk_cost": 0.07622123801175906,
             "risk_upper_fn": 0.003598245965331426,
-            "p50_ms": 24.98649685772166,
-            "p95_ms": 36.70502922171788,
-            "cpu_ms": 48.91397410095628,
-            "J": 0.5706560770937571,
+            "p50_ms": 20.197068447698374,
+            "p95_ms": 39.55986484000588,
+            "cpu_ms": 52.718394325005654,
+            "J": 0.5417838941137711,
             "status": "selected",
             "reason": "FAST_SELECTED_MIN_COST"
           },
@@ -170,10 +502,10 @@
             "p_tp": 0.05416839601658584,
             "risk_cost": 4.72931411210007,
             "risk_upper_fn": 0.0031039635848420393,
-            "p50_ms": 29.175706107626816,
-            "p95_ms": 37.730996296213405,
-            "cpu_ms": 90.91533690070979,
-            "J": 5.4756478576798875,
+            "p50_ms": 20.976850375650457,
+            "p95_ms": 23.953044453691327,
+            "cpu_ms": 93.44076298496472,
+            "J": 5.406286430781398,
             "status": "not_selected",
             "reason": "INT8_FEASIBLE_HIGHER_COST"
           },
@@ -185,10 +517,10 @@
             "p_tp": 0.03932374607930716,
             "risk_cost": 0.20080634846196416,
             "risk_upper_fn": 0.006098957149201089,
-            "p50_ms": 61.09962808488141,
-            "p95_ms": 78.44663544151904,
-            "cpu_ms": 203.44442497265226,
-            "J": 1.8290247541740396,
+            "p50_ms": 46.990056313457195,
+            "p95_ms": 55.277343731775716,
+            "cpu_ms": 210.7415707313083,
+            "J": 1.7244147652530775,
             "status": "not_selected",
             "reason": "ENHANCED_FEASIBLE_HIGHER_COST"
           },
@@ -200,12 +532,12 @@
             "p_tp": 0.04457885083881949,
             "risk_cost": 0.057549217506739934,
             "risk_upper_fn": 0.0031541975644867894,
-            "p50_ms": 197.46239280280153,
-            "p95_ms": 244.5454012578602,
-            "cpu_ms": 963.5062106135082,
-            "J": 6.849704198602296,
-            "status": "excluded",
-            "reason": "HIGHRES_EXCLUDED_P95_OVER_BUDGET"
+            "p50_ms": 140.8803464042642,
+            "p95_ms": 193.817100316673,
+            "cpu_ms": 1032.6050826839257,
+            "J": 6.62937809496901,
+            "status": "not_selected",
+            "reason": "HIGHRES_FEASIBLE_HIGHER_COST"
           }
         ],
         "selected": "fast_fp32",
@@ -229,11 +561,10 @@
     ],
     "verdict": "PASS",
     "reason_codes": [
-      "HIGHRES_EXCLUDED_P95_OVER_BUDGET",
       "FAST_SELECTED_MIN_COST",
       "PASS_CONFIDENT_FAST"
     ],
-    "elapsed_ms": 39,
+    "elapsed_ms": 38.400000005960464,
     "final_action": "fast_fp32",
     "final_prob": 4.483252777989028e-07,
     "deadline_violated": false,
@@ -241,347 +572,16 @@
       "fast_fp32"
     ],
     "risk_tolerance": 0.02,
+    "load_workers": 0,
+    "telemetry": {
+      "source": "live",
+      "live_probe_ratio": 1.1212121231277894
+    },
     "condition": "clean",
     "image_id": "pcb1_normal_0016",
-    "load_workers": 0,
-    "telemetry": {
-      "source": "live",
-      "live_probe_ratio": 1.2499999988358468
-    },
     "explanation": {
-      "en": "Verdict: PASS. The agent chose the fast model (MobileNetV3, FP32): lowest expected cost among feasible options, with predicted miss risk 0.1% and predicted P95 time 37 ms within the 95 ms budget. The high-resolution model (ResNet-18 at 384 px) was excluded: its predicted P95 time (245 ms) exceeds the remaining budget. Final defect probability 0.00; total time 39 ms.",
-      "ar": "الحكم: اللوحة سليمة (PASS). اختار الوكيل النموذج السريع (MobileNetV3، دقة FP32) لأنه الأقل تكلفة متوقعة بين الخيارات الممكنة، باحتمال تفويت عيب متوقع 0.1% وزمن P95 متوقع 37 مللي ثانية ضمن الميزانية المتاحة 95 مللي ثانية. استُبعد نموذج الدقة العالية (ResNet-18 بدقة 384 بكسل) لأن زمنه المتوقع P95 (245 مللي ثانية) يتجاوز الميزانية المتبقية. احتمال العيب النهائي 0.00، والزمن الكلي 39 مللي ثانية.",
-      "source": "template",
-      "shown_source": "template · grounded by construction"
-    }
-  },
-  {
-    "deadline_ms": 120,
-    "state": {
-      "brightness": 0.20194893631280636,
-      "contrast": 0.06413381061244214,
-      "blur_score": 310.8871175651087,
-      "log_blur": 5.74264131966717,
-      "noise_proxy": 0.009325487278425538,
-      "probe_ratio": 1.1562499998544808
-    },
-    "steps": [
-      {
-        "step": "perceive",
-        "ms": 24.799999997019768
-      },
-      {
-        "step": "plan",
-        "attempt": 0,
-        "remaining_ms": 95.20000000298023,
-        "candidates": [
-          {
-            "action": "fast_fp32",
-            "p_tn": 0.9254438151005537,
-            "p_fp": 0.012023065650104485,
-            "p_fn": 0.0068565913725481585,
-            "p_tp": 0.0556765278767935,
-            "risk_cost": 0.40294489687793034,
-            "risk_upper_fn": 0.009142402473288949,
-            "p50_ms": 18.739548038498675,
-            "p95_ms": 36.70502922171788,
-            "cpu_ms": 48.91397410095628,
-            "J": 0.8349102477676985,
-            "status": "selected",
-            "reason": "FAST_SELECTED_MIN_COST"
-          },
-          {
-            "action": "fast_int8",
-            "p_tn": 0.2537546874210655,
-            "p_fp": 0.6733858770101032,
-            "p_fn": 0.002606713294294873,
-            "p_tp": 0.07025272227453629,
-            "risk_cost": 3.49726504976526,
-            "risk_upper_fn": 0.004892524395035663,
-            "p50_ms": 20.409908460667328,
-            "p95_ms": 23.305664859087592,
-            "cpu_ms": 90.91533690070979,
-            "J": 4.155940818875482,
-            "status": "not_selected",
-            "reason": "INT8_FEASIBLE_HIGHER_COST"
-          },
-          {
-            "action": "enhanced_fast",
-            "p_tn": 0.923591430152065,
-            "p_fp": 0.010758871847525794,
-            "p_fn": 0.01082975040619409,
-            "p_tp": 0.054819947594214984,
-            "risk_cost": 0.5952818795473335,
-            "risk_upper_fn": 0.013115561506934879,
-            "p50_ms": 45.36297681064788,
-            "p95_ms": 53.36330829509206,
-            "cpu_ms": 203.44442497265226,
-            "J": 2.0661337725170736,
-            "status": "not_selected",
-            "reason": "ENHANCED_FEASIBLE_HIGHER_COST"
-          },
-          {
-            "action": "highres_resnet",
-            "p_tn": 0.9182004050432481,
-            "p_fp": 0.01214594823203952,
-            "p_fn": 0.014148885369664148,
-            "p_tp": 0.05550476135504835,
-            "risk_cost": 0.768174009643405,
-            "risk_upper_fn": 0.01643469647040494,
-            "p50_ms": 131.4530511132879,
-            "p95_ms": 180.847434328751,
-            "cpu_ms": 963.5062106135082,
-            "J": 6.900235573843825,
-            "status": "excluded",
-            "reason": "HIGHRES_EXCLUDED_P95_OVER_BUDGET"
-          }
-        ],
-        "selected": "fast_fp32",
-        "reason": "FAST_SELECTED_MIN_COST"
-      },
-      {
-        "step": "verify",
-        "attempt": 0,
-        "action": "fast_fp32",
-        "result": "AMBIGUOUS",
-        "prob_defect": 0.19027744942806007
-      },
-      {
-        "step": "plan",
-        "attempt": 1,
-        "remaining_ms": 82.70000000298023,
-        "candidates": [
-          {
-            "action": "fast_fp32",
-            "status": "excluded",
-            "reason": "FAST_EXCLUDED_ALREADY_TRIED"
-          },
-          {
-            "action": "fast_int8",
-            "p_tn": 0.2537546874210655,
-            "p_fp": 0.6733858770101032,
-            "p_fn": 0.002606713294294873,
-            "p_tp": 0.07025272227453629,
-            "risk_cost": 3.49726504976526,
-            "risk_upper_fn": 0.004892524395035663,
-            "p50_ms": 20.409908460667328,
-            "p95_ms": 23.305664859087592,
-            "cpu_ms": 90.91533690070979,
-            "J": 4.155940818875482,
-            "status": "not_selected",
-            "reason": "INT8_FEASIBLE_HIGHER_COST"
-          },
-          {
-            "action": "enhanced_fast",
-            "p_tn": 0.923591430152065,
-            "p_fp": 0.010758871847525794,
-            "p_fn": 0.01082975040619409,
-            "p_tp": 0.054819947594214984,
-            "risk_cost": 0.5952818795473335,
-            "risk_upper_fn": 0.013115561506934879,
-            "p50_ms": 45.36297681064788,
-            "p95_ms": 53.36330829509206,
-            "cpu_ms": 203.44442497265226,
-            "J": 2.0661337725170736,
-            "status": "selected",
-            "reason": "ENHANCED_SELECTED_MIN_COST"
-          },
-          {
-            "action": "highres_resnet",
-            "p_tn": 0.9182004050432481,
-            "p_fp": 0.01214594823203952,
-            "p_fn": 0.014148885369664148,
-            "p_tp": 0.05550476135504835,
-            "risk_cost": 0.768174009643405,
-            "risk_upper_fn": 0.01643469647040494,
-            "p50_ms": 131.4530511132879,
-            "p95_ms": 180.847434328751,
-            "cpu_ms": 963.5062106135082,
-            "J": 6.900235573843825,
-            "status": "excluded",
-            "reason": "HIGHRES_EXCLUDED_P95_OVER_BUDGET"
-          }
-        ],
-        "selected": "enhanced_fast",
-        "reason": "ENHANCED_SELECTED_MIN_COST"
-      },
-      {
-        "step": "verify",
-        "attempt": 1,
-        "action": "enhanced_fast",
-        "result": "PASS",
-        "prob_defect": 0.0023703520696170266
-      }
-    ],
-    "attempts": [
-      {
-        "action": "fast_fp32",
-        "prob_defect": 0.19027744942806007,
-        "exec_ms": 12.100000008940697,
-        "verdict": "AMBIGUOUS"
-      },
-      {
-        "action": "enhanced_fast",
-        "prob_defect": 0.0023703520696170266,
-        "exec_ms": 67.59999999403954,
-        "verdict": "PASS"
-      }
-    ],
-    "verdict": "PASS",
-    "reason_codes": [
-      "HIGHRES_EXCLUDED_P95_OVER_BUDGET",
-      "FAST_SELECTED_MIN_COST",
-      "RETRY_FAST_LOW_CONFIDENCE",
-      "HIGHRES_EXCLUDED_P95_OVER_BUDGET",
-      "ENHANCED_SELECTED_MIN_COST",
-      "PASS_CONFIDENT_ENHANCED"
-    ],
-    "elapsed_ms": 105.09999999403954,
-    "final_action": "enhanced_fast",
-    "final_prob": 0.0023703520696170266,
-    "deadline_violated": false,
-    "actions_executed": [
-      "fast_fp32",
-      "enhanced_fast"
-    ],
-    "risk_tolerance": 0.02,
-    "condition": "light ×0.40",
-    "image_id": "pcb1_normal_0016",
-    "load_workers": 0,
-    "telemetry": {
-      "source": "live",
-      "live_probe_ratio": 1.1562499998544808
-    },
-    "explanation": {
-      "en": "Verdict: PASS. The agent chose the fast model (MobileNetV3, FP32): lowest expected cost among feasible options, with predicted miss risk 0.7% and predicted P95 time 37 ms within the 95 ms budget. The high-resolution model (ResNet-18 at 384 px) was excluded: its predicted P95 time (181 ms) exceeds the remaining budget. The first result was inconclusive (defect probability 0.19), so the agent retried once with the fast model with low-light enhancement (CLAHE). Final defect probability 0.00; total time 105 ms.",
-      "ar": "الحكم: اللوحة سليمة (PASS). اختار الوكيل النموذج السريع (MobileNetV3، دقة FP32) لأنه الأقل تكلفة متوقعة بين الخيارات الممكنة، باحتمال تفويت عيب متوقع 0.7% وزمن P95 متوقع 37 مللي ثانية ضمن الميزانية المتاحة 95 مللي ثانية. استُبعد نموذج الدقة العالية (ResNet-18 بدقة 384 بكسل) لأن زمنه المتوقع P95 (181 مللي ثانية) يتجاوز الميزانية المتبقية. كانت النتيجة الأولى غير حاسمة (احتمال العيب 0.19)، فأعاد الوكيل المحاولة مرة واحدة باستخدام النموذج السريع مع تحسين الإضاءة (CLAHE). احتمال العيب النهائي 0.00، والزمن الكلي 105 مللي ثانية.",
-      "source": "template",
-      "shown_source": "template · grounded by construction"
-    }
-  },
-  {
-    "deadline_ms": 300,
-    "state": {
-      "brightness": 0.504754878025429,
-      "contrast": 0.1602420361076283,
-      "blur_score": 1933.900791178272,
-      "log_blur": 7.567811333440591,
-      "noise_proxy": 0.023305725042822634,
-      "probe_ratio": 1.1562499998544808
-    },
-    "steps": [
-      {
-        "step": "perceive",
-        "ms": 26.900000005960464
-      },
-      {
-        "step": "plan",
-        "attempt": 0,
-        "remaining_ms": 273.09999999403954,
-        "candidates": [
-          {
-            "action": "fast_fp32",
-            "p_tn": 0.9527203219717032,
-            "p_fp": 0.0021198989564454535,
-            "p_fn": 0.001312434864590636,
-            "p_tp": 0.043847344207260684,
-            "risk_cost": 0.07622123801175906,
-            "risk_upper_fn": 0.003598245965331426,
-            "p50_ms": 18.739548038498675,
-            "p95_ms": 36.70502922171788,
-            "cpu_ms": 48.91397410095628,
-            "J": 0.5081865889015272,
-            "status": "selected",
-            "reason": "FAST_SELECTED_MIN_COST"
-          },
-          {
-            "action": "fast_int8",
-            "p_tn": 0.007332153920311368,
-            "p_fp": 0.9376812975790015,
-            "p_fn": 0.0008181524841012494,
-            "p_tp": 0.05416839601658584,
-            "risk_cost": 4.72931411210007,
-            "risk_upper_fn": 0.0031039635848420393,
-            "p50_ms": 20.409908460667328,
-            "p95_ms": 23.305664859087592,
-            "cpu_ms": 90.91533690070979,
-            "J": 5.387989881210292,
-            "status": "not_selected",
-            "reason": "INT8_FEASIBLE_HIGHER_COST"
-          },
-          {
-            "action": "enhanced_fast",
-            "p_tn": 0.9548332986644427,
-            "p_fp": 0.0020298092077898353,
-            "p_fn": 0.0038131460484602995,
-            "p_tp": 0.03932374607930716,
-            "risk_cost": 0.20080634846196416,
-            "risk_upper_fn": 0.006098957149201089,
-            "p50_ms": 45.36297681064788,
-            "p95_ms": 53.36330829509206,
-            "cpu_ms": 203.44442497265226,
-            "J": 1.6716582414317043,
-            "status": "not_selected",
-            "reason": "ENHANCED_FEASIBLE_HIGHER_COST"
-          },
-          {
-            "action": "highres_resnet",
-            "p_tn": 0.9517267838335466,
-            "p_fp": 0.00282597886388799,
-            "p_fn": 0.0008683864637459997,
-            "p_tp": 0.04457885083881949,
-            "risk_cost": 0.057549217506739934,
-            "risk_upper_fn": 0.0031541975644867894,
-            "p50_ms": 131.4530511132879,
-            "p95_ms": 180.847434328751,
-            "cpu_ms": 963.5062106135082,
-            "J": 6.18961078170716,
-            "status": "not_selected",
-            "reason": "HIGHRES_FEASIBLE_HIGHER_COST"
-          }
-        ],
-        "selected": "fast_fp32",
-        "reason": "FAST_SELECTED_MIN_COST"
-      },
-      {
-        "step": "verify",
-        "attempt": 0,
-        "action": "fast_fp32",
-        "result": "PASS",
-        "prob_defect": 4.483252777989028e-07
-      }
-    ],
-    "attempts": [
-      {
-        "action": "fast_fp32",
-        "prob_defect": 4.483252777989028e-07,
-        "exec_ms": 13.400000005960464,
-        "verdict": "PASS"
-      }
-    ],
-    "verdict": "PASS",
-    "reason_codes": [
-      "FAST_SELECTED_MIN_COST",
-      "PASS_CONFIDENT_FAST"
-    ],
-    "elapsed_ms": 40.70000000298023,
-    "final_action": "fast_fp32",
-    "final_prob": 4.483252777989028e-07,
-    "deadline_violated": false,
-    "actions_executed": [
-      "fast_fp32"
-    ],
-    "risk_tolerance": 0.02,
-    "condition": "clean",
-    "image_id": "pcb1_normal_0016",
-    "load_workers": 0,
-    "telemetry": {
-      "source": "live",
-      "live_probe_ratio": 1.1562499998544808
-    },
-    "explanation": {
-      "en": "Verdict: PASS. The agent chose the fast model (MobileNetV3, FP32): lowest expected cost among feasible options, with predicted miss risk 0.1% and predicted P95 time 37 ms within the 273 ms budget. Final defect probability 0.00; total time 41 ms.",
-      "ar": "الحكم: اللوحة سليمة (PASS). اختار الوكيل النموذج السريع (MobileNetV3، دقة FP32) لأنه الأقل تكلفة متوقعة بين الخيارات الممكنة، باحتمال تفويت عيب متوقع 0.1% وزمن P95 متوقع 37 مللي ثانية ضمن الميزانية المتاحة 273 مللي ثانية. احتمال العيب النهائي 0.00، والزمن الكلي 41 مللي ثانية.",
+      "en": "Verdict: PASS. The agent chose the fast model (MobileNetV3, FP32): lowest expected cost among feasible options, with predicted miss risk 0.1% and predicted P95 time 40 ms within the 276 ms budget. Final defect probability 0.00; total time 38 ms.",
+      "ar": "الحكم: اللوحة سليمة (PASS). اختار الوكيل النموذج السريع (MobileNetV3، دقة FP32) لأنه الأقل تكلفة متوقعة بين الخيارات الممكنة، باحتمال تفويت عيب متوقع 0.1% وزمن P95 متوقع 40 مللي ثانية ضمن الميزانية المتاحة 276 مللي ثانية. احتمال العيب النهائي 0.00، والزمن الكلي 38 مللي ثانية.",
       "source": "template",
       "shown_source": "template · grounded by construction"
     }
@@ -599,12 +599,12 @@
     "steps": [
       {
         "step": "perceive",
-        "ms": 25.899999991059303
+        "ms": 26.399999991059303
       },
       {
         "step": "plan",
         "attempt": 0,
-        "remaining_ms": 274.1000000089407,
+        "remaining_ms": 273.6000000089407,
         "candidates": [
           {
             "action": "fast_fp32",
@@ -614,10 +614,10 @@
             "p_tp": 0.043847344207260684,
             "risk_cost": 0.07622123801175906,
             "risk_upper_fn": 0.003598245965331426,
-            "p50_ms": 48.79064917179237,
-            "p95_ms": 182.88096817344424,
-            "cpu_ms": 48.91397410095628,
-            "J": 0.8086976002344641,
+            "p50_ms": 52.58547745686593,
+            "p95_ms": 197.10504353638186,
+            "cpu_ms": 52.718394325005654,
+            "J": 0.8656679842054467,
             "status": "selected",
             "reason": "FAST_SELECTED_MIN_COST"
           },
@@ -629,10 +629,10 @@
             "p_tp": 0.05416839601658584,
             "risk_cost": 4.72931411210007,
             "risk_upper_fn": 0.0031039635848420393,
-            "p50_ms": 44.48779827096725,
-            "p95_ms": 209.48974043739867,
-            "cpu_ms": 90.91533690070979,
-            "J": 5.628768779313292,
+            "p50_ms": 45.72357047414648,
+            "p95_ms": 215.30890003048455,
+            "cpu_ms": 93.44076298496472,
+            "J": 5.653753631766358,
             "status": "not_selected",
             "reason": "INT8_FEASIBLE_HIGHER_COST"
           },
@@ -644,10 +644,10 @@
             "p_tp": 0.03932374607930716,
             "risk_cost": 0.20080634846196416,
             "risk_upper_fn": 0.006098957149201089,
-            "p50_ms": 109.90648688590197,
-            "p95_ms": 445.7157636885921,
-            "cpu_ms": 203.44442497265226,
-            "J": 2.3170933421842452,
+            "p50_ms": 113.84861336460028,
+            "p95_ms": 461.7026991625111,
+            "cpu_ms": 210.7415707313083,
+            "J": 2.3930003357645084,
             "status": "excluded",
             "reason": "ENHANCED_EXCLUDED_P95_OVER_BUDGET"
           },
@@ -659,10 +659,10 @@
             "p_tp": 0.04457885083881949,
             "risk_cost": 0.057549217506739934,
             "risk_upper_fn": 0.0031541975644867894,
-            "p50_ms": 383.8426909628899,
-            "p95_ms": 1583.856783793562,
-            "cpu_ms": 963.5062106135082,
-            "J": 8.71350718020318,
+            "p50_ms": 411.3703775577911,
+            "p95_ms": 1697.4447566323952,
+            "cpu_ms": 1032.6050826839257,
+            "J": 9.334278406504279,
             "status": "excluded",
             "reason": "HIGHRES_EXCLUDED_P95_OVER_BUDGET"
           }
@@ -682,7 +682,7 @@
       {
         "action": "fast_fp32",
         "prob_defect": 4.483252777989028e-07,
-        "exec_ms": 11.700000002980232,
+        "exec_ms": 12.900000005960464,
         "verdict": "PASS"
       }
     ],
@@ -693,7 +693,7 @@
       "FAST_SELECTED_MIN_COST",
       "PASS_CONFIDENT_FAST"
     ],
-    "elapsed_ms": 37.79999998211861,
+    "elapsed_ms": 39.5,
     "final_action": "fast_fp32",
     "final_prob": 4.483252777989028e-07,
     "deadline_violated": false,
@@ -701,19 +701,19 @@
       "fast_fp32"
     ],
     "risk_tolerance": 0.02,
-    "condition": "clean",
-    "image_id": "pcb1_normal_0016",
     "load_workers": 0,
     "telemetry": {
       "source": "simulated_replay",
       "load_level": "heavy",
       "replayed_probe_ratio": 2.8232610328264114,
-      "live_probe_ratio": 1.1875000026193447,
+      "live_probe_ratio": 1.18181817935518,
       "note": "SIMULATED: probe ratio replayed from the profiling run (heavy load)"
     },
+    "condition": "clean",
+    "image_id": "pcb1_normal_0016",
     "explanation": {
-      "en": "Verdict: PASS. The agent chose the fast model (MobileNetV3, FP32): lowest expected cost among feasible options, with predicted miss risk 0.1% and predicted P95 time 183 ms within the 274 ms budget. The fast model with low-light enhancement (CLAHE) was excluded: its predicted P95 time (446 ms) exceeds the remaining budget. The high-resolution model (ResNet-18 at 384 px) was excluded: its predicted P95 time (1584 ms) exceeds the remaining budget. Final defect probability 0.00; total time 38 ms.",
-      "ar": "الحكم: اللوحة سليمة (PASS). اختار الوكيل النموذج السريع (MobileNetV3، دقة FP32) لأنه الأقل تكلفة متوقعة بين الخيارات الممكنة، باحتمال تفويت عيب متوقع 0.1% وزمن P95 متوقع 183 مللي ثانية ضمن الميزانية المتاحة 274 مللي ثانية. استُبعد النموذج السريع مع تحسين الإضاءة (CLAHE) لأن زمنه المتوقع P95 (446 مللي ثانية) يتجاوز الميزانية المتبقية. استُبعد نموذج الدقة العالية (ResNet-18 بدقة 384 بكسل) لأن زمنه المتوقع P95 (1584 مللي ثانية) يتجاوز الميزانية المتبقية. احتمال العيب النهائي 0.00، والزمن الكلي 38 مللي ثانية.",
+      "en": "Verdict: PASS. The agent chose the fast model (MobileNetV3, FP32): lowest expected cost among feasible options, with predicted miss risk 0.1% and predicted P95 time 197 ms within the 274 ms budget. The fast model with low-light enhancement (CLAHE) was excluded: its predicted P95 time (462 ms) exceeds the remaining budget. The high-resolution model (ResNet-18 at 384 px) was excluded: its predicted P95 time (1697 ms) exceeds the remaining budget. Final defect probability 0.00; total time 40 ms.",
+      "ar": "الحكم: اللوحة سليمة (PASS). اختار الوكيل النموذج السريع (MobileNetV3، دقة FP32) لأنه الأقل تكلفة متوقعة بين الخيارات الممكنة، باحتمال تفويت عيب متوقع 0.1% وزمن P95 متوقع 197 مللي ثانية ضمن الميزانية المتاحة 274 مللي ثانية. استُبعد النموذج السريع مع تحسين الإضاءة (CLAHE) لأن زمنه المتوقع P95 (462 مللي ثانية) يتجاوز الميزانية المتبقية. استُبعد نموذج الدقة العالية (ResNet-18 بدقة 384 بكسل) لأن زمنه المتوقع P95 (1697 مللي ثانية) يتجاوز الميزانية المتبقية. احتمال العيب النهائي 0.00، والزمن الكلي 40 مللي ثانية.",
       "source": "template",
       "shown_source": "template · grounded by construction"
     }
@@ -726,17 +726,17 @@
       "blur_score": 16.303195956235363,
       "log_blur": 2.8508912217965348,
       "noise_proxy": 0.0014481283864528514,
-      "probe_ratio": 1.1562499998544808
+      "probe_ratio": 1.4999999956173056
     },
     "steps": [
       {
         "step": "perceive",
-        "ms": 22.700000002980232
+        "ms": 70.6000000089407
       },
       {
         "step": "plan",
         "attempt": 0,
-        "remaining_ms": 97.29999999701977,
+        "remaining_ms": 49.3999999910593,
         "candidates": [
           {
             "action": "fast_fp32",
@@ -746,10 +746,10 @@
             "p_tp": 0.17617690567669383,
             "risk_cost": 3.5556055062342473,
             "risk_upper_fn": 0.07045879321496275,
-            "p50_ms": 18.739548038498675,
-            "p95_ms": 36.70502922171788,
-            "cpu_ms": 48.91397410095628,
-            "J": 3.9875708571240156,
+            "p50_ms": 28.290947362387445,
+            "p95_ms": 39.55986484000588,
+            "cpu_ms": 52.718394325005654,
+            "J": 4.10210695148315,
             "status": "excluded",
             "reason": "FAST_EXCLUDED_RISK_OVER_TOLERANCE"
           },
@@ -761,10 +761,10 @@
             "p_tp": 0.13996323638343733,
             "risk_cost": 3.8179744363792407,
             "risk_upper_fn": 0.012354816848352016,
-            "p50_ms": 20.409908460667328,
-            "p95_ms": 23.305664859087592,
-            "cpu_ms": 90.91533690070979,
-            "J": 4.476650205489463,
+            "p50_ms": 30.89541471601461,
+            "p95_ms": 43.35991078138203,
+            "cpu_ms": 93.44076298496472,
+            "J": 4.59413239846421,
             "status": "feasible",
             "reason": "INT8_FEASIBLE"
           },
@@ -776,12 +776,12 @@
             "p_tp": 0.17815149176741873,
             "risk_cost": 2.7507631518208973,
             "risk_upper_fn": 0.05458305203042507,
-            "p50_ms": 45.36297681064788,
-            "p95_ms": 53.36330829509206,
-            "cpu_ms": 203.44442497265226,
-            "J": 4.221615044790637,
+            "p50_ms": 65.44282844323641,
+            "p95_ms": 95.7252624014829,
+            "cpu_ms": 210.7415707313083,
+            "J": 4.4588992899098026,
             "status": "excluded",
-            "reason": "ENHANCED_EXCLUDED_RISK_OVER_TOLERANCE"
+            "reason": "ENHANCED_EXCLUDED_P95_OVER_BUDGET"
           },
           {
             "action": "highres_resnet",
@@ -791,10 +791,619 @@
             "p_tp": 0.16397294493530612,
             "risk_cost": 7.780883238478947,
             "risk_upper_fn": 0.15525773023685413,
-            "p50_ms": 131.4530511132879,
-            "p95_ms": 180.847434328751,
-            "cpu_ms": 963.5062106135082,
-            "J": 13.912944802679366,
+            "p50_ms": 212.4113341947314,
+            "p95_ms": 282.36272941204277,
+            "cpu_ms": 1032.6050826839257,
+            "J": 15.068021993845889,
+            "status": "excluded",
+            "reason": "HIGHRES_EXCLUDED_P95_OVER_BUDGET"
+          }
+        ],
+        "selected": null,
+        "reason": "REVIEW_CHEAPER_THAN_BEST_ACTION"
+      }
+    ],
+    "attempts": [],
+    "verdict": "REVIEW",
+    "reason_codes": [
+      "FAST_EXCLUDED_RISK_OVER_TOLERANCE",
+      "ENHANCED_EXCLUDED_P95_OVER_BUDGET",
+      "HIGHRES_EXCLUDED_P95_OVER_BUDGET",
+      "REVIEW_CHEAPER_THAN_BEST_ACTION"
+    ],
+    "elapsed_ms": 71.1000000089407,
+    "final_action": null,
+    "final_prob": null,
+    "deadline_violated": false,
+    "actions_executed": [],
+    "risk_tolerance": 0.02,
+    "load_workers": 0,
+    "telemetry": {
+      "source": "live",
+      "live_probe_ratio": 1.4999999956173056
+    },
+    "condition": "blur σ2 + light ×0.40",
+    "image_id": "pcb1_anomaly_010",
+    "explanation": {
+      "en": "Verdict: REVIEW. The fast model (MobileNetV3, FP32) was excluded: predicted miss risk 6.8% is above the 2.0% tolerance. The fast model with low-light enhancement (CLAHE) was excluded: its predicted P95 time (96 ms) exceeds the remaining budget. Every remaining automatic option had a higher expected cost than a human review, so the board goes to a human inspector instead of a guess.",
+      "ar": "الحكم: اللوحة تُحال إلى مراجعة بشرية (REVIEW). استُبعد النموذج السريع (MobileNetV3، دقة FP32) لأن خطر تفويت العيب المتوقع 6.8% أعلى من الحد المسموح 2.0%. استُبعد النموذج السريع مع تحسين الإضاءة (CLAHE) لأن زمنه المتوقع P95 (96 مللي ثانية) يتجاوز الميزانية المتبقية. كانت التكلفة المتوقعة لكل خيار تلقائي متبقٍّ أعلى من تكلفة المراجعة البشرية، لذلك أُحيلت اللوحة إلى مفتش بشري بدلاً من التخمين.",
+      "source": "template",
+      "shown_source": "template · grounded by construction"
+    }
+  },
+  {
+    "deadline_ms": 120,
+    "state": {
+      "brightness": 0.504754878025429,
+      "contrast": 0.1602420361076283,
+      "blur_score": 1933.900791178272,
+      "log_blur": 7.567811333440591,
+      "noise_proxy": 0.023305725042822634,
+      "probe_ratio": 1.1388888891188451
+    },
+    "steps": [
+      {
+        "step": "perceive",
+        "ms": 31.69999998807907
+      },
+      {
+        "step": "plan",
+        "attempt": 0,
+        "remaining_ms": 88.30000001192093,
+        "candidates": [
+          {
+            "action": "fast_fp32",
+            "p_tn": 0.9527203219717032,
+            "p_fp": 0.0021198989564454535,
+            "p_fn": 0.001312434864590636,
+            "p_tp": 0.043847344207260684,
+            "risk_cost": 0.07622123801175906,
+            "risk_upper_fn": 0.003598245965331426,
+            "p50_ms": 20.197068447698374,
+            "p95_ms": 39.55986484000588,
+            "cpu_ms": 52.718394325005654,
+            "J": 0.5417838941137711,
+            "status": "selected",
+            "reason": "FAST_SELECTED_MIN_COST"
+          },
+          {
+            "action": "fast_int8",
+            "p_tn": 0.007332153920311368,
+            "p_fp": 0.9376812975790015,
+            "p_fn": 0.0008181524841012494,
+            "p_tp": 0.05416839601658584,
+            "risk_cost": 4.72931411210007,
+            "risk_upper_fn": 0.0031039635848420393,
+            "p50_ms": 20.976850375650457,
+            "p95_ms": 23.953044453691327,
+            "cpu_ms": 93.44076298496472,
+            "J": 5.406286430781398,
+            "status": "not_selected",
+            "reason": "INT8_FEASIBLE_HIGHER_COST"
+          },
+          {
+            "action": "enhanced_fast",
+            "p_tn": 0.9548332986644427,
+            "p_fp": 0.0020298092077898353,
+            "p_fn": 0.0038131460484602995,
+            "p_tp": 0.03932374607930716,
+            "risk_cost": 0.20080634846196416,
+            "risk_upper_fn": 0.006098957149201089,
+            "p50_ms": 46.990056313457195,
+            "p95_ms": 55.277343731775716,
+            "cpu_ms": 210.7415707313083,
+            "J": 1.7244147652530775,
+            "status": "not_selected",
+            "reason": "ENHANCED_FEASIBLE_HIGHER_COST"
+          },
+          {
+            "action": "highres_resnet",
+            "p_tn": 0.9517267838335466,
+            "p_fp": 0.00282597886388799,
+            "p_fn": 0.0008683864637459997,
+            "p_tp": 0.04457885083881949,
+            "risk_cost": 0.057549217506739934,
+            "risk_upper_fn": 0.0031541975644867894,
+            "p50_ms": 140.8803464042642,
+            "p95_ms": 193.817100316673,
+            "cpu_ms": 1032.6050826839257,
+            "J": 6.62937809496901,
+            "status": "excluded",
+            "reason": "HIGHRES_EXCLUDED_P95_OVER_BUDGET"
+          }
+        ],
+        "selected": "fast_fp32",
+        "reason": "FAST_SELECTED_MIN_COST"
+      },
+      {
+        "step": "verify",
+        "attempt": 0,
+        "action": "fast_fp32",
+        "result": "PASS",
+        "prob_defect": 4.483252777989028e-07
+      }
+    ],
+    "attempts": [
+      {
+        "action": "fast_fp32",
+        "prob_defect": 4.483252777989028e-07,
+        "exec_ms": 16.599999994039536,
+        "verdict": "PASS"
+      }
+    ],
+    "verdict": "PASS",
+    "reason_codes": [
+      "HIGHRES_EXCLUDED_P95_OVER_BUDGET",
+      "FAST_SELECTED_MIN_COST",
+      "PASS_CONFIDENT_FAST"
+    ],
+    "elapsed_ms": 48.599999979138374,
+    "final_action": "fast_fp32",
+    "final_prob": 4.483252777989028e-07,
+    "deadline_violated": false,
+    "actions_executed": [
+      "fast_fp32"
+    ],
+    "risk_tolerance": 0.02,
+    "load_workers": 0,
+    "telemetry": {
+      "source": "live",
+      "live_probe_ratio": 1.1388888891188451
+    },
+    "condition": "clean",
+    "image_id": "pcb1_normal_0016",
+    "view": "production_line",
+    "ground_truth": "normal"
+  },
+  {
+    "deadline_ms": 120,
+    "state": {
+      "brightness": 0.4968334123200061,
+      "contrast": 0.16763301964121394,
+      "blur_score": 1957.2474863462112,
+      "log_blur": 7.579805212624009,
+      "noise_proxy": 0.02272426113479678,
+      "probe_ratio": 1.0833333367826763
+    },
+    "steps": [
+      {
+        "step": "perceive",
+        "ms": 29.200000002980232
+      },
+      {
+        "step": "plan",
+        "attempt": 0,
+        "remaining_ms": 90.79999999701977,
+        "candidates": [
+          {
+            "action": "fast_fp32",
+            "p_tn": 0.975284037674384,
+            "p_fp": 0.0022016745725806884,
+            "p_fn": 0.001958421358166876,
+            "p_tp": 0.02055586639486831,
+            "risk_cost": 0.10892944077124725,
+            "risk_upper_fn": 0.004244232458907666,
+            "p50_ms": 20.197068447698374,
+            "p95_ms": 39.55986484000588,
+            "cpu_ms": 52.718394325005654,
+            "J": 0.5744920968732592,
+            "status": "selected",
+            "reason": "FAST_SELECTED_MIN_COST"
+          },
+          {
+            "action": "fast_int8",
+            "p_tn": 0.006586517500258019,
+            "p_fp": 0.9668515606298567,
+            "p_fn": 0.0009930741162411994,
+            "p_tp": 0.025568847753644194,
+            "risk_cost": 4.883911508961343,
+            "risk_upper_fn": 0.0032788852169819893,
+            "p50_ms": 20.976850375650457,
+            "p95_ms": 23.953044453691327,
+            "cpu_ms": 93.44076298496472,
+            "J": 5.56088382764267,
+            "status": "not_selected",
+            "reason": "INT8_FEASIBLE_HIGHER_COST"
+          },
+          {
+            "action": "enhanced_fast",
+            "p_tn": 0.9732572930761094,
+            "p_fp": 0.0017473779644726678,
+            "p_fn": 0.006097890348424674,
+            "p_tp": 0.018897438610993172,
+            "risk_cost": 0.313631407243597,
+            "risk_upper_fn": 0.008383701449165464,
+            "p50_ms": 46.990056313457195,
+            "p95_ms": 55.277343731775716,
+            "cpu_ms": 210.7415707313083,
+            "J": 1.8372398240347103,
+            "status": "not_selected",
+            "reason": "ENHANCED_FEASIBLE_HIGHER_COST"
+          },
+          {
+            "action": "highres_resnet",
+            "p_tn": 0.974573073710898,
+            "p_fp": 0.0032665084479818088,
+            "p_fn": 0.0012512937259196659,
+            "p_tp": 0.020909124115200513,
+            "risk_cost": 0.07889722853589233,
+            "risk_upper_fn": 0.0035371048266604555,
+            "p50_ms": 138.26360269821777,
+            "p95_ms": 159.00015891657884,
+            "cpu_ms": 1032.6050826839257,
+            "J": 6.6245586689376985,
+            "status": "excluded",
+            "reason": "HIGHRES_EXCLUDED_P95_OVER_BUDGET"
+          }
+        ],
+        "selected": "fast_fp32",
+        "reason": "FAST_SELECTED_MIN_COST"
+      },
+      {
+        "step": "verify",
+        "attempt": 0,
+        "action": "fast_fp32",
+        "result": "PASS",
+        "prob_defect": 1.4306199511640071e-05
+      }
+    ],
+    "attempts": [
+      {
+        "action": "fast_fp32",
+        "prob_defect": 1.4306199511640071e-05,
+        "exec_ms": 13.400000005960464,
+        "verdict": "PASS"
+      }
+    ],
+    "verdict": "PASS",
+    "reason_codes": [
+      "HIGHRES_EXCLUDED_P95_OVER_BUDGET",
+      "FAST_SELECTED_MIN_COST",
+      "PASS_CONFIDENT_FAST"
+    ],
+    "elapsed_ms": 42.8999999910593,
+    "final_action": "fast_fp32",
+    "final_prob": 1.4306199511640071e-05,
+    "deadline_violated": false,
+    "actions_executed": [
+      "fast_fp32"
+    ],
+    "risk_tolerance": 0.02,
+    "load_workers": 0,
+    "telemetry": {
+      "source": "live",
+      "live_probe_ratio": 1.0833333367826763
+    },
+    "condition": "clean",
+    "image_id": "pcb1_normal_0017",
+    "view": "production_line",
+    "ground_truth": "normal"
+  },
+  {
+    "deadline_ms": 120,
+    "state": {
+      "brightness": 0.5052169500612745,
+      "contrast": 0.15822019738336374,
+      "blur_score": 1902.6696785777244,
+      "log_blur": 7.551538712158551,
+      "noise_proxy": 0.02248385869320758,
+      "probe_ratio": 1.0277777761680844
+    },
+    "steps": [
+      {
+        "step": "perceive",
+        "ms": 29.5
+      },
+      {
+        "step": "plan",
+        "attempt": 0,
+        "remaining_ms": 90.40000000596046,
+        "candidates": [
+          {
+            "action": "fast_fp32",
+            "p_tn": 0.9272065566133533,
+            "p_fp": 0.0041899895328460154,
+            "p_fn": 0.002770330268608506,
+            "p_tp": 0.06583312358519211,
+            "risk_cost": 0.1594664610946554,
+            "risk_upper_fn": 0.005056141369349296,
+            "p50_ms": 19.98742986394997,
+            "p95_ms": 39.55986484000588,
+            "cpu_ms": 52.718394325005654,
+            "J": 0.6229327313591835,
+            "status": "selected",
+            "reason": "FAST_SELECTED_MIN_COST"
+          },
+          {
+            "action": "fast_int8",
+            "p_tn": 0.008144118926153826,
+            "p_fp": 0.9327042525605928,
+            "p_fn": 0.0010178021329753314,
+            "p_tp": 0.05813382638027818,
+            "risk_cost": 4.71441136945173,
+            "risk_upper_fn": 0.0033036132337161215,
+            "p50_ms": 20.849828644997153,
+            "p95_ms": 23.585102062716608,
+            "cpu_ms": 93.44076298496472,
+            "J": 5.390113470826525,
+            "status": "not_selected",
+            "reason": "INT8_FEASIBLE_HIGHER_COST"
+          },
+          {
+            "action": "enhanced_fast",
+            "p_tn": 0.9285742316351364,
+            "p_fp": 0.004008427428205753,
+            "p_fn": 0.008417401806289809,
+            "p_tp": 0.05899993913036801,
+            "risk_cost": 0.4409122274555192,
+            "risk_upper_fn": 0.010703212907030598,
+            "p50_ms": 45.96740594964569,
+            "p95_ms": 55.277343731775716,
+            "cpu_ms": 210.7415707313083,
+            "J": 1.9542941406085175,
+            "status": "not_selected",
+            "reason": "ENHANCED_FEASIBLE_HIGHER_COST"
+          },
+          {
+            "action": "highres_resnet",
+            "p_tn": 0.9212416192634326,
+            "p_fp": 0.006093606365747969,
+            "p_fn": 0.0019803652050886114,
+            "p_tp": 0.07068440916573071,
+            "risk_cost": 0.12948629208317042,
+            "risk_upper_fn": 0.004266176305829402,
+            "p50_ms": 138.0928530232235,
+            "p95_ms": 156.2683645054698,
+            "cpu_ms": 1032.6050826839257,
+            "J": 6.673440235735034,
+            "status": "excluded",
+            "reason": "HIGHRES_EXCLUDED_P95_OVER_BUDGET"
+          }
+        ],
+        "selected": "fast_fp32",
+        "reason": "FAST_SELECTED_MIN_COST"
+      },
+      {
+        "step": "verify",
+        "attempt": 0,
+        "action": "fast_fp32",
+        "result": "DEFECT",
+        "prob_defect": 0.999993146545584
+      }
+    ],
+    "attempts": [
+      {
+        "action": "fast_fp32",
+        "prob_defect": 0.999993146545584,
+        "exec_ms": 13.099999994039536,
+        "verdict": "DEFECT"
+      }
+    ],
+    "verdict": "DEFECT",
+    "reason_codes": [
+      "HIGHRES_EXCLUDED_P95_OVER_BUDGET",
+      "FAST_SELECTED_MIN_COST",
+      "DEFECT_CONFIDENT_FAST"
+    ],
+    "elapsed_ms": 42.79999999701977,
+    "final_action": "fast_fp32",
+    "final_prob": 0.999993146545584,
+    "deadline_violated": false,
+    "actions_executed": [
+      "fast_fp32"
+    ],
+    "risk_tolerance": 0.02,
+    "load_workers": 0,
+    "telemetry": {
+      "source": "live",
+      "live_probe_ratio": 1.0277777761680844
+    },
+    "condition": "clean",
+    "image_id": "pcb1_anomaly_010",
+    "view": "production_line",
+    "ground_truth": "anomalous"
+  },
+  {
+    "deadline_ms": 120,
+    "state": {
+      "brightness": 0.4992554309321385,
+      "contrast": 0.16942763420331647,
+      "blur_score": 1961.273821796698,
+      "log_blur": 7.581859192974869,
+      "noise_proxy": 0.022314817178653967,
+      "probe_ratio": 1.000000004027341
+    },
+    "steps": [
+      {
+        "step": "perceive",
+        "ms": 27.700000002980232
+      },
+      {
+        "step": "plan",
+        "attempt": 0,
+        "remaining_ms": 92.29999999701977,
+        "candidates": [
+          {
+            "action": "fast_fp32",
+            "p_tn": 0.9752903388124291,
+            "p_fp": 0.0027896234568998697,
+            "p_fn": 0.001725069401461366,
+            "p_tp": 0.02019496832920969,
+            "risk_cost": 0.10020158735756765,
+            "risk_upper_fn": 0.004010880502202156,
+            "p50_ms": 19.8312081543014,
+            "p95_ms": 39.55986484000588,
+            "cpu_ms": 52.718394325005654,
+            "J": 0.56210564052561,
+            "status": "selected",
+            "reason": "FAST_SELECTED_MIN_COST"
+          },
+          {
+            "action": "fast_int8",
+            "p_tn": 0.006018012731933293,
+            "p_fp": 0.9691499012018417,
+            "p_fn": 0.0008476375576766165,
+            "p_tp": 0.02398444850854833,
+            "risk_cost": 4.88813138389304,
+            "risk_upper_fn": 0.003133448658417406,
+            "p50_ms": 20.66142033443294,
+            "p95_ms": 22.99995291251033,
+            "cpu_ms": 93.44076298496472,
+            "J": 5.561949402162192,
+            "status": "not_selected",
+            "reason": "INT8_FEASIBLE_HIGHER_COST"
+          },
+          {
+            "action": "enhanced_fast",
+            "p_tn": 0.973584274201103,
+            "p_fp": 0.002065222239636183,
+            "p_fn": 0.005785038499064785,
+            "p_tp": 0.018565465060195938,
+            "risk_cost": 0.2995780361514202,
+            "risk_upper_fn": 0.008070849599805575,
+            "p50_ms": 45.37480398848164,
+            "p95_ms": 55.277343731775716,
+            "cpu_ms": 210.7415707313083,
+            "J": 1.807033929692778,
+            "status": "not_selected",
+            "reason": "ENHANCED_FEASIBLE_HIGHER_COST"
+          },
+          {
+            "action": "highres_resnet",
+            "p_tn": 0.973661913248968,
+            "p_fp": 0.004659451519272081,
+            "p_fn": 0.001139300258852185,
+            "p_tp": 0.02053933497290763,
+            "risk_cost": 0.08026227053896964,
+            "risk_upper_fn": 0.003425111359592975,
+            "p50_ms": 136.74974617665444,
+            "p95_ms": 152.80612973227778,
+            "cpu_ms": 1032.6050826839257,
+            "J": 6.610785145725142,
+            "status": "excluded",
+            "reason": "HIGHRES_EXCLUDED_P95_OVER_BUDGET"
+          }
+        ],
+        "selected": "fast_fp32",
+        "reason": "FAST_SELECTED_MIN_COST"
+      },
+      {
+        "step": "verify",
+        "attempt": 0,
+        "action": "fast_fp32",
+        "result": "PASS",
+        "prob_defect": 7.55546585796151e-05
+      }
+    ],
+    "attempts": [
+      {
+        "action": "fast_fp32",
+        "prob_defect": 7.55546585796151e-05,
+        "exec_ms": 13.099999994039536,
+        "verdict": "PASS"
+      }
+    ],
+    "verdict": "PASS",
+    "reason_codes": [
+      "HIGHRES_EXCLUDED_P95_OVER_BUDGET",
+      "FAST_SELECTED_MIN_COST",
+      "PASS_CONFIDENT_FAST"
+    ],
+    "elapsed_ms": 41.099999994039536,
+    "final_action": "fast_fp32",
+    "final_prob": 7.55546585796151e-05,
+    "deadline_violated": false,
+    "actions_executed": [
+      "fast_fp32"
+    ],
+    "risk_tolerance": 0.02,
+    "load_workers": 0,
+    "telemetry": {
+      "source": "live",
+      "live_probe_ratio": 1.000000004027341
+    },
+    "condition": "clean",
+    "image_id": "pcb1_normal_0019",
+    "view": "production_line",
+    "ground_truth": "normal"
+  },
+  {
+    "deadline_ms": 120,
+    "state": {
+      "brightness": 0.5207784016927083,
+      "contrast": 0.16189538720383664,
+      "blur_score": 1985.8166818569982,
+      "log_blur": 7.594288979542318,
+      "noise_proxy": 0.02360217073375323,
+      "probe_ratio": 1.1621621651010325
+    },
+    "steps": [
+      {
+        "step": "perceive",
+        "ms": 25.700000002980232
+      },
+      {
+        "step": "plan",
+        "attempt": 0,
+        "remaining_ms": 94.29999999701977,
+        "candidates": [
+          {
+            "action": "fast_fp32",
+            "p_tn": 0.797372489138568,
+            "p_fp": 0.00618785403698764,
+            "p_fn": 0.020409537369333933,
+            "p_tp": 0.17603011945511038,
+            "risk_cost": 1.051416138651635,
+            "risk_upper_fn": 0.022695348470074723,
+            "p50_ms": 20.197068447698374,
+            "p95_ms": 39.55986484000588,
+            "cpu_ms": 52.718394325005654,
+            "J": 1.516978794753647,
+            "status": "excluded",
+            "reason": "FAST_EXCLUDED_RISK_OVER_TOLERANCE"
+          },
+          {
+            "action": "fast_int8",
+            "p_tn": 0.023806618234341395,
+            "p_fp": 0.7169795990667512,
+            "p_fn": 0.006661666918015266,
+            "p_tp": 0.2525521157808921,
+            "risk_cost": 3.9179813412345195,
+            "risk_upper_fn": 0.008947478018756056,
+            "p50_ms": 20.976850375650457,
+            "p95_ms": 23.953044453691327,
+            "cpu_ms": 93.44076298496472,
+            "J": 4.594953659915848,
+            "status": "feasible",
+            "reason": "INT8_FEASIBLE"
+          },
+          {
+            "action": "enhanced_fast",
+            "p_tn": 0.6941911932285098,
+            "p_fp": 0.0046538031467371135,
+            "p_fn": 0.17235947354427977,
+            "p_tp": 0.12879553008047334,
+            "risk_cost": 8.641242692947674,
+            "risk_upper_fn": 0.17464528464502058,
+            "p50_ms": 46.990056313457195,
+            "p95_ms": 55.277343731775716,
+            "cpu_ms": 210.7415707313083,
+            "J": 10.16485110973879,
+            "status": "excluded",
+            "reason": "ENHANCED_EXCLUDED_RISK_OVER_TOLERANCE"
+          },
+          {
+            "action": "highres_resnet",
+            "p_tn": 0.81463351754837,
+            "p_fp": 0.007176242821758461,
+            "p_fn": 0.005850946388310103,
+            "p_tp": 0.1723392932415615,
+            "risk_cost": 0.32842853352429746,
+            "risk_upper_fn": 0.008136757489050893,
+            "p50_ms": 140.8803464042642,
+            "p95_ms": 193.817100316673,
+            "cpu_ms": 1032.6050826839257,
+            "J": 6.900257410986568,
             "status": "excluded",
             "reason": "HIGHRES_EXCLUDED_P95_OVER_BUDGET"
           }
@@ -811,24 +1420,626 @@
       "HIGHRES_EXCLUDED_P95_OVER_BUDGET",
       "REVIEW_CHEAPER_THAN_BEST_ACTION"
     ],
-    "elapsed_ms": 22.900000005960464,
+    "elapsed_ms": 25.899999991059303,
     "final_action": null,
     "final_prob": null,
     "deadline_violated": false,
     "actions_executed": [],
     "risk_tolerance": 0.02,
-    "condition": "blur σ2 + light ×0.40",
-    "image_id": "pcb1_anomaly_010",
     "load_workers": 0,
     "telemetry": {
       "source": "live",
-      "live_probe_ratio": 1.1562499998544808
+      "live_probe_ratio": 1.1621621651010325
     },
-    "explanation": {
-      "en": "Verdict: REVIEW. The fast model (MobileNetV3, FP32) was excluded: predicted miss risk 6.8% is above the 2.0% tolerance. The fast model with low-light enhancement (CLAHE) was excluded: predicted miss risk 5.2% is above the 2.0% tolerance. Every remaining automatic option had a higher expected cost than a human review, so the board goes to a human inspector instead of a guess.",
-      "ar": "الحكم: اللوحة تُحال إلى مراجعة بشرية (REVIEW). استُبعد النموذج السريع (MobileNetV3، دقة FP32) لأن خطر تفويت العيب المتوقع 6.8% أعلى من الحد المسموح 2.0%. استُبعد النموذج السريع مع تحسين الإضاءة (CLAHE) لأن خطر تفويت العيب المتوقع 5.2% أعلى من الحد المسموح 2.0%. كانت التكلفة المتوقعة لكل خيار تلقائي متبقٍّ أعلى من تكلفة المراجعة البشرية، لذلك أُحيلت اللوحة إلى مفتش بشري بدلاً من التخمين.",
-      "source": "template",
-      "shown_source": "template · grounded by construction"
-    }
+    "condition": "clean",
+    "image_id": "pcb1_normal_0023",
+    "view": "production_line",
+    "ground_truth": "normal"
+  },
+  {
+    "deadline_ms": 120,
+    "state": {
+      "brightness": 0.5178223853017769,
+      "contrast": 0.15615154455038707,
+      "blur_score": 1859.7827694697255,
+      "log_blur": 7.52875252197826,
+      "noise_proxy": 0.021221062049967238,
+      "probe_ratio": 1.02702703355785
+    },
+    "steps": [
+      {
+        "step": "perceive",
+        "ms": 26.100000008940697
+      },
+      {
+        "step": "plan",
+        "attempt": 0,
+        "remaining_ms": 93.8999999910593,
+        "candidates": [
+          {
+            "action": "fast_fp32",
+            "p_tn": 0.9338333420141909,
+            "p_fp": 0.0036906610887600666,
+            "p_fn": 0.002849655601744004,
+            "p_tp": 0.059626341295304836,
+            "risk_cost": 0.16093608553100053,
+            "risk_upper_fn": 0.005135466702484794,
+            "p50_ms": 19.98742986394997,
+            "p95_ms": 39.55986484000588,
+            "cpu_ms": 52.718394325005654,
+            "J": 0.6244023557955285,
+            "status": "selected",
+            "reason": "FAST_SELECTED_MIN_COST"
+          },
+          {
+            "action": "fast_int8",
+            "p_tn": 0.010455024334161376,
+            "p_fp": 0.9181686645712912,
+            "p_fn": 0.001192837870435297,
+            "p_tp": 0.07018347322411216,
+            "risk_cost": 4.650485216378221,
+            "risk_upper_fn": 0.0034786489711760866,
+            "p50_ms": 20.849828644997153,
+            "p95_ms": 23.585102062716608,
+            "cpu_ms": 93.44076298496472,
+            "J": 5.326187317753016,
+            "status": "not_selected",
+            "reason": "INT8_FEASIBLE_HIGHER_COST"
+          },
+          {
+            "action": "enhanced_fast",
+            "p_tn": 0.9176903528142544,
+            "p_fp": 0.003387525889991614,
+            "p_fn": 0.02444535660264289,
+            "p_tp": 0.05447676469311126,
+            "risk_cost": 1.2392054595821025,
+            "risk_upper_fn": 0.026731167703383678,
+            "p50_ms": 45.96740594964569,
+            "p95_ms": 55.277343731775716,
+            "cpu_ms": 210.7415707313083,
+            "J": 2.7525873727351007,
+            "status": "excluded",
+            "reason": "ENHANCED_EXCLUDED_RISK_OVER_TOLERANCE"
+          },
+          {
+            "action": "highres_resnet",
+            "p_tn": 0.9329122653061576,
+            "p_fp": 0.004700142648273097,
+            "p_fn": 0.001942505162108335,
+            "p_tp": 0.06044508688346099,
+            "risk_cost": 0.12062597134678224,
+            "risk_upper_fn": 0.004228316262849125,
+            "p50_ms": 138.0928530232235,
+            "p95_ms": 156.2683645054698,
+            "cpu_ms": 1032.6050826839257,
+            "J": 6.6645799149986455,
+            "status": "excluded",
+            "reason": "HIGHRES_EXCLUDED_P95_OVER_BUDGET"
+          }
+        ],
+        "selected": "fast_fp32",
+        "reason": "FAST_SELECTED_MIN_COST"
+      },
+      {
+        "step": "verify",
+        "attempt": 0,
+        "action": "fast_fp32",
+        "result": "PASS",
+        "prob_defect": 1.8328798829783383e-07
+      }
+    ],
+    "attempts": [
+      {
+        "action": "fast_fp32",
+        "prob_defect": 1.8328798829783383e-07,
+        "exec_ms": 12.5,
+        "verdict": "PASS"
+      }
+    ],
+    "verdict": "PASS",
+    "reason_codes": [
+      "ENHANCED_EXCLUDED_RISK_OVER_TOLERANCE",
+      "HIGHRES_EXCLUDED_P95_OVER_BUDGET",
+      "FAST_SELECTED_MIN_COST",
+      "PASS_CONFIDENT_FAST"
+    ],
+    "elapsed_ms": 38.80000001192093,
+    "final_action": "fast_fp32",
+    "final_prob": 1.8328798829783383e-07,
+    "deadline_violated": false,
+    "actions_executed": [
+      "fast_fp32"
+    ],
+    "risk_tolerance": 0.02,
+    "load_workers": 0,
+    "telemetry": {
+      "source": "live",
+      "live_probe_ratio": 1.02702703355785
+    },
+    "condition": "clean",
+    "image_id": "pcb1_normal_0022",
+    "view": "production_line",
+    "ground_truth": "normal"
+  },
+  {
+    "deadline_ms": 120,
+    "state": {
+      "brightness": 0.5108688055300246,
+      "contrast": 0.15865626142674724,
+      "blur_score": 1924.6691317629334,
+      "log_blur": 7.563028787238492,
+      "noise_proxy": 0.022902359530209256,
+      "probe_ratio": 1.0540540590610183
+    },
+    "steps": [
+      {
+        "step": "perceive",
+        "ms": 27.899999991059303
+      },
+      {
+        "step": "plan",
+        "attempt": 0,
+        "remaining_ms": 92.1000000089407,
+        "candidates": [
+          {
+            "action": "fast_fp32",
+            "p_tn": 0.8203819576451574,
+            "p_fp": 0.004096670095803124,
+            "p_fn": 0.002442769363132767,
+            "p_tp": 0.17307860289590674,
+            "risk_cost": 0.14262181863565396,
+            "risk_upper_fn": 0.004728580463873557,
+            "p50_ms": 19.98742986394997,
+            "p95_ms": 39.55986484000588,
+            "cpu_ms": 52.718394325005654,
+            "J": 0.606088088900182,
+            "status": "selected",
+            "reason": "FAST_SELECTED_MIN_COST"
+          },
+          {
+            "action": "fast_int8",
+            "p_tn": 0.010114222166836788,
+            "p_fp": 0.8087104340257422,
+            "p_fn": 0.0011469253702589078,
+            "p_tp": 0.18002841843716214,
+            "risk_cost": 4.100898438641656,
+            "risk_upper_fn": 0.0034327364709996976,
+            "p50_ms": 20.849828644997153,
+            "p95_ms": 23.585102062716608,
+            "cpu_ms": 93.44076298496472,
+            "J": 4.776600540016451,
+            "status": "not_selected",
+            "reason": "INT8_FEASIBLE_HIGHER_COST"
+          },
+          {
+            "action": "enhanced_fast",
+            "p_tn": 0.8303131905745178,
+            "p_fp": 0.004084034307203964,
+            "p_fn": 0.007335839831634266,
+            "p_tp": 0.15826693528664404,
+            "risk_cost": 0.38721216311773315,
+            "risk_upper_fn": 0.009621650932375056,
+            "p50_ms": 45.96740594964569,
+            "p95_ms": 55.277343731775716,
+            "cpu_ms": 210.7415707313083,
+            "J": 1.9005940762707314,
+            "status": "not_selected",
+            "reason": "ENHANCED_FEASIBLE_HIGHER_COST"
+          },
+          {
+            "action": "highres_resnet",
+            "p_tn": 0.8088012100151373,
+            "p_fp": 0.0056575368140440365,
+            "p_fn": 0.0017102793822763665,
+            "p_tp": 0.18383097378854235,
+            "risk_cost": 0.11380165318403851,
+            "risk_upper_fn": 0.0039960904830171565,
+            "p50_ms": 138.0928530232235,
+            "p95_ms": 156.2683645054698,
+            "cpu_ms": 1032.6050826839257,
+            "J": 6.657755596835902,
+            "status": "excluded",
+            "reason": "HIGHRES_EXCLUDED_P95_OVER_BUDGET"
+          }
+        ],
+        "selected": "fast_fp32",
+        "reason": "FAST_SELECTED_MIN_COST"
+      },
+      {
+        "step": "verify",
+        "attempt": 0,
+        "action": "fast_fp32",
+        "result": "DEFECT",
+        "prob_defect": 0.9999996112412038
+      }
+    ],
+    "attempts": [
+      {
+        "action": "fast_fp32",
+        "prob_defect": 0.9999996112412038,
+        "exec_ms": 13.5,
+        "verdict": "DEFECT"
+      }
+    ],
+    "verdict": "DEFECT",
+    "reason_codes": [
+      "HIGHRES_EXCLUDED_P95_OVER_BUDGET",
+      "FAST_SELECTED_MIN_COST",
+      "DEFECT_CONFIDENT_FAST"
+    ],
+    "elapsed_ms": 41.599999994039536,
+    "final_action": "fast_fp32",
+    "final_prob": 0.9999996112412038,
+    "deadline_violated": false,
+    "actions_executed": [
+      "fast_fp32"
+    ],
+    "risk_tolerance": 0.02,
+    "load_workers": 0,
+    "telemetry": {
+      "source": "live",
+      "live_probe_ratio": 1.0540540590610183
+    },
+    "condition": "clean",
+    "image_id": "pcb1_anomaly_012",
+    "view": "production_line",
+    "ground_truth": "anomalous"
+  },
+  {
+    "deadline_ms": 120,
+    "state": {
+      "brightness": 0.5313633937461704,
+      "contrast": 0.15275992111145004,
+      "blur_score": 1735.3958151022896,
+      "log_blur": 7.459566873322494,
+      "noise_proxy": 0.020457184051623008,
+      "probe_ratio": 1.0270270295305093
+    },
+    "steps": [
+      {
+        "step": "perceive",
+        "ms": 26.299999997019768
+      },
+      {
+        "step": "plan",
+        "attempt": 0,
+        "remaining_ms": 93.70000000298023,
+        "candidates": [
+          {
+            "action": "fast_fp32",
+            "p_tn": 0.3457150901816617,
+            "p_fp": 0.012969114329224058,
+            "p_fn": 0.11941178095214214,
+            "p_tp": 0.521904014536972,
+            "risk_cost": 6.035434619253228,
+            "risk_upper_fn": 0.12169759205288293,
+            "p50_ms": 19.98742986394997,
+            "p95_ms": 39.55986484000588,
+            "cpu_ms": 52.718394325005654,
+            "J": 6.498900889517756,
+            "status": "excluded",
+            "reason": "FAST_EXCLUDED_RISK_OVER_TOLERANCE"
+          },
+          {
+            "action": "fast_int8",
+            "p_tn": 0.019875658489095616,
+            "p_fp": 0.4080237965715294,
+            "p_fn": 0.008808132532279333,
+            "p_tp": 0.5632924124070957,
+            "risk_cost": 2.4805256094716137,
+            "risk_upper_fn": 0.011093943633020123,
+            "p50_ms": 20.849828644997153,
+            "p95_ms": 23.585102062716608,
+            "cpu_ms": 93.44076298496472,
+            "J": 3.1562277108464087,
+            "status": "feasible",
+            "reason": "INT8_FEASIBLE"
+          },
+          {
+            "action": "enhanced_fast",
+            "p_tn": 0.3350352219573303,
+            "p_fp": 0.010786735537827786,
+            "p_fn": 0.2209178722016291,
+            "p_tp": 0.43326017030321273,
+            "risk_cost": 11.099827287770594,
+            "risk_upper_fn": 0.2232036833023699,
+            "p50_ms": 45.96740594964569,
+            "p95_ms": 55.277343731775716,
+            "cpu_ms": 210.7415707313083,
+            "J": 12.613209200923594,
+            "status": "excluded",
+            "reason": "ENHANCED_EXCLUDED_RISK_OVER_TOLERANCE"
+          },
+          {
+            "action": "highres_resnet",
+            "p_tn": 0.39089405219130485,
+            "p_fp": 0.010809829541169193,
+            "p_fn": 0.034396095660123895,
+            "p_tp": 0.5639000226074019,
+            "risk_cost": 1.7738539307120407,
+            "risk_upper_fn": 0.036681906760864684,
+            "p50_ms": 138.0928530232235,
+            "p95_ms": 156.2683645054698,
+            "cpu_ms": 1032.6050826839257,
+            "J": 8.317807874363904,
+            "status": "excluded",
+            "reason": "HIGHRES_EXCLUDED_P95_OVER_BUDGET"
+          }
+        ],
+        "selected": null,
+        "reason": "REVIEW_CHEAPER_THAN_BEST_ACTION"
+      }
+    ],
+    "attempts": [],
+    "verdict": "REVIEW",
+    "reason_codes": [
+      "FAST_EXCLUDED_RISK_OVER_TOLERANCE",
+      "ENHANCED_EXCLUDED_RISK_OVER_TOLERANCE",
+      "HIGHRES_EXCLUDED_P95_OVER_BUDGET",
+      "REVIEW_CHEAPER_THAN_BEST_ACTION"
+    ],
+    "elapsed_ms": 26.5,
+    "final_action": null,
+    "final_prob": null,
+    "deadline_violated": false,
+    "actions_executed": [],
+    "risk_tolerance": 0.02,
+    "load_workers": 0,
+    "telemetry": {
+      "source": "live",
+      "live_probe_ratio": 1.0270270295305093
+    },
+    "condition": "clean",
+    "image_id": "pcb1_anomaly_018",
+    "view": "production_line",
+    "ground_truth": "anomalous"
+  },
+  {
+    "deadline_ms": 120,
+    "state": {
+      "brightness": 0.5136070101868873,
+      "contrast": 0.1597309418496573,
+      "blur_score": 2162.3618942154185,
+      "log_blur": 7.679418723199619,
+      "noise_proxy": 0.023051767672162795,
+      "probe_ratio": 1.0540540548159834
+    },
+    "steps": [
+      {
+        "step": "perceive",
+        "ms": 29.700000002980232
+      },
+      {
+        "step": "plan",
+        "attempt": 0,
+        "remaining_ms": 90.29999999701977,
+        "candidates": [
+          {
+            "action": "fast_fp32",
+            "p_tn": 0.9449587504561129,
+            "p_fp": 0.002428625284826707,
+            "p_fn": 0.001384315618106089,
+            "p_tp": 0.05122830864095425,
+            "risk_cost": 0.08135890732943798,
+            "risk_upper_fn": 0.003670126718846879,
+            "p50_ms": 19.98742986394997,
+            "p95_ms": 39.55986484000588,
+            "cpu_ms": 52.718394325005654,
+            "J": 0.544825177593966,
+            "status": "selected",
+            "reason": "FAST_SELECTED_MIN_COST"
+          },
+          {
+            "action": "fast_int8",
+            "p_tn": 0.009463917797628126,
+            "p_fp": 0.9184039367256691,
+            "p_fn": 0.000987214138619189,
+            "p_tp": 0.0711449313380835,
+            "risk_cost": 4.641380390559305,
+            "risk_upper_fn": 0.0032730252393599786,
+            "p50_ms": 20.849828644997153,
+            "p95_ms": 23.585102062716608,
+            "cpu_ms": 93.44076298496472,
+            "J": 5.3170824919341,
+            "status": "not_selected",
+            "reason": "INT8_FEASIBLE_HIGHER_COST"
+          },
+          {
+            "action": "enhanced_fast",
+            "p_tn": 0.9470601318132454,
+            "p_fp": 0.002158001715026426,
+            "p_fn": 0.003983287834885972,
+            "p_tp": 0.04679857863684208,
+            "risk_cost": 0.20995440031943075,
+            "risk_upper_fn": 0.0062690989356267626,
+            "p50_ms": 45.96740594964569,
+            "p95_ms": 55.277343731775716,
+            "cpu_ms": 210.7415707313083,
+            "J": 1.723336313472429,
+            "status": "not_selected",
+            "reason": "ENHANCED_FEASIBLE_HIGHER_COST"
+          },
+          {
+            "action": "highres_resnet",
+            "p_tn": 0.9456370890491446,
+            "p_fp": 0.0029536187659244214,
+            "p_fn": 0.0009573892660830641,
+            "p_tp": 0.050451902918847956,
+            "risk_cost": 0.0626375571337753,
+            "risk_upper_fn": 0.003243200366823854,
+            "p50_ms": 138.0928530232235,
+            "p95_ms": 156.2683645054698,
+            "cpu_ms": 1032.6050826839257,
+            "J": 6.606591500785639,
+            "status": "excluded",
+            "reason": "HIGHRES_EXCLUDED_P95_OVER_BUDGET"
+          }
+        ],
+        "selected": "fast_fp32",
+        "reason": "FAST_SELECTED_MIN_COST"
+      },
+      {
+        "step": "verify",
+        "attempt": 0,
+        "action": "fast_fp32",
+        "result": "PASS",
+        "prob_defect": 1.2768729242713408e-08
+      }
+    ],
+    "attempts": [
+      {
+        "action": "fast_fp32",
+        "prob_defect": 1.2768729242713408e-08,
+        "exec_ms": 11.299999997019768,
+        "verdict": "PASS"
+      }
+    ],
+    "verdict": "PASS",
+    "reason_codes": [
+      "HIGHRES_EXCLUDED_P95_OVER_BUDGET",
+      "FAST_SELECTED_MIN_COST",
+      "PASS_CONFIDENT_FAST"
+    ],
+    "elapsed_ms": 41.20000000298023,
+    "final_action": "fast_fp32",
+    "final_prob": 1.2768729242713408e-08,
+    "deadline_violated": false,
+    "actions_executed": [
+      "fast_fp32"
+    ],
+    "risk_tolerance": 0.02,
+    "load_workers": 0,
+    "telemetry": {
+      "source": "live",
+      "live_probe_ratio": 1.0540540548159834
+    },
+    "condition": "clean",
+    "image_id": "pcb1_normal_0024",
+    "view": "production_line",
+    "ground_truth": "normal"
+  },
+  {
+    "deadline_ms": 120,
+    "state": {
+      "brightness": 0.4863671994676777,
+      "contrast": 0.16649655462451401,
+      "blur_score": 2171.045850547379,
+      "log_blur": 7.68342479065946,
+      "noise_proxy": 0.02424454064594404,
+      "probe_ratio": 1
+    },
+    "steps": [
+      {
+        "step": "perceive",
+        "ms": 27.5
+      },
+      {
+        "step": "plan",
+        "attempt": 0,
+        "remaining_ms": 92.5,
+        "candidates": [
+          {
+            "action": "fast_fp32",
+            "p_tn": 0.8639449114201613,
+            "p_fp": 0.00684552261234225,
+            "p_fn": 0.0019805200877283597,
+            "p_tp": 0.12722904587976822,
+            "risk_cost": 0.13325361744812925,
+            "risk_upper_fn": 0.00426633118846915,
+            "p50_ms": 19.8312081543014,
+            "p95_ms": 39.55986484000588,
+            "cpu_ms": 52.718394325005654,
+            "J": 0.5951576706161715,
+            "status": "selected",
+            "reason": "FAST_SELECTED_MIN_COST"
+          },
+          {
+            "action": "fast_int8",
+            "p_tn": 0.014633941909845731,
+            "p_fp": 0.8499480048702531,
+            "p_fn": 0.001232546183297965,
+            "p_tp": 0.13418550703660317,
+            "risk_cost": 4.311367333516165,
+            "risk_upper_fn": 0.003518357284038755,
+            "p50_ms": 20.66142033443294,
+            "p95_ms": 22.99995291251033,
+            "cpu_ms": 93.44076298496472,
+            "J": 4.985185351785317,
+            "status": "not_selected",
+            "reason": "INT8_FEASIBLE_HIGHER_COST"
+          },
+          {
+            "action": "enhanced_fast",
+            "p_tn": 0.8681920425937558,
+            "p_fp": 0.006832687431367086,
+            "p_fn": 0.004599759841324412,
+            "p_tp": 0.12037551013355276,
+            "risk_cost": 0.26415142922305607,
+            "risk_upper_fn": 0.0068855709420652025,
+            "p50_ms": 45.37480398848164,
+            "p95_ms": 55.277343731775716,
+            "cpu_ms": 210.7415707313083,
+            "J": 1.7716073227644138,
+            "status": "not_selected",
+            "reason": "ENHANCED_FEASIBLE_HIGHER_COST"
+          },
+          {
+            "action": "highres_resnet",
+            "p_tn": 0.8601113782854971,
+            "p_fp": 0.009291396193338044,
+            "p_fn": 0.0014787194691402328,
+            "p_tp": 0.12911850605202457,
+            "risk_cost": 0.12039295442370186,
+            "risk_upper_fn": 0.003764530569881023,
+            "p50_ms": 136.74974617665444,
+            "p95_ms": 152.80612973227778,
+            "cpu_ms": 1032.6050826839257,
+            "J": 6.6509158296098745,
+            "status": "excluded",
+            "reason": "HIGHRES_EXCLUDED_P95_OVER_BUDGET"
+          }
+        ],
+        "selected": "fast_fp32",
+        "reason": "FAST_SELECTED_MIN_COST"
+      },
+      {
+        "step": "verify",
+        "attempt": 0,
+        "action": "fast_fp32",
+        "result": "PASS",
+        "prob_defect": 4.774732995802304e-07
+      }
+    ],
+    "attempts": [
+      {
+        "action": "fast_fp32",
+        "prob_defect": 4.774732995802304e-07,
+        "exec_ms": 13.700000002980232,
+        "verdict": "PASS"
+      }
+    ],
+    "verdict": "PASS",
+    "reason_codes": [
+      "HIGHRES_EXCLUDED_P95_OVER_BUDGET",
+      "FAST_SELECTED_MIN_COST",
+      "PASS_CONFIDENT_FAST"
+    ],
+    "elapsed_ms": 41.599999994039536,
+    "final_action": "fast_fp32",
+    "final_prob": 4.774732995802304e-07,
+    "deadline_violated": false,
+    "actions_executed": [
+      "fast_fp32"
+    ],
+    "risk_tolerance": 0.02,
+    "load_workers": 0,
+    "telemetry": {
+      "source": "live",
+      "live_probe_ratio": 1
+    },
+    "condition": "clean",
+    "image_id": "pcb1_normal_0027",
+    "view": "production_line",
+    "ground_truth": "normal"
   }
 ]

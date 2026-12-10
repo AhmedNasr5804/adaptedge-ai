@@ -61,8 +61,18 @@
       "words_en": 93
     },
     {
-      "id": "results",
+      "id": "line",
       "start": 185.18,
+      "duration": 29.09,
+      "caption_en": "A production line: three paths",
+      "caption_ar": "خط إنتاج: ثلاثة مسارات",
+      "en_s": 22.01,
+      "ar_s": 28.39,
+      "words_en": 66
+    },
+    {
+      "id": "results",
+      "start": 214.27,
       "duration": 44.45,
       "caption_en": "Measured once, on a sealed test split",
       "caption_ar": "قياس واحد على بيانات اختبار مختومة",
@@ -72,7 +82,7 @@
     },
     {
       "id": "close",
-      "start": 229.63,
+      "start": 258.72,
       "duration": 26.12,
       "caption_en": "Research prototype. Humans stay responsible.",
       "caption_ar": "نموذج بحثي، والمسؤولية للإنسان",
@@ -81,12 +91,12 @@
       "words_en": 51
     }
   ],
-  "total_s": 256.74,
+  "total_s": 285.84,
   "lead_s": 1.0,
   "gap_s": 0.7,
   "voices": {
     "en": "en-US-AndrewNeural",
     "ar": "ar-EG-ShakirNeural"
   },
-  "video_total_s": 260.74
+  "video_total_s": 289.84
 }

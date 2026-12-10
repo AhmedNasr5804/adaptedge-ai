@@ -95,6 +95,13 @@ Updated 10 December 2026. Each item says what is **real**, what is **simplified*
     (`outputs/val_eval_v1/`, `outputs/val_eval_v2/`). The demo page and video run v2 and say so. v2 is
     conservative because our CPU probe separates idle from heavy load poorly: their probe-ratio
     distributions overlap around 1.7. A better telemetry signal is Phase C work.
+18. **Production-line view is an animation around real decisions.** The belt, its speed, the board spacing
+    and the diverter are illustrative animation, not a measured line rate or real conveyor hardware. What is
+    real: each board on the line is a VisA PCB1 validation image, inspected live in the browser by the same
+    agent and policy (v2) as the control center, with clean images and live CPU telemetry (never the simulated
+    replay). Its verdict alone decides the lane (clear / defect / human review). The ten boards are the same demo
+    boards used elsewhere on the page. They are not a held-out sample, so the line's counts are not an accuracy
+    estimate.
 
 ## Planned (Phase C, if qualified)
 
