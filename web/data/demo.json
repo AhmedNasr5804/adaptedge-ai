@@ -1,0 +1,66 @@
+{
+  "items": [
+    {
+      "id": "pcb1_normal_0016",
+      "file": "pcb1_normal_0016.png",
+      "label": 0,
+      "split": "val"
+    },
+    {
+      "id": "pcb1_normal_0017",
+      "file": "pcb1_normal_0017.png",
+      "label": 0,
+      "split": "val"
+    },
+    {
+      "id": "pcb1_normal_0019",
+      "file": "pcb1_normal_0019.png",
+      "label": 0,
+      "split": "val"
+    },
+    {
+      "id": "pcb1_normal_0022",
+      "file": "pcb1_normal_0022.png",
+      "label": 0,
+      "split": "val"
+    },
+    {
+      "id": "pcb1_normal_0023",
+      "file": "pcb1_normal_0023.png",
+      "label": 0,
+      "split": "val"
+    },
+    {
+      "id": "pcb1_normal_0024",
+      "file": "pcb1_normal_0024.png",
+      "label": 0,
+      "split": "val"
+    },
+    {
+      "id": "pcb1_normal_0027",
+      "file": "pcb1_normal_0027.png",
+      "label": 0,
+      "split": "val"
+    },
+    {
+      "id": "pcb1_anomaly_010",
+      "file": "pcb1_anomaly_010.png",
+      "label": 1,
+      "split": "val"
+    },
+    {
+      "id": "pcb1_anomaly_012",
+      "file": "pcb1_anomaly_012.png",
+      "label": 1,
+      "split": "val"
+    },
+    {
+      "id": "pcb1_anomaly_018",
+      "file": "pcb1_anomaly_018.png",
+      "label": 1,
+      "split": "val"
+    }
+  ],
+  "source": "VisA pcb1, validation split, 512x512",
+  "license": "CC BY 4.0 (Amazon Science)"
+}
