@@ -1,0 +1,92 @@
+{
+  "scenes": [
+    {
+      "id": "hook",
+      "start": 1.0,
+      "duration": 23.19,
+      "caption_en": "Edge inspection has to decide fast",
+      "caption_ar": "الفحص على الحافة يجب أن يقرر بسرعة",
+      "en_s": 18.5,
+      "ar_s": 22.49,
+      "words_en": 57
+    },
+    {
+      "id": "idea",
+      "start": 24.19,
+      "duration": 35.69,
+      "caption_en": "The model is a tool. The agent decides.",
+      "caption_ar": "النموذج أداة، والوكيل هو من يقرر",
+      "en_s": 28.8,
+      "ar_s": 34.99,
+      "words_en": 81
+    },
+    {
+      "id": "normal",
+      "start": 59.88,
+      "duration": 30.63,
+      "caption_en": "A clean board, a fast decision",
+      "caption_ar": "لوحة نظيفة وقرار سريع",
+      "en_s": 25.78,
+      "ar_s": 29.93,
+      "words_en": 76
+    },
+    {
+      "id": "lowlight",
+      "start": 90.51,
+      "duration": 28.08,
+      "caption_en": "Low light: one bounded retry",
+      "caption_ar": "إضاءة منخفضة: محاولة إضافية واحدة",
+      "en_s": 21.79,
+      "ar_s": 27.38,
+      "words_en": 64
+    },
+    {
+      "id": "contention",
+      "start": 118.59,
+      "duration": 29.02,
+      "caption_en": "CPU load: forecast, then choose",
+      "caption_ar": "حِمل المعالج: تنبؤ ثم اختيار",
+      "en_s": 25.25,
+      "ar_s": 28.32,
+      "words_en": 75
+    },
+    {
+      "id": "review",
+      "start": 147.61,
+      "duration": 37.56,
+      "caption_en": "Weak evidence goes to a person",
+      "caption_ar": "الأدلة الضعيفة تُحال إلى إنسان",
+      "en_s": 30.46,
+      "ar_s": 36.86,
+      "words_en": 93
+    },
+    {
+      "id": "results",
+      "start": 185.18,
+      "duration": 44.45,
+      "caption_en": "Measured once, on a sealed test split",
+      "caption_ar": "قياس واحد على بيانات اختبار مختومة",
+      "en_s": 37.46,
+      "ar_s": 43.75,
+      "words_en": 101
+    },
+    {
+      "id": "close",
+      "start": 229.63,
+      "duration": 26.12,
+      "caption_en": "Research prototype. Humans stay responsible.",
+      "caption_ar": "نموذج بحثي، والمسؤولية للإنسان",
+      "en_s": 20.71,
+      "ar_s": 25.42,
+      "words_en": 51
+    }
+  ],
+  "total_s": 256.74,
+  "lead_s": 1.0,
+  "gap_s": 0.7,
+  "voices": {
+    "en": "en-US-AndrewNeural",
+    "ar": "ar-EG-ShakirNeural"
+  },
+  "video_total_s": 260.74
+}
