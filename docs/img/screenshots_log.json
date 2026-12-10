@@ -1,0 +1,7 @@
+{
+  "control_center": {
+    "verdict": "REVIEW",
+    "codes": "FAST_EXCLUDED_RISK_OVER_TOLERANCE\nENHANCED_EXCLUDED_RISK_OVER_TOLERANCE\nHIGHRES_EXCLUDED_P95_OVER_BUDGET\nREVIEW_CHEAPER_THAN_BEST_ACTION"
+  },
+  "production_line": "Done · 6 clear · 2 defect · 2 human review"
+}

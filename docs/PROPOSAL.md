@@ -40,7 +40,39 @@ loads, real inference:
 - With 15 defective boards the intervals overlap, so we present this as a risk/coverage trade-off, not proven
   superiority. All numbers are in `outputs/eval/summary.json`.
 
-## 3. AI methodology
+## 3. Demo today: what works and what is not built yet
+
+**Try it:** https://ahmednasr5804.github.io/adaptedge-ai/. It runs in any desktop browser with no install,
+account or server; the first visit downloads about 60 MB of models. Nothing is pre-recorded: every verdict is
+computed live on the visitor's own computer.
+
+**Works today**
+
+- **Control center (Fig. 1):** pick one of 10 VisA PCB1 validation boards, add blur, low light or noise, and set
+  the deadline, risk limit and error costs. The agent measures the image and the CPU, predicts each tool's miss
+  risk and latency, picks a tool or none, runs real ONNX inference and checks the result. It returns PASS, DEFECT
+  or REVIEW with reason codes and an English and Arabic explanation built from its decision trace.
+- **Production line (Fig. 2):** boards ride an animated belt. Each is inspected live, and its verdict routes it to
+  clear, defect or human review. The belt is animation; the decisions are real.
+- **Results (Fig. 3):** the sealed test split, evaluated once. AdaptEdge auto-passed 6.7% of defective boards,
+  against 20.0% for the fast model alone and 30.5% for the ResNet alone, at the cost of sending about 30% of boards
+  to human review.
+
+**Not built yet**
+
+- No camera, PLC or conveyor connection: the input is dataset images. Only one product (PCB1) and one profiled CPU.
+- The review lane ends at a label: there is no reviewer queue or feedback loop yet.
+- The INT8 tool is broken (kept as a known failure), and explanations use a template, not an LLM.
+- **No real users yet.** Only our team has used it, and our supervisor has reviewed it. Because it is a public
+  link, anyone can test it today. Our next step is to test it with quality engineers on a real line.
+
+![Fig. 1: Control center: a defective board under blur and low light goes to human review, with reason codes and an English and Arabic explanation](img/demo_control_center.png)
+
+![Fig. 2: Production line: each board is routed by a live agent decision to clear, defect or human review](img/demo_production_line.png)
+
+![Fig. 3: Results tab: the sealed test-split evaluation with 95% confidence intervals](img/demo_results.png)
+
+## 4. AI methodology
 
 - **Data:** VisA PCB1 (1,104 images: 1,004 normal and 100 anomalous; CC BY 4.0). Stratified splits with seed
   42: train 60%, validation 10%, profile 15%, sealed test 15%. A deterministic disturbance suite (blur,
@@ -68,7 +100,7 @@ loads, real inference:
   It passes the grounding validator on all 4,648 recorded test traces. A grounded Gemini mode with the same
   validator is implemented, but it was not used: the API project required paid billing (docs/LLM_EVAL.md).
 
-## 4. Innovation
+## 5. Innovation
 
 Adaptive inference, selective prediction and tool-using agents all exist individually. AdaptEdge combines
 **learned, calibrated, action-specific risk estimates** with **measured hardware-dependent tail latency** in
@@ -76,7 +108,7 @@ one planner that never relaxes the risk policy to meet a deadline: when it canno
 abstains. It also adds bounded evidence-driven recovery and a grounded bilingual explanation layer built for
 Arabic-speaking factory operators.
 
-## 5. Real-world impact
+## 6. Real-world impact
 
 - **Fewer escaped defects:** risk-aware routing and abstention target the costliest error (a defective board
   passed automatically).
@@ -86,21 +118,21 @@ Arabic-speaking factory operators.
 - **Accountability:** every automatic decision is traceable, and uncertain boards are routed to people.
 - **Arabic-first operations:** every decision is explained in Modern Standard Arabic as well as English.
 
-## 6. Scalability
+## 7. Scalability
 
 The tool registry is model-agnostic: any ONNX model with a descriptor can be profiled and added. Profiling and
 predictor fitting are scripted and versioned by hash. The runtime is CPU-only and runs fully offline,
 including in a web browser via ONNX Runtime Web. The intended product is a local SDK/middleware layer above
 ONNX Runtime or OpenVINO. Extending to PCB2–PCB4 and other products uses the same pipeline.
 
-## 7. Team
+## 8. Team
 
 - **Ahmed Nasr**: team lead
 - **Youssef Allam**: team member
 - **Omar Tamer**: team member
 - **Dr. Mohamed Tolba**: academic supervisor
 
-## 8. Plan to the finals (11–27 December)
+## 9. Plan to the finals (11–27 December)
 
 1. Full profiling sweep with repeated, permuted load blocks, and better calibration (more anomalous examples:
    PCB2–PCB4). A better CPU-availability signal: our probe separates idle from heavy load poorly.
