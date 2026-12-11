@@ -80,6 +80,17 @@ Updated 10 December 2026. Each item says what is **real**, what is **simplified*
     feeds the planner the median probe ratio recorded at medium/heavy load in that run. The page labels this
     input **SIMULATED** in the controls, the decision trace and the explanation panel (`trace.telemetry`). The
     models still run live. Brief: time-boxed at 30 min, then this fallback.
+    **Telemetry and calibration fixes after publication (11 Dec).** Testers saw every board go to REVIEW on
+    the live page. Causes found: (a) a single 3–17 ms probe on an idle laptop core read 2–3× "slow" because the
+    core was clocked down, and the frozen latency table jumps to its heavy-load values above a probe ratio of
+    about 1.5; (b) the one-time startup calibration ran while the browser was still compiling ~60 MB of models,
+    making every tool look about 2× slower. Changes (browser only; models, predictors and policy unchanged):
+    an untimed 30 ms core warm-up before the probe; a rolling median idle baseline; a reading above 1.3× is
+    confirmed by a second probe and the lower value is kept; calibration waits for a visible tab and re-runs
+    automatically once the idle probe is 25% faster than at calibration. Checked on the test laptop with clicks
+    right after loading and after 3–15 s idle gaps: clean boards PASS, low light retries with CLAHE, and the
+    blurred dark defective board still goes to REVIEW. Side effect: real sustained contention still shows in
+    both probe readings. Transient stalls no longer trigger REVIEW on their own.
 17. **Latency-table bug in the test-evaluated policy (v1), found after the sealed test.** The planner
     reads latency from a monotone lookup table built from the LightGBM quantile models. v1 used 48
     *linear* grid points over probe ratios 0.91–131 with nearest-lower lookup. Most real readings lie
