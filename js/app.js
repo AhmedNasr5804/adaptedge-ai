@@ -38,7 +38,10 @@ function draw(im) { const g = $("view").getContext("2d"); g.putImageData(new Ima
 // ------------------------------------------------------------------ model execution (the four tools)
 // All CPU work in the timed region runs in the engine worker (js/engine.js), at the same priority as the
 // load workers, so the CPU-load slider creates genuine contention for it.
-const engine = new Worker("js/engine.js", { type: "module" });
+// Build version stamped by scripts/build_web.py into every script URL, so browsers never mix cached old files
+// with new ones after an update (GitHub Pages lets browsers cache scripts for 10 minutes).
+const V = new URL(import.meta.url).search;
+const engine = new Worker("js/engine.js" + V, { type: "module" });
 let rpcId = 0; const pending = new Map();
 engine.onmessage = e => { const { id, ok, result, error } = e.data; const p = pending.get(id); pending.delete(id); ok ? p.res(result) : p.rej(new Error(error)); };
 function call(op, args) { return new Promise((res, rej) => { const id = ++rpcId; pending.set(id, { res, rej }); engine.postMessage({ id, op, args }); }); }
@@ -55,21 +58,31 @@ async function execAction(a) {
 function setLoad(pct) {
   const hw = navigator.hardwareConcurrency || 4, n = Math.round(pct / 100 * hw);
   while (S.workers.length > n) S.workers.pop().terminate();
-  while (S.workers.length < n) { const w = new Worker("js/worker.js"); w.postMessage("go"); S.workers.push(w); }
+  while (S.workers.length < n) { const w = new Worker("js/worker.js" + V); w.postMessage("go"); S.workers.push(w); }
   $("v-load").textContent = `${pct}%`; $("v-workers").textContent = `${n} busy workers / ${hw} logical cores`;
 }
-// Idle reference for the CPU-contention probe: a rolling lower quartile of probes taken while no load
+// Idle reference for the CPU-contention probe: a rolling median of warmed probes taken while no load
 // workers run (JIT tier-up and WASM compilation make startup probes slow, so the reference keeps learning).
 const idleBuf = [];
+// CPU telemetry: one probe on a warmed core (call warmCore() first, outside any timed region). The idle
+// baseline is the median of recent warmed idle readings, so it tracks this machine's steady state.
+async function warmCore() { await call("warm", { ms: 30 }); }
 async function probeRatioNow() {
   const raw = await call("probe");
   if (S.workers.length === 0) {
-    idleBuf.push(raw); if (idleBuf.length > 25) idleBuf.shift();
-    const srt = [...idleBuf].sort((a, b) => a - b); S.idleProbe = srt[Math.floor((srt.length - 1) / 4)];
+    idleBuf.push(raw); if (idleBuf.length > 15) idleBuf.shift();
+    const srt = [...idleBuf].sort((a, b) => a - b); S.idleProbe = srt[Math.floor((srt.length - 1) / 2)];
   }
   return raw / S.idleProbe;
 }
-async function measureProbe() { const v = await probeRatioNow(); $("t-probe").textContent = `${v.toFixed(2)}×`; return v; }
+// Telemetry used by the agent: a reading above 1.3x is confirmed by a second probe and the lower one is
+// kept. Sustained CPU contention shows in both readings; a one-off stall (GC, clock ramp, core migration) does not.
+async function liveProbeRatio() {
+  let r = await probeRatioNow();
+  if (r > 1.3) r = Math.min(r, await probeRatioNow());
+  return r;
+}
+async function measureProbe() { await warmCore(); const v = await probeRatioNow(); $("t-probe").textContent = `${v.toFixed(2)}×`; return v; }
 
 // ------------------------------------------------------------------ disturbances
 function params() { return { blur: +$("s-blur").value, dark: +$("s-dark").value, noise: +$("s-noise").value }; }
@@ -113,9 +126,10 @@ function cfgFromUI() {
 async function timedInspect(img, deadline, cfg, replay) {
   await setEngineImage(img);   // camera frame arrives (outside the timed region)
   await sleep(30);
+  await warmCore();            // untimed: bring the core to its working clock before the telemetry probe
   // ---- timed region: telemetry probe + perception + plan + execute + verify (no UI work inside)
   const t0 = performance.now();
-  const liveRatio = await probeRatioNow();
+  const liveRatio = await liveProbeRatio();
   const probeRatio = replay ? S.pred.l.probe_ratio_by_load[replay].p50 : liveRatio;
   const q = await call("features");
   const qMs = performance.now() - t0;
@@ -225,11 +239,20 @@ async function explainTrace(trace, cfg) {
 }
 
 // ------------------------------------------------------------------ startup calibration
+function visible() { return document.hidden ? new Promise(r => { const f = () => { if (!document.hidden) { document.removeEventListener("visibilitychange", f); r(); } }; document.addEventListener("visibilitychange", f); }) : Promise.resolve(); }
 async function calibrate() {
+  if (document.hidden) setStatus("Waiting for this tab to be visible to calibrate latency…");
+  await visible();   // a background tab is throttled and would make every tool look slower than it is
   setStatus("Calibrating latency on this device…");
-  // idle baseline: untimed JIT warm-up, then the lower quartile of 21 probes (robust to stray stalls)
+  // idle baseline: untimed JIT warm-up, then 9 warmed median probes (see probeRatioNow)
   for (let i = 0; i < 10; i++) await call("probe");
-  for (let i = 0; i < 21; i++) await probeRatioNow();
+  for (let i = 0; i < 9; i++) { await warmCore(); await probeRatioNow(); }
+  await calibrateTools();
+}
+// Per-tool browser/profile latency scale, measured with real runs. Re-run automatically when the machine
+// settles: just after loading 60 MB of models the browser is busy compiling, so a first calibration can read
+// every tool 2x too slow, and the planner would then send every board to REVIEW.
+async function calibrateTools() {
   const img = S.base, body = $("calib-body"); body.innerHTML = "";
   await setEngineImage(img);
   const qs = []; for (let i = 0; i < 5; i++) { const t = performance.now(); await call("features"); qs.push(performance.now() - t); }
@@ -242,6 +265,15 @@ async function calibrate() {
     S.scale[a] = browser / prof;
     body.insertAdjacentHTML("beforeend", `<tr><td>${SHORT[a]}</td><td>${browser.toFixed(1)} ms</td><td>${prof.toFixed(1)} ms</td><td>${S.scale[a].toFixed(2)}×</td></tr>`);
   }
+  S.calibIdle = S.idleProbe; S.calibAt = performance.now(); S.calibCount = (S.calibCount || 0) + 1;
+  $("calib-note") && ($("calib-note").textContent = `calibration #${S.calibCount} · ${new Date().toLocaleTimeString()}`);
+}
+async function maybeRecalibrate() {
+  if (S.busy || S.tour || document.hidden || S.workers.length || !S.calibIdle) return;
+  if (performance.now() - S.calibAt < 8000 || S.idleProbe > 0.75 * S.calibIdle) return;
+  S.busy = true; $("run").disabled = true; const prev = $("status").textContent;
+  setStatus("Machine has settled: recalibrating latency…");
+  try { await calibrateTools(); } finally { S.busy = false; $("run").disabled = false; setStatus(prev); }
 }
 
 // ------------------------------------------------------------------ results tab
@@ -316,7 +348,7 @@ async function boot() {
   try { const r = await fetch("api/health"); S.liveApi = r.ok && (await r.json()).llm === true; } catch { S.liveApi = false; }
   setStatus(`Ready · ${navigator.hardwareConcurrency} cores · WASM 1 thread${S.liveApi ? " · live LLM" : ""}`);
   $("run").disabled = false; $("run").textContent = "Inspect board";
-  setInterval(() => { if (!S.busy) measureProbe(); }, 1500);
+  setInterval(async () => { if (!S.busy) { await measureProbe(); await maybeRecalibrate(); } }, 1500);
   initLine({ S, $, inspectForLine, sleep });
   if (new URLSearchParams(location.search).get("tour") === "1") { const m = await import("./tour.js"); m.runTour({ S, $, selectDemo, setLoad, refresh, runInspection, showTab, sleep, runLine }); }
 }

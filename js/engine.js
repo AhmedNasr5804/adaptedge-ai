@@ -4,7 +4,7 @@
 // contention from the CPU-load slider is real for every timed step. (Chromium keeps the page's main
 // thread at a higher priority, so main-thread timing would not see the load.)
 import * as ort from "../vendor/ort/ort.wasm.min.mjs";
-import * as ops from "./imageops.js";
+const ops = await import("./imageops.js" + location.search);   // same build version as this worker
 
 const sessions = {};
 let img = null;
@@ -20,6 +20,10 @@ const handlers = {
   },
   setImage({ w, h, d }) { img = { w, h, d }; return true; },
   probe() { return ops.loadProbe(); },
+  // Bring the core to its working clock before measuring: an idle laptop core is often parked at a low
+  // frequency (or on an efficiency core), which a 1 ms probe would misread as CPU contention.
+  warm({ ms = 30 } = {}) { const t0 = performance.now(); let n = 0; while (performance.now() - t0 < ms) { ops.loadProbe(); n++; } return n; },
+  probeMedian({ n = 5 } = {}) { const v = []; for (let i = 0; i < n; i++) v.push(ops.loadProbe()); v.sort((a, b) => a - b); return v[Math.floor(n / 2)]; },
   features() { return ops.qualityFeatures(img); },
   async exec({ size, enhance, file }) {
     const t0 = performance.now();
